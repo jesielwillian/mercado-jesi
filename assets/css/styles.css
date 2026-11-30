@@ -2874,34 +2874,34 @@ button.primary:hover,
 /* Estado visual da busca sem resultados — Mercado Jesi */
 .search-empty-state {
   grid-column: 1 / -1;
-  width: min(100%, 620px);
-  margin: 22px auto 34px;
-  padding: clamp(28px, 5vw, 48px) 22px;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
-  overflow: hidden;
   position: relative;
-  border: 1px solid rgba(23, 107, 67, .13);
-  border-radius: 26px;
-  background: radial-gradient(circle at 15% 10%, rgba(255, 221, 115, .24), transparent 34%), linear-gradient(145deg, #f5fbf6 0%, #fffdf5 100%);
-  box-shadow: 0 16px 42px rgba(25, 77, 49, .08);
-  animation: searchEmptyAppear .42s ease both;
+  overflow: hidden;
+  min-height: 310px;
+  padding: 38px 22px;
+  border: 1px solid #dceee2;
+  border-radius: 24px;
+  background: radial-gradient(circle at 15% 15%, rgba(255, 220, 125, .24), transparent 32%), linear-gradient(135deg, #f4fbf5 0%, #fffdf5 100%);
+  color: #204232;
+  animation: searchEmptyIn .35s ease both;
 }
 .search-empty-icon {
-  width: 82px;
-  height: 82px;
+  width: 76px;
+  height: 76px;
   display: grid;
   place-items: center;
   position: relative;
-  margin-bottom: 20px;
-  border-radius: 25px;
-  color: #176b43;
-  background: #e4f3e8;
+  margin-bottom: 18px;
+  border-radius: 23px;
+  background: #e1f2e5;
+  color: #236b45;
   font-size: 34px;
 }
-.search-empty-icon > span {
+.search-empty-icon span {
   position: absolute;
   right: -9px;
   bottom: -5px;
@@ -2909,65 +2909,40 @@ button.primary:hover,
   height: 34px;
   display: grid;
   place-items: center;
-  border: 4px solid #f8fbf6;
+  border: 3px solid #fff;
   border-radius: 50%;
-  color: #fff;
-  background: #e3a72d;
-  font-size: 13px;
+  background: #f8d77b;
+  color: #36513e;
+  font-size: 14px;
 }
 .search-empty-eyebrow {
   margin: 0 0 8px;
-  color: #8b752e;
+  color: #63866d;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .16em;
 }
-.search-empty-state h3 {
-  margin: 0 0 10px;
-  color: #183c2a;
-  font-size: clamp(21px, 3vw, 28px);
-  line-height: 1.2;
-}
-.search-empty-state p:not(.search-empty-eyebrow) {
-  margin: 0 0 8px;
-  color: #42584a;
-  font-size: 15px;
-}
-.search-empty-state p strong { color: #176b43; overflow-wrap: anywhere; }
-.search-empty-state small {
-  max-width: 390px;
-  color: #718076;
-  font-size: 13px;
-  line-height: 1.55;
-}
+.search-empty-state h3 { margin: 0 0 9px; color: #204232; font-size: clamp(21px, 3vw, 27px); }
+.search-empty-state p:not(.search-empty-eyebrow) { margin: 0 0 8px; color: #52665a; }
+.search-empty-state small { color: #718078; font-size: 13px; }
 .search-empty-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   margin-top: 22px;
   padding: 12px 20px;
   border: 0;
   border-radius: 999px;
+  background: #236b45;
   color: #fff;
-  background: #176b43;
   font: inherit;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 7px 16px rgba(23, 107, 67, .2);
-  transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+  transition: transform .2s ease, background .2s ease;
 }
-.search-empty-clear:hover {
-  transform: translateY(-2px);
-  background: #105635;
-  box-shadow: 0 10px 20px rgba(23, 107, 67, .25);
-}
-.search-empty-clear:focus-visible {
-  outline: 3px solid #e3a72d;
-  outline-offset: 4px;
-}
-@keyframes searchEmptyAppear {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@media (max-width: 560px) {
-  .search-empty-state { margin: 12px auto 24px; padding: 30px 18px; border-radius: 21px; }
-  .search-empty-icon { width: 72px; height: 72px; font-size: 30px; }
-}
+.search-empty-clear:hover { transform: translateY(-2px); background: #174d32; }
+.search-empty-clear:focus-visible { outline: 3px solid #f0c95e; outline-offset: 3px; }
+@keyframes searchEmptyIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 600px) { .search-empty-state { min-height: 275px; padding: 30px 16px; border-radius: 18px; } }
