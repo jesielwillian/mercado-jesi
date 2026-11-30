@@ -250,21 +250,16 @@ function renderProducts(items) {
 
   if (!currentProductItems.length) {
     const query = searchInput.value.trim();
-    const hasQuery = Boolean(query);
-    grid.innerHTML = `
-      <section class="search-empty-state" role="status" aria-live="polite">
-        <div class="search-empty-orbit search-empty-orbit-one"></div>
-        <div class="search-empty-orbit search-empty-orbit-two"></div>
-        <div class="search-empty-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i><span><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span></div>
-        <span class="search-empty-kicker">${hasQuery ? "BUSCA FINALIZADA" : "CATÁLOGO DO MERCADO"}</span>
-        <h3>${hasQuery ? "Não encontramos esse produto" : "Nenhum produto por aqui ainda"}</h3>
-        <p>${hasQuery ? `Não achamos resultados para <strong>“${escapeHtml(query)}”</strong>. Que tal tentar outro nome ou conferir nosso catálogo?` : "Não há produtos disponíveis nesta seleção no momento. Confira todos os produtos para encontrar o que procura."}</p>
-        <button type="button" class="search-empty-action" data-show-all>
-          <i class="fa-solid fa-arrow-rotate-left" aria-hidden="true"></i>
-          ${hasQuery ? "Limpar pesquisa" : "Ver todos os produtos"}
-        </button>
-        <span class="search-empty-footnote"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Dica: tente usar uma palavra mais simples</span>
-      </section>`;
+    grid.innerHTML = query
+      ? `<section class="search-empty-state" role="status" aria-live="polite">
+          <div class="search-empty-icon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i><span><i class="fa-solid fa-magnifying-glass"></i></span></div>
+          <p class="search-empty-eyebrow">BUSCA CONCLUÍDA</p>
+          <h3>Não encontramos esse produto</h3>
+          <p>Não encontramos resultados para <strong>“${escapeHtml(query)}”</strong>.</p>
+          <small>Confira a escrita ou tente buscar por outro nome ou categoria.</small>
+          <button type="button" class="search-empty-clear" data-clear-search><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Limpar pesquisa</button>
+        </section>`
+      : '<div class="loading">Nenhum produto encontrado.</div>';
     updateProductsNavigation();
     return;
   }
@@ -350,6 +345,15 @@ async function loadProducts() {
   renderProducts(products);
 }
 grid.addEventListener("click", (event) => {
+  const clearButton = event.target.closest("[data-clear-search]");
+  if (clearButton) {
+    searchInput.value = "";
+    currentProductPage = 0;
+    document.querySelectorAll(".category-card").forEach((el) => el.classList.remove("active"));
+    renderProducts(products);
+    searchInput.focus();
+    return;
+  }
   const button = event.target.closest("[data-add]");
   if (!button) return;
   const p = products.find((item) => item.id === button.dataset.add);
@@ -369,6 +373,7 @@ searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
   currentProductPage = 0;
   const q = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+  currentProductPage = 0;
   document.querySelectorAll(".category-card").forEach((el) => el.classList.remove("active"));
   renderProducts(
     products.filter((p) =>
@@ -377,15 +382,7 @@ searchForm.addEventListener("submit", (event) => {
         .includes(q),
     ),
   );
-  document.querySelector("#produtos").scrollIntoView({ behavior: "smooth", block: "start" });
-});
-grid.addEventListener("click", (event) => {
-  const showAllButton = event.target.closest("[data-show-all]");
-  if (!showAllButton) return;
-  searchInput.value = "";
-  currentProductPage = 0;
-  document.querySelectorAll(".category-card").forEach((el) => el.classList.remove("active"));
-  renderProducts(products);
+  document.querySelector("#produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));
