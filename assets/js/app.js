@@ -237,11 +237,6 @@ function renderCart() {
     cart.reduce((sum, item) => sum + item.qty * item.price, 0),
   );
 }
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
-  })[char]);
-}
 function renderProducts(items) {
   currentProductItems = Array.isArray(items) ? items : [];
   const pageSize = 8;
@@ -254,17 +249,7 @@ function renderProducts(items) {
     : "0 produto(s)";
 
   if (!currentProductItems.length) {
-    const query = searchInput.value.trim();
-    grid.innerHTML = query
-      ? `<section class="search-empty-state" role="status" aria-live="polite">
-          <div class="search-empty-icon" aria-hidden="true"><i class="fa-solid fa-basket-shopping"></i><span><i class="fa-solid fa-magnifying-glass"></i></span></div>
-          <p class="search-empty-eyebrow">BUSCA CONCLUÍDA</p>
-          <h3>Não encontramos esse produto</h3>
-          <p>Não encontramos resultados para <strong>“${escapeHtml(query)}”</strong>.</p>
-          <small>Confira a escrita ou tente buscar por outro nome ou categoria.</small>
-          <button type="button" class="search-empty-clear" data-clear-search><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Limpar pesquisa</button>
-        </section>`
-      : '<div class="loading">Nenhum produto encontrado.</div>';
+    grid.innerHTML = '<div class="loading">Nenhum produto encontrado.</div>';
     updateProductsNavigation();
     return;
   }
@@ -326,39 +311,39 @@ async function loadProducts() {
     }
     return;
   }
-  const { data, error } = await supabase
-    .from("storefront_products")
-    .select("id,name,price,unit,image_path,category_name,available")
-    .order("name");
-  if (error) {
-    grid.innerHTML =
-      '<div class="loading">Falha ao carregar catálogo. Verifique a migration e as políticas RLS.</div>';
+  try {
+    const { data, error } = await supabase
+      .from("storefront_products")
+      .select("id,name,price,unit,image_path,category_name,available")
+      .order("name");
+
+    if (error) throw error;
+
+    products = await Promise.all(
+      (data || []).map(async (product) => {
+        const sourceUrl = product.image_path
+          ? supabase.storage
+              .from("product-images")
+              .getPublicUrl(product.image_path).data.publicUrl + "?v=3"
+          : "";
+        return { ...product, image_url: await cleanRemoteImageUrl(sourceUrl) };
+      }),
+    );
+
+    renderProducts(products);
+    if (!products.length) {
+      grid.innerHTML =
+        '<div class="loading">Nenhum produto ativo foi encontrado. Confira se os produtos estão ativos no painel administrativo.</div>';
+      count.textContent = "Catálogo vazio";
+    }
+  } catch (error) {
+    console.error("[Mercado Jesi] Erro ao carregar catálogo:", error);
+    const detail = String(error?.message || error?.details || error?.hint || "Falha de conexão com o catálogo").slice(0, 220);
+    grid.innerHTML = `<div class="loading">Não foi possível carregar os produtos.<br><small>Detalhe: ${escapeHtml(detail)}</small><br><small>Confira a conexão com o Supabase e se as migrations do catálogo foram aplicadas.</small></div>`;
     count.textContent = "Erro ao carregar";
-    console.error(error);
-    return;
   }
-  products = await Promise.all(
-    (data || []).map(async (product) => {
-      const sourceUrl = product.image_path
-        ? supabase.storage
-            .from("product-images")
-            .getPublicUrl(product.image_path).data.publicUrl + "?v=2"
-        : "";
-      return { ...product, image_url: await cleanRemoteImageUrl(sourceUrl) };
-    }),
-  );
-  renderProducts(products);
 }
 grid.addEventListener("click", (event) => {
-  const clearButton = event.target.closest("[data-clear-search]");
-  if (clearButton) {
-    searchInput.value = "";
-    currentProductPage = 0;
-    document.querySelectorAll(".category-card").forEach((el) => el.classList.remove("active"));
-    renderProducts(products);
-    searchInput.focus();
-    return;
-  }
   const button = event.target.closest("[data-add]");
   if (!button) return;
   const p = products.find((item) => item.id === button.dataset.add);
@@ -374,9 +359,9 @@ grid.addEventListener("click", (event) => {
   renderCart();
   notify(`${p.name} adicionado à sacola.`);
 });
-function applyProductSearch() {
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
   currentProductPage = 0;
-  document.querySelectorAll(".category-card").forEach((el) => el.classList.remove("active"));
   const q = searchInput.value.trim().toLocaleLowerCase("pt-BR");
   renderProducts(
     products.filter((p) =>
@@ -385,20 +370,13 @@ function applyProductSearch() {
         .includes(q),
     ),
   );
-}
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
-  applyProductSearch();
-  document.querySelector("#produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
-searchInput.addEventListener("input", applyProductSearch);
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));
 document.querySelector("#category-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
   currentProductPage = 0;
-  searchInput.value = "";
   document
     .querySelectorAll(".category-card")
     .forEach((el) => el.classList.toggle("active", el === button));
