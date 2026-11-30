@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#176b43">
+  <meta name="description" content="Acompanhe a situação e as atualizações do seu pedido no Mercado Jesi.">
+  <title>Acompanhar pedido | Mercado Jesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    :root {
+      --track-ink: #1f3026;
+      --track-muted: #7b8980;
+      --track-line: #e5ebe6;
+      --track-green-soft: #eaf4ed;
+    }
+
+    .track-page {
+      min-height: 100vh;
+      padding: clamp(28px, 6vw, 68px) 20px;
+      background: linear-gradient(135deg, #f3f7f3 0%, #f8f9f5 58%, #f1f6f1 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .track-wrap {
+      width: min(620px, 100%);
+      margin: auto;
+    }
+
+    .track-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px 3px;
+      color: var(--green);
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: color .18s ease, transform .18s ease;
+    }
+
+    .track-back:hover {
+      color: var(--green-dark);
+      transform: translateX(-2px);
+    }
+
+    .track-card {
+      padding: clamp(24px, 4vw, 34px);
+      background: #fff;
+      border: 1px solid var(--track-line);
+      border-radius: 16px;
+      box-shadow: 0 8px 28px rgba(23, 63, 42, .06);
+    }
+
+    .track-head .eyebrow {
+      display: inline-block;
+      margin-bottom: 9px;
+      font-size: 9px;
+    }
+
+    .track-head h1 {
+      margin: 0;
+      color: var(--track-ink);
+      font-size: clamp(23px, 4vw, 29px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -.045em;
+    }
+
+    .track-head p {
+      max-width: 510px;
+      margin: 10px 0 0;
+      color: var(--track-muted);
+      font-size: 12px;
+      line-height: 1.7;
+    }
+
+    .track-saved-code {
+      margin-top: 20px;
+      padding: 15px;
+      border: 1px solid #dcebe0;
+      border-radius: 11px;
+      background: #f4faf5;
+    }
+
+    .track-saved-code[hidden] {
+      display: none;
+    }
+
+    .track-saved-code-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #28563b;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .track-saved-code-value {
+      display: block;
+      margin: 10px 0;
+      padding: 10px;
+      overflow-wrap: anywhere;
+      border: 1px solid #e1ebe3;
+      border-radius: 8px;
+      background: #fff;
+      color: #174c30;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.55;
+      user-select: all;
+    }
+
+    .track-saved-code-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .track-saved-code-actions button {
+      min-height: 36px;
+      padding: 8px 10px;
+      border: 1px solid #d5e5d9;
+      border-radius: 8px;
+      background: #fff;
+      color: #286548;
+      font: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .track-saved-code-actions button:hover {
+      border-color: #70a986;
+      background: #edf7ef;
+    }
+
+    .track-saved-code-feedback {
+      min-height: 15px;
+      margin: 8px 0 0;
+      color: #347b59;
+      font-size: 10px;
+    }
+
+    .track-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 25px 0 0;
+    }
+
+    .track-form label {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      min-width: 0;
+      color: #53645a;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .track-form input {
+      width: 100%;
+      min-width: 0;
+      min-height: 42px;
+      padding: 10px 11px;
+      border: 1px solid #e1e9e1;
+      border-radius: 8px;
+      background: #fbfdfb;
+      color: var(--track-ink);
+      font: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      outline: 0;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+
+    .track-form input::placeholder {
+      color: #a0aaa3;
+    }
+
+    .track-form input:hover {
+      border-color: #cbd9ce;
+    }
+
+    .track-form input:focus {
+      border-color: #70a986;
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(23, 107, 67, .07);
+    }
+
+    .track-form .wide {
+      grid-column: 1 / -1;
+    }
+
+    .track-btn {
+      width: 100%;
+      min-height: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      margin-top: 2px;
+      padding: 0 16px;
+      border: 0;
+      border-radius: 9px;
+      background: #347b59;
+      color: #fff;
+      font: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .18s ease, transform .18s ease, box-shadow .18s ease;
+    }
+
+    .track-btn:hover {
+      background: #286548;
+      box-shadow: 0 5px 14px rgba(23, 107, 67, .12);
+    }
+
+    .track-btn:active {
+      transform: scale(.99);
+    }
+
+    .track-btn:focus-visible {
+      outline: 3px solid rgba(23, 107, 67, .16);
+      outline-offset: 2px;
+    }
+
+    .track-btn:disabled {
+      opacity: .65;
+      cursor: wait;
+    }
+
+    .track-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      margin: 20px 0 0;
+      padding: 15px 13px;
+      border: 1px solid #edf1ed;
+      border-radius: 9px;
+      background: #fbfdfb;
+      color: var(--track-muted);
+      font-size: 10px;
+      line-height: 1.6;
+    }
+
+    .track-note i {
+      margin-top: 2px;
+      color: #5d9672;
+    }
+
+    .track-result {
+      margin-top: 18px;
+      padding: 16px;
+      border: 1px solid var(--track-line);
+      border-radius: 11px;
+      background: #fbfdfb;
+      color: var(--track-ink);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .track-result>p {
+      margin: 8px 0 0;
+      color: var(--track-muted);
+    }
+
+    .track-status {
+      color: var(--green-dark);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.4;
+    }
+
+    .track-timeline {
+      display: grid;
+      gap: 9px;
+      margin-top: 15px;
+    }
+
+    .track-event {
+      padding: 11px 13px;
+      border: 1px solid #e9f0ea;
+      border-left: 3px solid #70a986;
+      border-radius: 7px;
+      background: #fff;
+      font-size: 11px;
+    }
+
+    .track-event strong {
+      color: #34483a;
+    }
+
+    .track-event small {
+      display: block;
+      margin-top: 3px;
+      color: var(--track-muted);
+      line-height: 1.5;
+    }
+
+    .track-live-map {
+      margin-top: 16px;
+      overflow: hidden;
+      border: 1px solid #dfe9e1;
+      border-radius: 11px;
+      background: #fff;
+    }
+
+    .track-map-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 13px;
+      color: #28563b;
+    }
+
+    .track-map-heading strong {
+      font-size: 12px;
+    }
+
+    .track-map-heading span {
+      color: var(--track-muted);
+      font-size: 10px;
+    }
+
+    .track-live-map iframe {
+      display: block;
+      width: 100%;
+      height: 300px;
+      border: 0;
+      background: #edf2ed;
+    }
+
+    .track-live-map>a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      color: #286548;
+      font-size: 11px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .track-live-wait {
+      margin-top: 16px;
+      padding: 15px;
+      border: 1px dashed #cbdccf;
+      border-radius: 10px;
+      background: #f5f9f5;
+    }
+
+    .track-live-wait strong {
+      color: #28563b;
+    }
+
+    .track-live-wait p,
+    .track-auto-refresh {
+      margin: 6px 0 0;
+      color: var(--track-muted);
+      font-size: 10px;
+    }
+
+    .track-auto-refresh {
+      text-align: center;
+    }
+
+    .track-share-link {
+      display: grid;
+      justify-items: center;
+      gap: 6px;
+      margin-top: 14px;
+    }
+
+    .track-share-link button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 38px;
+      padding: 8px 15px;
+      border: 1px solid #d8e5dc;
+      border-radius: 10px;
+      background: #f3f8f4;
+      color: #28563b;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+
+
+    .track-share-link button:hover {
+      background: #e7f2e9;
+      border-color: #b8d3bf;
+      transform: translateY(-1px);
+    }
+
+
+    .track-share-link small {
+      color: var(--track-muted);
+      font-size: 10px;
+      text-align: center;
+    }
+
+
+    .track-error {
+      color: #a94438 !important;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 560px) {
+      .track-page {
+        min-height: 100svh;
+        padding: 24px 14px;
+        align-items: flex-start;
+      }
+
+      .track-card {
+        padding: 22px 18px;
+        border-radius: 14px;
+      }
+
+      .track-form {
+        grid-template-columns: 1fr;
+        gap: 13px;
+        margin-top: 21px;
+      }
+
+      .track-form .wide {
+        grid-column: auto;
+      }
+
+      .track-head p {
+        font-size: 11px;
+      }
+
+      .track-note {
+        margin-top: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      .track-back,
+      .track-form input,
+      .track-btn {
+        transition: none;
+      }
+    }
+
+
+    /* Identidade visual Mercado Jesi */
+    .track-page{position:relative;overflow:hidden;min-height:100vh;padding:34px 20px 56px;background:radial-gradient(ellipse at 12% 8%,rgba(244,214,78,.18),transparent 30%),radial-gradient(ellipse at 92% 90%,rgba(44,104,75,.12),transparent 32%),#f6f8f3;align-items:flex-start}
+    .track-page:before,.track-page:after{content:"";position:absolute;border:1px solid rgba(44,104,75,.08);border-radius:50%;pointer-events:none}
+    .track-page:before{width:420px;height:420px;top:-270px;right:-110px}.track-page:after{width:300px;height:300px;bottom:-210px;left:-130px}
+    .track-wrap{position:relative;z-index:1;width:min(680px,100%)}
+    .track-brandbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 25px;padding:0 4px}
+    .track-brandbar>a{display:inline-flex;align-items:center}.track-brandbar img{display:block;width:174px;max-height:66px;object-fit:contain}
+    .track-brandbar>span{display:inline-flex;align-items:center;gap:8px;color:#617368;font-size:10px;font-weight:800;text-align:right}.track-brandbar>span i{color:var(--green);font-size:14px}
+    .track-back{margin-bottom:14px;padding:8px 12px;border-radius:30px;background:rgba(255,255,255,.72);font-size:11px}
+    .track-card{padding:clamp(26px,5vw,42px);border:1px solid rgba(44,104,75,.11);border-radius:25px;box-shadow:0 22px 65px rgba(30,70,45,.10);}
+    .track-head{text-align:center}.track-welcome-icon{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 15px;border-radius:19px;background:linear-gradient(145deg,#f9e889,#f4d64e);color:#28563b;font-size:24px;box-shadow:0 8px 18px rgba(190,158,27,.18)}
+    .track-head .eyebrow{margin-bottom:10px;color:#65816d;font-size:10px;letter-spacing:.13em}.track-head h1{font-size:clamp(27px,5vw,35px);letter-spacing:-.055em}.track-head p{margin:12px auto 0;font-size:13px;line-height:1.75;max-width:480px}
+    .track-benefits{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:19px}.track-benefits span{display:inline-flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid #e7eee6;border-radius:30px;background:#fbfdf9;color:#5e7564;font-size:10px;font-weight:800}.track-benefits i{color:#347b59}
+    .track-auth-panel{max-width:440px;margin:30px auto 0;padding:21px;border:1px solid #edf1eb;border-radius:18px;background:linear-gradient(180deg,#fff,#fcfdfb);box-shadow:0 8px 24px rgba(34,70,44,.045)}
+    .track-auth-tabs{gap:6px;padding:5px;border:1px solid #e9eee7;border-radius:13px;background:#f4f7f2}.track-auth-tabs button{min-height:42px;border-radius:10px;font-size:11px;transition:all .2s ease}.track-auth-tabs button:hover{color:#214e39}.track-auth-tabs button.is-active{background:#2c684b;color:#fff;box-shadow:0 5px 13px rgba(44,104,75,.2)}
+    .track-form{grid-template-columns:1fr;gap:13px;margin-top:20px}.track-form label{gap:8px;color:#46594c;font-size:11px}.track-form input{min-height:49px;padding:12px 14px;border:1px solid #e2eae1;border-radius:11px;background:#f9fbf8;font-size:13px}.track-form input:focus{border-color:#70a986;box-shadow:0 0 0 4px rgba(44,104,75,.09)}
+    .track-btn{min-height:50px;margin-top:5px;border-radius:12px;background:linear-gradient(135deg,#347b59,#24583e);box-shadow:0 8px 17px rgba(44,104,75,.18);font-size:12px;letter-spacing:.01em;transition:transform .2s,box-shadow .2s,filter .2s}.track-btn:hover{background:linear-gradient(135deg,#286548,#1d4b34);box-shadow:0 11px 22px rgba(44,104,75,.24);transform:translateY(-1px)}.track-btn:disabled{transform:none}
+    .track-link-button{display:block;margin:14px auto 0;padding:8px 12px;border-radius:9px}.track-link-button:hover{text-decoration:underline;background:#f3f8f2}
+    .track-feedback{text-align:center;margin:12px 0 0;font-size:11px}.track-account-heading{margin-top:30px;padding:18px;border-radius:16px;background:linear-gradient(120deg,#f1f7ef,#fff8dc);border:1px solid #e9eedf}.track-account-heading h2{font-size:23px}.track-signout{min-height:38px;padding:9px 14px;border-radius:10px;transition:all .2s}.track-signout:hover{background:#fff1ef;border-color:#f0c8c2;color:#a33c30}
+    .track-orders-list{gap:15px}.track-order-card{padding:19px;border:1px solid #e7eee6;border-radius:16px;box-shadow:0 5px 17px rgba(35,68,44,.045);transition:transform .2s,box-shadow .2s}.track-order-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,68,44,.08)}.track-order-top strong{font-size:14px}.track-order-status{padding:7px 11px;border-radius:30px;font-size:10px}.track-order-code{padding:14px;border:1px dashed #cbdccf;border-radius:12px;background:#f5faf4}.track-order-code code{font-size:12px;letter-spacing:.02em}.track-order-items{font-size:11px}.track-order-events p{font-size:11px}
+    .track-order-copy{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border:1px solid #d5e5d9;border-radius:9px;background:#fff;color:#286548;font:inherit;font-size:10px;font-weight:800;cursor:pointer;transition:all .18s}.track-order-copy:hover{background:#eaf4ed;border-color:#9fc4a9}
+    .track-order-empty{padding:30px 18px;border:1px dashed #d5e2d4;border-radius:14px;background:#f8fbf7;line-height:1.7}
+    @media(max-width:560px){.track-page{padding:20px 13px 38px}.track-brandbar{margin-bottom:17px}.track-brandbar img{width:145px}.track-brandbar>span{max-width:145px;font-size:9px}.track-card{padding:24px 17px;border-radius:20px}.track-auth-panel{padding:15px;margin-top:24px}.track-account-heading{align-items:flex-start;padding:15px}.track-order-card{padding:15px}.track-benefits{gap:6px}.track-benefits span{font-size:9px;padding:7px 9px}}
+
+    .track-auth-panel{margin-top:24px}.track-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:5px;border-radius:10px;background:#f1f5f1}.track-auth-tabs button{border:0;border-radius:7px;padding:11px;background:transparent;color:#607067;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.track-auth-tabs button.is-active{background:#fff;color:#286548;box-shadow:0 2px 8px #173f2a12}.track-link-button{margin-top:14px;border:0;background:none;color:#347b59;font:inherit;font-size:11px;font-weight:800;cursor:pointer}.track-feedback{min-height:18px;color:#347b59;font-size:11px;line-height:1.5}.track-feedback.is-error{color:#b42318}.track-account-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:28px 0 16px}.track-account-heading h2{margin:0;color:var(--track-ink);font-size:21px}.track-account-heading p{margin:5px 0 0;color:var(--track-muted);font-size:11px}.track-signout{border:1px solid #dce7de;border-radius:8px;padding:9px 12px;background:#fff;color:#286548;font:inherit;font-size:10px;font-weight:800;cursor:pointer}.track-orders-list{display:grid;gap:13px}.track-order-card{padding:16px;border:1px solid var(--track-line);border-radius:12px;background:#fff}.track-order-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.track-order-top strong{color:#244b34;font-size:13px}.track-order-status{padding:5px 8px;border-radius:20px;background:#eaf4ed;color:#286548;font-size:9px;font-weight:800}.track-order-meta{margin:8px 0;color:var(--track-muted);font-size:10px}.track-order-code{margin-top:12px;padding:11px;border-radius:8px;background:#f4faf5}.track-order-code small{display:block;color:#607067;font-size:9px;font-weight:800}.track-order-code code{display:block;margin-top:6px;overflow-wrap:anywhere;color:#174c30;font-size:11px;font-weight:800}.track-order-items{margin:12px 0 0;padding-left:17px;color:#53645a;font-size:10px;line-height:1.7}.track-order-events{margin-top:12px;border-top:1px solid #edf1ed;padding-top:10px}.track-order-events p{margin:5px 0;color:#647269;font-size:10px}.track-order-empty{padding:24px 12px;text-align:center;color:#718077;font-size:12px;background:#f7faf7;border-radius:10px}
+
+    .track-saved-code{margin-top:22px;padding:15px;border:1px solid #dcebe0;border-radius:12px;background:#f4faf5}
+    .track-saved-code[hidden]{display:none}
+    .track-saved-code-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#28563b;font-size:10px;font-weight:800}
+    .track-clear-saved-codes{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:6px 9px;border:1px solid #ead7d7;border-radius:8px;background:#fff8f8;color:#b45151;font:inherit;font-size:9px;font-weight:800;cursor:pointer;transition:all .18s}
+    .track-clear-saved-codes:hover{background:#b45151;color:#fff;border-color:#b45151}
+    .track-saved-code-list{display:grid;gap:10px;margin-top:12px}
+    .track-saved-code-item{padding:11px;border:1px solid #e1ebe3;border-radius:9px;background:#fff}
+    .track-saved-code-item strong{display:block;color:#28563b;font-size:11px}
+    .track-saved-code-item code{display:block;margin:7px 0;overflow-wrap:anywhere;color:#174c30;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:11px;font-weight:800;user-select:all}
+    .track-saved-code-actions{display:flex;flex-wrap:wrap;gap:7px}
+    .track-saved-code-actions button{min-height:34px;padding:7px 10px;border:1px solid #d5e5d9;border-radius:8px;background:#fff;color:#286548;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+    .track-saved-code-feedback{min-height:14px;margin:7px 0 0;color:#347b59;font-size:10px}
+    .track-form{grid-template-columns:1fr;gap:11px}
+    .track-form label{color:#53645a;font-size:11px;font-weight:800}
+    .track-result{margin-top:22px;padding:17px;border:1px solid #e5ebe6;border-radius:12px;background:#fff;color:#53645a;font-size:12px;line-height:1.7}
+    .track-result.hidden{display:none}
+    .track-status{padding:12px;border-radius:9px;background:#eaf4ed;color:#24583e;font-weight:800}
+    .track-summary{margin:10px 0;color:#647269}
+    .track-timeline{display:grid;gap:12px;margin-top:17px}
+    .track-event{padding:11px 12px;border-left:3px solid #70a986;border-radius:0 8px 8px 0;background:#f7faf7}
+    .track-event strong,.track-event small{display:block}
+    .track-event strong{color:#28563b}.track-event small{margin-top:3px;color:#7b8980;font-size:10px}
+    .track-error{color:#a94438!important}
+
+
+
+    .track-phone-lookup{margin:22px 0 8px;padding:18px;border:1px solid #dce9df;border-radius:12px;background:#f7fbf7}
+    .track-phone-lookup-head strong{color:#28563b;font-size:13px;font-weight:800}
+    .track-phone-lookup-head p{margin:7px 0 0;color:#68786d;font-size:11px;line-height:1.65}
+    .track-phone-lookup .track-form{margin-top:14px}
+    .track-phone-message{min-height:16px;margin:10px 0 0;color:#347b59;font-size:11px;line-height:1.5}
+    .track-phone-message.error{color:#a33b35}
+    .track-phone-orders{display:grid;gap:10px;margin-top:12px}
+    .track-phone-order{padding:13px;border:1px solid #e1ebe3;border-radius:9px;background:#fff}
+    .track-phone-order strong{display:block;color:#234b32;font-size:12px}
+    .track-phone-order p{margin:5px 0;color:#718076;font-size:10px}
+    .track-phone-order code{display:block;margin:8px 0;padding:8px;border-radius:6px;background:#f4f8f4;color:#174c30;overflow-wrap:anywhere;font-size:11px}
+    .track-phone-order button{min-height:34px;padding:7px 11px;border:1px solid #d5e5d9;border-radius:7px;background:#fff;color:#286548;font:inherit;font-size:10px;font-weight:800;cursor:pointer}
+    .track-phone-lookup form[hidden],.track-phone-orders[hidden]{display:none}
+  </style>
+</head>
+
+<body>
+  <main class="track-page">
+    <div class="track-wrap">
+      <header class="track-brandbar">
+        <a href="./index.html" aria-label="Mercado Jesi - página inicial"><img src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi"></a>
+        <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Acompanhe seu pedido pelo código</span>
+      </header>
+      <a class="track-back" href="./index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar à loja</a>
+      <section class="track-card" aria-labelledby="track-title">
+        <div class="track-head">
+          <span class="track-welcome-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+          <span class="eyebrow">MERCADO JESI · RASTREAMENTO DE PEDIDOS</span>
+          <h1 id="track-title">Acompanhe seu pedido</h1>
+          <p>Digite o código de rastreamento que recebeu ao finalizar sua compra. Você pode voltar aqui sempre que quiser para consultar as atualizações do pedido.</p>
+          <div class="track-benefits"><span><i class="fa-solid fa-key"></i> Sem cadastro ou senha</span><span><i class="fa-solid fa-rotate"></i> Atualização automática</span></div>
+        </div>
+        <div id="track-saved-code" class="track-saved-code" hidden>
+          <div class="track-saved-code-heading"><span><i class="fa-solid fa-bookmark" aria-hidden="true"></i> SEUS PEDIDOS SALVOS NESTE DISPOSITIVO</span><button type="button" id="track-clear-saved-codes" class="track-clear-saved-codes"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Limpar lista</button></div>
+          <div id="track-saved-code-list" class="track-saved-code-list"></div>
+          <p id="track-saved-code-feedback" class="track-saved-code-feedback" role="status" aria-live="polite"></p>
+        </div>
+        <section class="track-phone-lookup" aria-labelledby="phone-lookup-title">
+          <div class="track-phone-lookup-head">
+            <strong id="phone-lookup-title"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Esqueceu o código?</strong>
+            <p>Consulte seus pedidos antigos e recentes usando o telefone informado na compra. Enviaremos um código de confirmação para o e-mail cadastrado na compra.</p>
+          </div>
+          <form id="phone-lookup-form" class="track-form">
+            <label class="wide" for="lookup-phone">Telefone usado na compra</label>
+            <input class="wide" id="lookup-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
+            <button class="track-btn wide" type="submit" id="send-phone-code"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Enviar código por e-mail</button>
+          </form>
+          <form id="phone-verify-form" class="track-form" hidden>
+            <label class="wide" for="phone-otp">Código recebido por e-mail</label>
+            <input class="wide" id="phone-otp" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="8" placeholder="Digite o código de confirmação">
+            <button class="track-btn wide" type="submit"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Confirmar e ver meus pedidos</button>
+          </form>
+          <p id="phone-lookup-message" class="track-phone-message" role="status" aria-live="polite"></p>
+          <div id="phone-orders-list" class="track-phone-orders" hidden></div>
+        </section>
+        <form id="track-form" class="track-form">
+          <label class="wide" for="tracking_code">Código de rastreamento</label>
+          <input class="wide" id="tracking_code" name="tracking_code" type="text" required minlength="24" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Cole aqui seu código de rastreamento">
+          <button class="track-btn wide" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Acompanhar pedido</button>
+        </form>
+        <p class="track-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Você também pode recuperar seus pedidos pelo telefone verificado acima, sem precisar guardar o código.</span></p>
+        <div id="track-result" class="track-result hidden" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+<script type="module" src="assets/js/tracking.js"></script>
+<script type="module" src="assets/js/customer-orders-lookup.js"></script>
+<script type="module" src="assets/js/phone-mask.js"></script>
+<script type="module" src="assets/js/date-calendar-icons.js"></script>
+</body>
+
+</html>
