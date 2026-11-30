@@ -1,0 +1,11 @@
+.vscode/
+node_modules/
+AppData/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!.env.example
+supabase/.temp/
+supabase-data-backup.sql
