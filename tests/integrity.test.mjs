@@ -180,3 +180,12 @@ test('loja permite salvar produtos nos favoritos com autenticação',()=>{
   assert.match(app,/customer_favorites/);
   assert.match(read('index.html'),/customer-header-link/);
 });
+
+
+test('menu do painel tem um único conjunto de regras para tablets',()=>{
+  const css=read('assets/css/dashboard.css');
+  const tabletBlocks=[...css.matchAll(/@media\s*\(min-width:\s*761px\) and \(max-width:\s*1024px\)/g)];
+  assert.equal(tabletBlocks.length,1,'As regras específicas do menu tablet devem estar consolidadas');
+  assert.match(css,/\.mobile-menu\s*\{[\s\S]*?position:\s*fixed/);
+  assert.match(read('admin/dashboard.html'),/aria-controls="sidebar"/);
+});
