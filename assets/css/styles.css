@@ -232,8 +232,8 @@ body {
 }
 
 .hero-art {
-    border-radius: 60px 20px 60px 20px;
-    overflow: hidden;
+    border-radius: 0;
+    overflow: visible;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -245,6 +245,7 @@ body {
     width: 100%;
     height: 100%;
     object-fit: contain;
+    border-radius: 0;
 }
 
 .sun {
@@ -581,8 +582,8 @@ body {
         min-height: 0;
         height: clamp(210px, 62vw, 280px);
         margin: 0;
-        border-radius: 28px;
-        overflow: hidden;
+        border-radius: 0;
+        overflow: visible;
     }
 
     .hero-art img {
@@ -592,7 +593,7 @@ body {
         max-width: none;
         object-fit: contain;
         object-position: center;
-        border-radius: inherit;
+        border-radius: 0;
     }
 
     .hero h1 {
@@ -1564,7 +1565,7 @@ body>.home-select-menu>.home-select-option:disabled {
 /* Ajustes de identidade e navegação */
 .hero-art,
 .hero-art img {
-    border-radius: 22px;
+    border-radius: 0;
 }
 
 .search button {
@@ -1621,7 +1622,7 @@ body>.home-select-menu>.home-select-option:disabled {
 
     .hero-art,
     .hero-art img {
-        border-radius: 22px;
+        border-radius: 0;
     }
 
     .search button {
