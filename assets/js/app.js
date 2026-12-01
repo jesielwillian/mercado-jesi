@@ -249,7 +249,7 @@ function renderProducts(items) {
     : "0 produto(s)";
 
   if (!currentProductItems.length) {
-    grid.innerHTML = '<div class="loading">Nenhum produto encontrado.</div>';
+    grid.innerHTML = `<div class="product-not-found" role="status"><div class="product-not-found-icon"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i><span class="not-found-orbit"></span></div><span class="not-found-kicker">BUSCA NO MERCADO JESI</span><h3>Ops! Não encontramos esse produto.</h3><p>Não temos <strong>“${escapeHtml(searchInput.value.trim())}”</strong> no catálogo neste momento.</p><span class="not-found-hint"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Experimente outra palavra ou confira a ortografia.</span></div>`;
     updateProductsNavigation();
     return;
   }
@@ -350,17 +350,18 @@ grid.addEventListener("click", (event) => {
   renderCart();
   notify(`${p.name} adicionado à sacola.`);
 });
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+function filterProductsBySearch() {
   currentProductPage = 0;
   const q = searchInput.value.trim().toLocaleLowerCase("pt-BR");
-  renderProducts(
-    products.filter((p) =>
-      `${p.name} ${p.category_name || ""}`
-        .toLocaleLowerCase("pt-BR")
-        .includes(q),
-    ),
-  );
+  if (!q) { renderProducts(products); return; }
+  renderProducts(products.filter((p) =>
+    `${p.name} ${p.category_name || ""}`.toLocaleLowerCase("pt-BR").includes(q)
+  ));
+}
+searchInput.addEventListener("input", filterProductsBySearch);
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  filterProductsBySearch();
 });
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));

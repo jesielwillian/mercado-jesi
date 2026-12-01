@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176b43">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/webp" href="./assets/imagens/favicon.webp">
-  <link rel="apple-touch-icon" href="./assets/imagens/favicon.webp">
+  <link rel="icon" type="image/webp" href="./assets/imagens/favicon.">
+  <link rel="apple-touch-icon" href="./assets/imagens/favicon.png">
   <meta name="description" content="Mercado Jesi: qualidade, economia e praticidade pertinho de você.">
   <title>Mercado Jesi | Tudo pertinho de você</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,14 +42,14 @@
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow">MERCADO JESI • ECONOMIA PERTO DE VOCÊ</span>
-        <h1>Sua compra do dia a dia, <em>muito mais fácil.</em></h1>
+        <h1 class="hero-typewriter"><span class="hero-typewriter-text" aria-label="Sua compra do dia a dia, muito mais fácil."></span><span class="typewriter-caret" aria-hidden="true"></span></h1>
         <p>Encontre seus produtos favoritos com praticidade, qualidade e aquele atendimento de mercado de bairro.</p>
         <a class="primary-button" href="#produtos">Ver produtos <span><i class="fa-solid fa-arrow-right"
               aria-hidden="true"></i></span></a>
         <div class="trust-row"><span>✓ Produtos selecionados</span><span>✓ Atendimento próximo</span></div>
       </div>
       <div class="hero-art">
-        <img src="assets/imagens/imagem-home.webp" alt="Carrinho cheio de produtos do Mercado Jesi">
+        <img src="assets/imagens/imagem-hero.webp" alt="Carrinho cheio de produtos do Mercado Jesi">
       </div>
     </section>
 
@@ -170,6 +170,7 @@
   <script type="module" src="./assets/js/currency-mask.js"></script>
   <script type="module" src="./assets/js/home-selects.js"></script>
   <script type="module" src="./assets/js/app.js"></script>
+  <script type="module" src="./assets/js/hero-typewriter.js"></script>
   <script type="module" src="./assets/js/labels-inert.js"></script>
   <script type="module" src="./assets/js/contact.js"></script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("PWA indisponível:", error)));</script>
