@@ -276,7 +276,6 @@ function renderProducts(items) {
         <h3>Produto não encontrado</h3>
         <p>Não encontramos nenhum produto para <strong>“${escapeHtml(searchInput.value.trim())}”</strong>.</p>
         <small>Confira a escrita ou tente pesquisar por outro nome.</small>
-        <button type="button" class="product-search-clear" data-clear-search>Limpar pesquisa</button>
       </div>`;
       count.textContent = "0 resultados";
     } else {
@@ -393,26 +392,18 @@ grid.addEventListener("click", (event) => {
   renderCart();
   notify(`${p.name} adicionado à sacola.`);
 });
-searchForm.addEventListener("submit", (event) => {
-  event.preventDefault();
+searchForm.addEventListener("submit", (event) => event.preventDefault());
+searchInput.addEventListener("input", () => {
   currentSearchQuery = normalizeProductSearch(searchInput.value);
   document
     .querySelectorAll(".category-card")
     .forEach((el) => el.classList.remove("active"));
 
-  // Se a pesquisa acontecer durante o carregamento, ela será aplicada
-  // assim que a lista original terminar de carregar.
+  // A pesquisa é aplicada automaticamente enquanto o usuário digita.
   if (!productsLoaded) {
     count.textContent = "Carregando catálogo...";
     return;
   }
-  renderFilteredProducts();
-});
-
-grid.addEventListener("click", (event) => {
-  if (!event.target.closest("[data-clear-search]")) return;
-  currentSearchQuery = "";
-  searchInput.value = "";
   renderFilteredProducts();
 });
 productsPrev.addEventListener("click", () => moveProducts(-1));
