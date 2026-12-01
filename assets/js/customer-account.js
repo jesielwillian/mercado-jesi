@@ -1,384 +1,441 @@
+/* Mercado Jesi | Área do cliente */
 import { supabase, isSupabaseConfigured } from "./supabase.js";
 
-const $ = (selector) => document.querySelector(selector);
+const $ = (selector, scope = document) => scope.querySelector(selector);
+const $$ = (selector, scope = document) => [...scope.querySelectorAll(selector)];
+const CART_STORAGE_KEY = "mercado-jesi:cart:v1";
 const authCard = $("#customer-auth-card");
 const dashboard = $("#customer-dashboard");
-const authForm = $("#customer-auth-form");
-const feedback = $("#customer-feedback");
-const nameField = $("#customer-name-field");
-const phoneField = $("#customer-phone-field");
-const forgotButton = $("#customer-forgot");
-<<<<<<< HEAD
-=======
-let activeCustomer = null;
->>>>>>> 58e3fe2 (Mercado Jesi)
-let authMode = "login";
+const feedback = $("#customer-auth-feedback");
+let currentUser = null;
+let currentCustomer = null;
+let accountLoadPromise = null;
 
+const escapeHtml = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+}[char]));
+const money = (value) => new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(Number(value) || 0);
+const dateTime = (value) => new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeStyle: "short" }).format(new Date(value));
 const statusLabels = {
-  pending: "Aguardando confirmação", confirmed: "Confirmado", preparing: "Em preparação",
-  ready: "Pronto para retirada", out_for_delivery: "Saiu para entrega", completed: "Concluído", cancelled: "Cancelado",
+  pending: "Aguardando confirmação",
+  confirmed: "Confirmado",
+  preparing: "Em preparação",
+  ready: "Pronto para retirada",
+  out_for_delivery: "Saiu para entrega",
+  completed: "Concluído",
+  cancelled: "Cancelado",
 };
-const money = (value) => Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
-const date = (value) => value ? new Date(value).toLocaleDateString("pt-BR", { day: "2-digit", month: "long", year: "numeric" }) : "—";
 
-function showFeedback(message, isError = false) {
-  feedback.textContent = message;
-  feedback.classList.toggle("error", isError);
+function setFeedback(element, message, isError = false) {
+  if (!element) return;
+  element.textContent = message;
+  element.classList.toggle("is-error", isError);
 }
-
-function setMode(mode) {
-  authMode = mode;
-  const signup = mode === "signup";
-  const recovery = mode === "recovery";
-  document.querySelectorAll("[data-auth-mode]").forEach((button) => {
-    const active = button.dataset.authMode === mode;
+function setBusy(form, busy, label = "Processando...") {
+  const button = $("button[type='submit']", form);
+  if (!button) return;
+  if (busy) {
+    button.dataset.originalText = button.innerHTML;
+    button.disabled = true;
+    button.textContent = label;
+  } else {
+    button.disabled = false;
+    if (button.dataset.originalText) button.innerHTML = button.dataset.originalText;
+  }
+}
+function showAuth(message = "", isError = false) {
+  authCard.hidden = false;
+  dashboard.hidden = true;
+  $(".customer-auth-tabs").hidden = false;
+  $("#customer-recovery-form").hidden = true;
+  setFeedback(feedback, message, isError);
+}
+function showDashboard() {
+  authCard.hidden = true;
+  dashboard.hidden = false;
+  setFeedback(feedback, "");
+}
+function switchAuthTab(tab) {
+  $$("[data-auth-tab]").forEach((button) => {
+    const active = button.dataset.authTab === tab;
     button.classList.toggle("is-active", active);
     button.setAttribute("aria-selected", String(active));
   });
-  nameField.hidden = !signup;
-  phoneField.hidden = !signup;
-  $("#customer-password-confirm-field").hidden = !recovery;
-  nameField.querySelector("input").required = signup;
-  authForm.elements.password_confirm.required = recovery;
-  $("#auth-title").textContent = recovery ? "Crie uma nova senha" : signup ? "Crie sua conta" : "Entre na sua conta";
-  $("#auth-subtitle").textContent = recovery ? "Escolha uma senha nova para sua conta." : signup ? "É rápido e você acompanha tudo por aqui." : "Que bom ter você de volta!";
-  $("#auth-submit-label").textContent = recovery ? "Salvar nova senha" : signup ? "Criar minha conta" : "Entrar na minha conta";
-  forgotButton.hidden = signup || recovery;
-  authForm.elements.password.autocomplete = signup || recovery ? "new-password" : "current-password";
-  authForm.elements.password.placeholder = recovery ? "Digite sua nova senha" : "Mínimo de 8 caracteres";
-  showFeedback("");
+  $("#customer-login-form").hidden = tab !== "login";
+  $("#customer-signup-form").hidden = tab !== "signup";
+  $("#customer-recovery-form").hidden = true;
+  $(".customer-auth-tabs").hidden = false;
+  $("#auth-title").textContent = tab === "login" ? "Entre na sua conta" : "Crie sua conta";
+  $("#auth-description").textContent = tab === "login"
+    ? "Use seu e-mail e senha para acessar seus pedidos e informações."
+    : "Cadastre-se para acompanhar suas compras e salvar seus dados.";
+  setFeedback(feedback, "");
 }
-
-document.querySelectorAll("[data-auth-mode]").forEach((button) => button.addEventListener("click", () => setMode(button.dataset.authMode)));
-
-$(".password-toggle").addEventListener("click", () => {
-  const input = authForm.elements.password;
-  const visible = input.type === "password";
-  input.type = visible ? "text" : "password";
-  $(".password-toggle i").className = visible ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
-});
-
-function renderOrders(orders) {
-  const list = $("#customer-orders-list");
-  list.replaceChildren();
-  if (!orders.length) {
-    const empty = document.createElement("div");
-    empty.className = "customer-empty-orders";
-    empty.innerHTML = '<i class="fa-solid fa-basket-shopping" aria-hidden="true"></i><strong>Suas próximas compras aparecem aqui</strong><p>Quando você fizer um pedido usando este e-mail, poderá acompanhar tudo por esta área.</p><a href="./index.html#produtos">Explorar produtos <i class="fa-solid fa-arrow-right"></i></a>';
-    list.append(empty);
-    return;
-  }
-
-  orders.forEach((order) => {
-    const card = document.createElement("article");
-    card.className = "customer-order-card";
-    const top = document.createElement("div");
-    top.className = "customer-order-top";
-    const identity = document.createElement("div");
-    const number = document.createElement("strong");
-    number.className = "customer-order-number";
-    number.textContent = `Pedido #${order.order_number}`;
-    const created = document.createElement("small");
-    created.className = "customer-order-date";
-    created.textContent = date(order.created_at);
-    identity.append(number, created);
-    const status = document.createElement("span");
-    status.className = `customer-order-status${order.status === "pending" ? " is-pending" : ""}${order.status === "cancelled" ? " is-cancelled" : ""}`;
-    status.textContent = statusLabels[order.status] || order.status;
-    top.append(identity, status);
-
-    const items = document.createElement("div");
-    items.className = "customer-order-items";
-    const itemRows = Array.isArray(order.order_items) ? order.order_items : [];
-    items.textContent = itemRows.length
-      ? itemRows.map((item) => `${Number(item.quantity).toLocaleString("pt-BR")} × ${item.product_name}`).join(" · ")
-      : "Itens do pedido";
-
-    const bottom = document.createElement("div");
-    bottom.className = "customer-order-bottom";
-    const fulfillment = document.createElement("small");
-    fulfillment.textContent = order.fulfillment === "pickup" ? "Retirada no mercado" : "Entrega";
-    const total = document.createElement("strong");
-    total.textContent = money(order.total);
-    bottom.append(fulfillment, total);
-<<<<<<< HEAD
-    card.append(top, items, bottom);
-=======
-    const actions = document.createElement("div");
-    actions.className = "customer-order-bottom";
-    const repeat = document.createElement("button");
-    repeat.type = "button";
-    repeat.className = "customer-outline-button";
-    repeat.innerHTML = '<i class="fa-solid fa-rotate-right"></i> Comprar novamente';
-    repeat.addEventListener("click", () => repeatOrder(itemRows));
-    actions.append(repeat);
-    card.append(top, items, bottom, actions);
->>>>>>> 58e3fe2 (Mercado Jesi)
-    list.append(card);
+function showRecovery() {
+  authCard.hidden = false;
+  dashboard.hidden = true;
+  $(".customer-auth-tabs").hidden = true;
+  $("#customer-login-form").hidden = true;
+  $("#customer-signup-form").hidden = true;
+  $("#customer-recovery-form").hidden = false;
+  $("#auth-title").textContent = "Redefina sua senha";
+  $("#auth-description").textContent = "Crie uma nova senha para continuar acessando sua conta.";
+  setFeedback(feedback, "");
+}
+function switchSection(name) {
+  $$("[data-section]").forEach((button) => button.classList.toggle("is-active", button.dataset.section === name));
+  $$("[data-panel]").forEach((panel) => {
+    const active = panel.dataset.panel === name;
+    panel.classList.toggle("is-active", active);
+    panel.hidden = !active;
   });
 }
 
 async function loadAccount(user) {
-  authCard.hidden = true;
-<<<<<<< HEAD
-=======
-  $("#customer-welcome").hidden = true;
->>>>>>> 58e3fe2 (Mercado Jesi)
-  dashboard.hidden = false;
-  $("#customer-first-name").textContent = (user.user_metadata?.full_name || user.email?.split("@")[0] || "cliente").trim().split(/\s+/)[0];
-  $("#profile-email").textContent = user.email || "—";
-  $("#profile-name").textContent = user.user_metadata?.full_name || "—";
-  $("#profile-phone").textContent = user.user_metadata?.phone || "Não informado";
-<<<<<<< HEAD
-=======
-  $("#profile-name-input").value = user.user_metadata?.full_name || "";
-  $("#profile-email-input").value = user.email || "";
-  $("#profile-phone-input").value = user.user_metadata?.phone || "";
->>>>>>> 58e3fe2 (Mercado Jesi)
-  $("#customer-orders-list").innerHTML = '<div class="customer-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> Carregando seus pedidos...</div>';
-
+  if (accountLoadPromise && currentUser?.id === user.id) return accountLoadPromise;
+  currentUser = user;
+  accountLoadPromise = loadAccountData(user);
   try {
-    const { error: linkError } = await supabase.rpc("link_my_customer_account");
-    if (linkError && !String(linkError.message || "").includes("function")) throw linkError;
+    await accountLoadPromise;
+  } finally {
+    accountLoadPromise = null;
+  }
+}
+async function loadAccountData(user) {
+  const { error: linkError } = await supabase.rpc("link_my_customer_account");
+  if (linkError) {
+    showAuth(linkError.message?.includes("Confirme seu e-mail")
+      ? "Confirme seu e-mail pelo link enviado para sua caixa de entrada e depois entre novamente."
+      : (linkError.message || "Não foi possível carregar sua conta."), true);
+    return;
+  }
 
-    const { data: customer, error: customerError } = await supabase
-      .from("customers").select("id,full_name,email,phone").eq("profile_id", user.id).maybeSingle();
-    if (customerError) throw customerError;
+  const { data: customer, error } = await supabase
+    .from("customers")
+    .select("id,full_name,email,phone")
+    .eq("profile_id", user.id)
+    .single();
+  if (error || !customer) {
+    showAuth("Não foi possível localizar seu cadastro. Entre em contato com o Mercado Jesi.", true);
+    return;
+  }
 
-<<<<<<< HEAD
-    if (customer) {
-      $("#profile-name").textContent = customer.full_name || user.user_metadata?.full_name || "—";
-      $("#profile-phone").textContent = customer.phone || user.user_metadata?.phone || "Não informado";
-      const { data: orders, error: ordersError } = await supabase
-        .from("orders")
-        .select("id,order_number,status,total,created_at,fulfillment,order_items(product_name,quantity,unit,line_total)")
-=======
-    if (!customer) {
-      const { data: createdCustomer, error: createCustomerError } = await supabase
-        .from("customers")
-        .insert({ profile_id: user.id, full_name: user.user_metadata?.full_name || user.email?.split("@")[0] || "Cliente", email: user.email, phone: user.user_metadata?.phone || null })
-        .select("id,full_name,email,phone")
-        .single();
-      if (createCustomerError) throw createCustomerError;
-      customer = createdCustomer;
-    }
+  currentCustomer = customer;
+  showDashboard();
+  $("#customer-first-name").textContent = (customer.full_name || user.email || "cliente").split(" ")[0];
+  const profileForm = $("#customer-profile-form");
+  profileForm.elements.full_name.value = customer.full_name || "";
+  profileForm.elements.email.value = user.email || customer.email || "";
+  profileForm.elements.phone.value = customer.phone || "";
+  await Promise.all([loadOrders(), loadAddresses(), loadFavorites()]);
+}
 
-    if (customer) {
-      $("#profile-name").textContent = customer.full_name || user.user_metadata?.full_name || "—";
-      $("#profile-phone").textContent = customer.phone || user.user_metadata?.phone || "Não informado";
-      $("#profile-name-input").value = customer.full_name || "";
-      $("#profile-phone-input").value = customer.phone || "";
-      const { data: orders, error: ordersError } = await supabase
-        .from("orders")
-        .select("id,order_number,status,total,created_at,fulfillment,order_items(product_id,product_name,quantity,unit,line_total,unit_price)")
->>>>>>> 58e3fe2 (Mercado Jesi)
-        .eq("customer_id", customer.id)
-        .order("created_at", { ascending: false })
-        .limit(30);
-      if (ordersError) throw ordersError;
-      const safeOrders = orders || [];
-      $("#customer-order-count").textContent = String(safeOrders.length);
-      $("#customer-order-total").textContent = money(safeOrders.reduce((sum, order) => sum + Number(order.total || 0), 0));
-      renderOrders(safeOrders);
-<<<<<<< HEAD
-=======
-      activeCustomer = customer;
-      await loadAddresses(customer.id);
-      await loadFavorites(customer.id);
->>>>>>> 58e3fe2 (Mercado Jesi)
+async function loadOrders() {
+  const container = $("#customer-orders");
+  container.innerHTML = '<div class="customer-loading">Carregando seus pedidos...</div>';
+  const { data, error } = await supabase
+    .from("orders")
+    .select("id,order_number,status,fulfillment,total,created_at,order_items(id,product_id,product_name,unit,quantity,unit_price,line_total)")
+    .eq("customer_id", currentCustomer.id)
+    .order("created_at", { ascending: false })
+    .limit(30);
+  if (error) {
+    container.innerHTML = '<div class="customer-empty">Não foi possível carregar os pedidos. Atualize a página e tente novamente.</div>';
+    return;
+  }
+  $("#orders-count").textContent = `${data.length} ${data.length === 1 ? "pedido" : "pedidos"}`;
+  if (!data.length) {
+    container.innerHTML = '<div class="customer-empty"><i class="fa-solid fa-basket-shopping"></i><p>Você ainda não possui pedidos vinculados a esta conta.</p><a class="customer-small-button" href="./index.html#produtos">Começar a comprar</a></div>';
+    return;
+  }
+  container.innerHTML = data.map((order) => {
+    const items = order.order_items || [];
+    const itemText = items.map((item) => `${escapeHtml(item.quantity)} × ${escapeHtml(item.product_name)}`).join("<br>");
+    return `<article class="customer-order-card">
+      <div class="customer-order-top"><div><div class="customer-order-number">Pedido #${escapeHtml(order.order_number)}</div><div class="customer-order-date">${escapeHtml(dateTime(order.created_at))}</div></div><span class="customer-order-status">${escapeHtml(statusLabels[order.status] || order.status)}</span></div>
+      <div class="customer-order-meta"><span><i class="fa-solid fa-${order.fulfillment === "pickup" ? "store" : "truck"}"></i> ${order.fulfillment === "pickup" ? "Retirada" : "Entrega"}</span><strong>${money(order.total)}</strong></div>
+      <div class="customer-order-items">${itemText || "Itens não disponíveis"}</div>
+      <div class="customer-order-actions"><a class="customer-small-button" href="./rastreamento.html">Acompanhar pedido</a><button class="customer-small-button" type="button" data-repeat-order="${escapeHtml(order.id)}">Comprar novamente</button></div>
+    </article>`;
+  }).join("");
+}
+
+async function loadAddresses() {
+  const container = $("#customer-addresses");
+  const { data, error } = await supabase.from("addresses").select("*")
+    .eq("customer_id", currentCustomer.id)
+    .order("is_default", { ascending: false })
+    .order("created_at", { ascending: false });
+  if (error) {
+    container.innerHTML = '<div class="customer-empty">Não foi possível carregar seus endereços.</div>';
+    return;
+  }
+  if (!data.length) {
+    container.innerHTML = '<div class="customer-empty">Você ainda não cadastrou endereços.</div>';
+    return;
+  }
+  container.innerHTML = data.map((address) => `<article class="customer-address-card">
+    <div class="customer-address-top"><strong>${escapeHtml(address.label || "Endereço")}</strong>${address.is_default ? '<span class="customer-default-label">PRINCIPAL</span>' : ""}</div>
+    <p>${escapeHtml(address.recipient)}<br>${escapeHtml(address.street)}, ${escapeHtml(address.number)}${address.complement ? ` · ${escapeHtml(address.complement)}` : ""}<br>${escapeHtml(address.neighborhood)} · ${escapeHtml(address.city)}${address.state ? `/${escapeHtml(address.state)}` : ""}<br>${escapeHtml(address.postal_code || "")}</p>
+    <div class="customer-order-actions">${!address.is_default ? `<button class="customer-small-button" type="button" data-default-address="${escapeHtml(address.id)}">Definir principal</button>` : ""}<button class="customer-small-button danger" type="button" data-delete-address="${escapeHtml(address.id)}">Excluir</button></div>
+  </article>`).join("");
+}
+
+async function loadFavorites() {
+  const container = $("#customer-favorites");
+  const { data, error } = await supabase.from("customer_favorites")
+    .select("id,product_id,created_at")
+    .eq("customer_id", currentCustomer.id)
+    .order("created_at", { ascending: false });
+  if (error) {
+    container.innerHTML = '<div class="customer-empty">Não foi possível carregar seus favoritos.</div>';
+    return;
+  }
+  if (!data.length) {
+    container.innerHTML = '<div class="customer-empty">Você ainda não salvou produtos favoritos. Use o coração nos produtos da loja.</div>';
+    return;
+  }
+  const ids = data.map((favorite) => favorite.product_id);
+  const { data: products } = await supabase.from("storefront_products")
+    .select("id,name,price,unit,category_name").in("id", ids);
+  const byId = new Map((products || []).map((product) => [product.id, product]));
+  container.innerHTML = data.map((favorite) => {
+    const product = byId.get(favorite.product_id);
+    return `<article class="customer-favorite-card"><div><strong>${escapeHtml(product?.name || "Produto indisponível")}</strong><small>${product ? `${money(product.price)} / ${escapeHtml(product.unit || "un")}` : "Este produto não está mais no catálogo"}</small></div><button class="customer-small-button danger" type="button" data-remove-favorite="${escapeHtml(favorite.id)}">Remover</button></article>`;
+  }).join("");
+}
+
+$("#customer-login-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!isSupabaseConfigured || !supabase) return setFeedback(feedback, "O sistema de acesso está indisponível no momento.", true);
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  setBusy(form, true);
+  try {
+    const { data, error } = await supabase.auth.signInWithPassword({
+      email: String(values.get("email")).trim(),
+      password: String(values.get("password")),
+    });
+    if (error) throw error;
+    await loadAccount(data.user);
+  } catch (error) {
+    setFeedback(feedback, error.message || "Não foi possível entrar. Confira seus dados.", true);
+  } finally {
+    setBusy(form, false);
+  }
+});
+
+$("#customer-signup-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!isSupabaseConfigured || !supabase) return setFeedback(feedback, "O sistema de cadastro está indisponível no momento.", true);
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  setBusy(form, true);
+  try {
+    const { data, error } = await supabase.auth.signUp({
+      email: String(values.get("email")).trim(),
+      password: String(values.get("password")),
+      options: {
+        data: { full_name: String(values.get("full_name")).trim(), phone: String(values.get("phone")).trim() },
+        emailRedirectTo: `${location.origin}${location.pathname}`,
+      },
+    });
+    if (error) throw error;
+    if (data.session && data.user) {
+      await loadAccount(data.user);
     } else {
-      $("#customer-order-count").textContent = "0";
-      $("#customer-order-total").textContent = money(0);
-      renderOrders([]);
+      form.reset();
+      switchAuthTab("login");
+      setFeedback(feedback, "Cadastro iniciado! Confirme seu e-mail pelo link enviado para acessar sua conta.");
     }
   } catch (error) {
-    console.error("Não foi possível carregar a área do cliente:", error);
-    $("#customer-orders-list").innerHTML = '<div class="customer-empty-orders"><i class="fa-solid fa-circle-exclamation"></i><strong>Não foi possível carregar seus pedidos</strong><p>Atualize a página ou tente novamente em instantes.</p></div>';
+    setFeedback(feedback, error.message || "Não foi possível criar sua conta.", true);
+  } finally {
+    setBusy(form, false);
   }
-}
+});
 
-<<<<<<< HEAD
-=======
-function repeatOrder(items) {
-  const key = "mercado-jesi:cart:v1";
-  let cart = [];
-  try { cart = JSON.parse(localStorage.getItem(key) || "[]"); } catch { cart = []; }
-  (items || []).forEach((item) => {
-    if (!item.product_id) return;
-    const id = String(item.product_id);
-    const found = cart.find((entry) => String(entry.id) === id);
-    if (found) found.qty = Math.min(99, Number(found.qty || 1) + Number(item.quantity || 1));
-    else cart.push({ id, name: item.product_name, price: Number(item.unit_price || 0), qty: Math.min(99, Number(item.quantity || 1)), unit: item.unit || "un.", category_name: "Mercado" });
+$("#forgot-password").addEventListener("click", async () => {
+  if (!supabase) return setFeedback(feedback, "O sistema de recuperação está indisponível.", true);
+  const email = $("#customer-login-form").elements.email.value.trim();
+  if (!email) return setFeedback(feedback, "Informe seu e-mail no campo acima para receber o link de recuperação.", true);
+  const { error } = await supabase.auth.resetPasswordForEmail(email, {
+    redirectTo: `${location.origin}${location.pathname}`,
   });
-  localStorage.setItem(key, JSON.stringify(cart));
-  window.location.href = "./index.html#produtos";
-}
+  setFeedback(feedback, error ? error.message : "Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.");
+});
 
-async function loadAddresses(customerId) {
-  const target = $("#customer-address-list");
-  const { data, error } = await supabase.from("addresses").select("id,label,recipient,postal_code,street,number,complement,neighborhood,city,state,is_default").eq("customer_id", customerId).order("is_default", { ascending: false });
-  if (error) { target.innerHTML = '<div class="customer-empty-inline">Não foi possível carregar seus endereços.</div>'; return; }
-  target.replaceChildren();
-  if (!data?.length) { target.innerHTML = '<div class="customer-empty-inline">Nenhum endereço salvo. Adicione um para agilizar suas próximas compras.</div>'; return; }
-  data.forEach((address) => {
-    const card = document.createElement("article"); card.className = "customer-address-card";
-    const info = document.createElement("div");
-    const title = document.createElement("strong"); title.textContent = `${address.label || "Endereço"}${address.is_default ? " · Principal" : ""}`;
-    const details = document.createElement("small"); details.textContent = `${address.recipient} · ${address.street}, ${address.number}${address.complement ? `, ${address.complement}` : ""} · ${address.neighborhood || ""} · ${address.city}/${address.state} · CEP ${address.postal_code}`;
-    info.append(title, details);
-    const actions = document.createElement("div"); actions.className = "customer-address-actions";
-    const edit = document.createElement("button"); edit.type = "button"; edit.title = "Editar endereço"; edit.innerHTML = '<i class="fa-solid fa-pen"></i>'; edit.addEventListener("click", () => openAddressForm(address));
-    const remove = document.createElement("button"); remove.type = "button"; remove.title = "Excluir endereço"; remove.innerHTML = '<i class="fa-solid fa-trash"></i>'; remove.addEventListener("click", async () => { if (!confirm("Excluir este endereço?")) return; const { error: removeError } = await supabase.from("addresses").delete().eq("id", address.id); if (removeError) alert(removeError.message); else loadAddresses(customerId); });
-    actions.append(edit, remove); card.append(info, actions); target.append(card);
-  });
-}
-
-function openAddressForm(address = null) {
-  const form = $("#customer-address-form"); form.hidden = false; form.reset();
-  form.elements.id.value = address?.id || "";
-  ["label","recipient","postal_code","street","number","complement","neighborhood","city","state"].forEach((key) => { form.elements[key].value = address?.[key] || ""; });
-  form.elements.is_default.checked = Boolean(address?.is_default);
-  form.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-async function loadFavorites(customerId) {
-  const target = $("#customer-favorites-list");
-  const [favoritesResult, productsResult] = await Promise.all([
-    supabase.from("customer_favorites").select("id,product_id,products(id,name,price,unit)").eq("customer_id", customerId).order("created_at", { ascending: false }),
-    supabase.from("products").select("id,name,price,unit").eq("active", true).order("name").limit(300),
-  ]);
-  const select = $("#customer-favorite-form select");
-  if (!productsResult.error) {
-    select.replaceChildren(new Option("Escolha um produto para favoritar", ""));
-    productsResult.data.forEach((product) => select.add(new Option(`${product.name} · ${money(product.price)}`, product.id)));
+$("#customer-recovery-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const password = String(values.get("password"));
+  if (password !== String(values.get("password_confirm"))) {
+    return setFeedback(feedback, "As senhas não coincidem.", true);
   }
-  target.replaceChildren();
-  if (favoritesResult.error) { target.innerHTML = '<div class="customer-empty-inline">Aplique a atualização do banco para ativar os favoritos.</div>'; return; }
-  if (!favoritesResult.data?.length) { target.innerHTML = '<div class="customer-empty-inline">Você ainda não salvou produtos favoritos.</div>'; return; }
-  favoritesResult.data.forEach((favorite) => {
-    const product = favorite.products; if (!product) return;
-    const card = document.createElement("article"); card.className = "customer-favorite-card";
-    const info = document.createElement("div"); info.className = "favorite-info";
-    const name = document.createElement("strong"); name.textContent = product.name;
-    const price = document.createElement("small"); price.textContent = `${money(product.price)} · ${product.unit || "un."}`;
-    info.append(name, price);
-    const remove = document.createElement("button"); remove.type = "button"; remove.title = "Remover dos favoritos"; remove.innerHTML = '<i class="fa-solid fa-heart-crack"></i>';
-    remove.addEventListener("click", async () => { const { error } = await supabase.from("customer_favorites").delete().eq("id", favorite.id); if (error) alert(error.message); else loadFavorites(customerId); });
-    card.append(info, remove); target.append(card);
-  });
-}
+  setBusy(form, true);
+  const { error } = await supabase.auth.updateUser({ password });
+  setBusy(form, false);
+  if (error) return setFeedback(feedback, error.message || "Não foi possível atualizar sua senha.", true);
+  form.reset();
+  await supabase.auth.signOut();
+  showAuth("Senha atualizada. Entre com sua nova senha.");
+  switchAuthTab("login");
+  setFeedback(feedback, "Senha atualizada. Entre com sua nova senha.");
+});
 
 $("#customer-profile-form").addEventListener("submit", async (event) => {
-  event.preventDefault(); if (!activeCustomer) return;
-  const form = event.currentTarget; const full_name = form.elements.full_name.value.trim(); const phone = form.elements.phone.value.trim();
-  const { error } = await supabase.from("customers").update({ full_name, phone }).eq("id", activeCustomer.id);
-  if (error) return alert(`Não foi possível salvar: ${error.message}`);
-  await supabase.auth.updateUser({ data: { full_name, phone } });
-  $("#customer-first-name").textContent = full_name.split(/\s+/)[0]; alert("Seus dados foram atualizados.");
-});
-
-$("#customer-add-address").addEventListener("click", () => openAddressForm());
-$("#customer-cancel-address").addEventListener("click", () => { $("#customer-address-form").hidden = true; });
-$("#customer-address-form").addEventListener("submit", async (event) => {
-  event.preventDefault(); if (!activeCustomer) return;
-  const form = event.currentTarget; const values = Object.fromEntries(new FormData(form).entries());
-  const payload = { customer_id: activeCustomer.id, label: values.label, recipient: values.recipient, postal_code: values.postal_code, street: values.street, number: values.number, complement: values.complement, neighborhood: values.neighborhood, city: values.city, state: values.state.toUpperCase(), is_default: form.elements.is_default.checked };
-  if (payload.is_default) await supabase.from("addresses").update({ is_default: false }).eq("customer_id", activeCustomer.id);
-  const query = values.id ? supabase.from("addresses").update(payload).eq("id", values.id) : supabase.from("addresses").insert(payload);
-  const { error } = await query; if (error) return alert(`Não foi possível salvar o endereço: ${error.message}`);
-  form.hidden = true; loadAddresses(activeCustomer.id);
-});
-
-$("#customer-favorite-form").addEventListener("submit", async (event) => {
-  event.preventDefault(); if (!activeCustomer) return;
-  const product_id = event.currentTarget.elements.product_id.value; if (!product_id) return;
-  const { error } = await supabase.from("customer_favorites").insert({ customer_id: activeCustomer.id, product_id });
-  if (error && error.code !== "23505") return alert(error.message);
-  event.currentTarget.reset(); loadFavorites(activeCustomer.id);
-});
-
-$("#customer-change-password").addEventListener("click", async () => {
-  const password = prompt("Digite sua nova senha (mínimo de 8 caracteres):");
-  if (password === null) return; if (password.length < 8) return alert("A senha precisa ter pelo menos 8 caracteres.");
-  const { error } = await supabase.auth.updateUser({ password });
-  alert(error ? `Não foi possível alterar a senha: ${error.message}` : "Senha alterada com sucesso.");
-});
-
->>>>>>> 58e3fe2 (Mercado Jesi)
-async function handleAuthSubmit(event) {
   event.preventDefault();
-  if (!isSupabaseConfigured || !supabase) return showFeedback("O acesso está temporariamente indisponível.", true);
-  const button = authForm.querySelector("button[type=submit]");
-  button.disabled = true;
-  showFeedback(authMode === "signup" ? "Criando sua conta..." : "Verificando seus dados...");
-  const values = Object.fromEntries(new FormData(authForm).entries());
-  try {
-    if (authMode === "recovery") {
-      if (values.password !== values.password_confirm) throw new Error("As senhas não coincidem.");
-      const { error } = await supabase.auth.updateUser({ password: values.password });
-      if (error) throw error;
-      authForm.reset();
-      setMode("login");
-      showFeedback("Senha atualizada com sucesso. Entre com sua nova senha.");
-    } else if (authMode === "signup") {
-      const fullName = String(values.full_name || "").trim();
-      const { data, error } = await supabase.auth.signUp({
-        email: String(values.email).trim().toLowerCase(),
-        password: values.password,
-        options: { data: { full_name: fullName, phone: String(values.phone || "").trim() }, emailRedirectTo: `${location.origin}/cliente.html` },
-      });
-      if (error) throw error;
-      if (data.session) await loadAccount(data.user);
-      else showFeedback("Conta criada! Enviamos um link de confirmação para seu e-mail. Confirme o endereço para liberar seu histórico de pedidos.");
-    } else {
-      const { data, error } = await supabase.auth.signInWithPassword({ email: String(values.email).trim().toLowerCase(), password: values.password });
-      if (error) throw error;
-      await loadAccount(data.user);
-    }
-  } catch (error) {
-    showFeedback(error.message || "Não foi possível concluir o acesso. Tente novamente.", true);
-  } finally {
-    button.disabled = false;
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const target = $("#profile-feedback");
+  setBusy(form, true);
+  const { error } = await supabase.rpc("update_my_customer_profile", {
+    p_full_name: String(values.get("full_name")).trim(),
+    p_phone: String(values.get("phone")).trim(),
+  });
+  if (error) setFeedback(target, error.message, true);
+  else {
+    currentCustomer.full_name = String(values.get("full_name")).trim();
+    currentCustomer.phone = String(values.get("phone")).trim();
+    $("#customer-first-name").textContent = currentCustomer.full_name.split(" ")[0];
+    setFeedback(target, "Seus dados foram atualizados.");
   }
-}
-authForm.addEventListener("submit", handleAuthSubmit);
+  setBusy(form, false);
+});
 
-forgotButton.addEventListener("click", async () => {
-  const email = String(authForm.elements.email.value || "").trim().toLowerCase();
-  if (!email) return showFeedback("Informe seu e-mail para receber o link de recuperação.", true);
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: `${location.origin}/cliente.html` });
-  showFeedback(error ? error.message : "Se este e-mail estiver cadastrado, você receberá as instruções de recuperação.", Boolean(error));
+$("#customer-address-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const target = $("#address-feedback");
+  setBusy(form, true);
+  try {
+    if (values.get("is_default") === "on") {
+      const { error: clearError } = await supabase.from("addresses").update({ is_default: false }).eq("customer_id", currentCustomer.id);
+      if (clearError) throw clearError;
+    }
+    const address = {
+      customer_id: currentCustomer.id,
+      label: String(values.get("label") || "").trim() || "Endereço",
+      recipient: String(values.get("recipient")).trim(),
+      postal_code: String(values.get("postal_code") || "").replace(/\D/g, ""),
+      street: String(values.get("street")).trim(),
+      number: String(values.get("number")).trim(),
+      complement: String(values.get("complement") || "").trim() || null,
+      neighborhood: String(values.get("neighborhood")).trim(),
+      city: String(values.get("city")).trim(),
+      state: String(values.get("state") || "").trim().toUpperCase().slice(0, 2),
+      is_default: values.get("is_default") === "on",
+    };
+    const { error } = await supabase.from("addresses").insert(address);
+    if (error) throw error;
+    form.reset();
+    setFeedback(target, "Endereço adicionado.");
+    await loadAddresses();
+  } catch (error) {
+    setFeedback(target, error.message || "Não foi possível salvar o endereço.", true);
+  } finally {
+    setBusy(form, false);
+  }
+});
+
+$("#customer-addresses").addEventListener("click", async (event) => {
+  const deleteButton = event.target.closest("[data-delete-address]");
+  const defaultButton = event.target.closest("[data-default-address]");
+  const target = $("#address-feedback");
+  if (deleteButton) {
+    const { error } = await supabase.from("addresses").delete()
+      .eq("id", deleteButton.dataset.deleteAddress).eq("customer_id", currentCustomer.id);
+    setFeedback(target, error ? error.message : "Endereço excluído.", Boolean(error));
+    if (!error) await loadAddresses();
+  }
+  if (defaultButton) {
+    const id = defaultButton.dataset.defaultAddress;
+    const { error: clearError } = await supabase.from("addresses").update({ is_default: false }).eq("customer_id", currentCustomer.id);
+    if (clearError) return setFeedback(target, clearError.message, true);
+    const { error } = await supabase.from("addresses").update({ is_default: true })
+      .eq("id", id).eq("customer_id", currentCustomer.id);
+    setFeedback(target, error ? error.message : "Endereço principal atualizado.", Boolean(error));
+    if (!error) await loadAddresses();
+  }
+});
+
+$("#customer-favorites").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-remove-favorite]");
+  if (!button) return;
+  const { error } = await supabase.from("customer_favorites").delete()
+    .eq("id", button.dataset.removeFavorite).eq("customer_id", currentCustomer.id);
+  setFeedback($("#favorites-feedback"), error ? error.message : "Produto removido dos favoritos.", Boolean(error));
+  if (!error) await loadFavorites();
+});
+
+$("#customer-orders").addEventListener("click", async (event) => {
+  const button = event.target.closest("[data-repeat-order]");
+  if (!button) return;
+  button.disabled = true;
+  button.textContent = "Preparando...";
+  try {
+    const { data: orderItems, error } = await supabase.from("order_items")
+      .select("product_id,product_name,unit,quantity")
+      .eq("order_id", button.dataset.repeatOrder);
+    if (error) throw error;
+    const productIds = [...new Set((orderItems || []).map((item) => item.product_id).filter(Boolean))];
+    const { data: products, error: productsError } = await supabase.from("storefront_products")
+      .select("id,name,price,unit,category_name,available").in("id", productIds);
+    if (productsError) throw productsError;
+    const byId = new Map((products || []).map((product) => [product.id, product]));
+    const cart = [];
+    let unavailable = 0;
+    for (const item of orderItems || []) {
+      const product = byId.get(item.product_id);
+      if (!product || !product.available) { unavailable++; continue; }
+      cart.push({
+        id: product.id, name: product.name, price: Number(product.price),
+        qty: Math.max(1, Math.min(99, Math.ceil(Number(item.quantity) || 1))),
+        unit: product.unit || item.unit || "un",
+        category_name: product.category_name || "Mercado",
+      });
+    }
+    if (!cart.length) throw new Error("Os produtos deste pedido não estão mais disponíveis.");
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    if (unavailable) sessionStorage.setItem("mercado-jesi-repeat-note", `${unavailable} produto(s) indisponível(is) foram ignorados.`);
+    location.href = "./index.html#produtos";
+  } catch (error) {
+    setFeedback(feedback, error.message || "Não foi possível repetir este pedido.", true);
+    button.disabled = false;
+    button.textContent = "Comprar novamente";
+  }
 });
 
 $("#customer-logout").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
-  if (error) return console.error(error);
-  dashboard.hidden = true;
-<<<<<<< HEAD
-=======
-  $("#customer-welcome").hidden = false;
->>>>>>> 58e3fe2 (Mercado Jesi)
-  authCard.hidden = false;
-  authForm.reset();
-  setMode("login");
+  if (error) return setFeedback(feedback, error.message, true);
+  currentUser = null;
+  currentCustomer = null;
+  showAuth("Você saiu da sua conta.");
 });
 
-$("#customer-year").textContent = new Date().getFullYear();
+$$("[data-auth-tab]").forEach((button) => button.addEventListener("click", () => switchAuthTab(button.dataset.authTab)));
+$$("[data-section]").forEach((button) => button.addEventListener("click", () => switchSection(button.dataset.section)));
 
 if (!isSupabaseConfigured || !supabase) {
-  showFeedback("A área do cliente precisa da conexão com o Supabase configurada.", true);
+  showAuth("A conexão com o sistema está indisponível. Tente novamente mais tarde.", true);
 } else {
-  supabase.auth.getSession().then(({ data, error }) => {
-    if (error) showFeedback(error.message, true);
-    else if (data.session?.user) loadAccount(data.session.user);
-  });
   supabase.auth.onAuthStateChange((event, session) => {
     if (event === "PASSWORD_RECOVERY") {
-      dashboard.hidden = true;
-      authCard.hidden = false;
-      setMode("recovery");
-    } else if (event === "SIGNED_IN" && session?.user) {
-      loadAccount(session.user);
+      queueMicrotask(showRecovery);
+    } else if (event === "SIGNED_OUT") {
+      currentUser = null;
+      currentCustomer = null;
+      accountLoadPromise = null;
+      showAuth();
+    } else if (session?.user && ["SIGNED_IN", "TOKEN_REFRESHED", "USER_UPDATED"].includes(event)) {
+      queueMicrotask(() => loadAccount(session.user).catch((error) => showAuth(error.message, true)));
     }
+  });
+  supabase.auth.getSession().then(({ data, error }) => {
+    if (error) return showAuth(error.message, true);
+    if (data.session?.user) loadAccount(data.session.user).catch((loadError) => showAuth(loadError.message, true));
   });
 }

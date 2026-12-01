@@ -4,6 +4,9 @@ const CACHE_PREFIX = 'mercado-jesi-';
 const SHELL = [
     '/',
     '/index.html',
+    '/cliente.html',
+    '/assets/css/customer-account.css',
+    '/assets/js/customer-account.js',
     '/manifest.webmanifest',
     '/assets/css/styles.css',
     '/assets/imagens/favicon.webp',
