@@ -34,7 +34,7 @@ test('processador WhatsApp não expõe token no frontend',()=>{
 test('service worker não intercepta o painel administrativo',()=>{
   const sw=read('sw.js');
   assert.match(sw,/url\.pathname\.startsWith\('\/admin\/'\)/);
-  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v9'/);
+  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v10'/);
   assert.match(sw,/fetch\(request, \{ cache: 'no-store' \}\)/);
 });
 
@@ -148,4 +148,20 @@ test('link público recupera o pedido e a exclusão não remove rastreamento',()
   assert.match(orders,/archive_order_preserving_financial_history/);
   assert.match(deletion,/v_order\.tracking_code is not null/);
   assert.match(deletion,/Arquive-o para preservar o acompanhamento/);
+});
+
+
+test('área do cliente possui autenticação e vínculo seguro de pedidos',()=>{
+  const page=read('cliente.html');
+  const script=read('assets/js/customer-account.js');
+  const migration=read('supabase/migrations/0038_customer_account_area.sql');
+  assert.match(page,/customer-auth-form/);
+  assert.match(page,/customer-dashboard/);
+  assert.match(script,/signUp/);
+  assert.match(script,/signInWithPassword/);
+  assert.match(script,/resetPasswordForEmail/);
+  assert.match(script,/link_my_customer_account/);
+  assert.match(script,/\.eq\("customer_id", customer\.id\)/);
+  assert.match(migration,/email_confirmed_at is not null/);
+  assert.match(migration,/profile_id = \(select auth\.uid\(\)\)/);
 });

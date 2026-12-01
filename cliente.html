@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#2c684b">
+  <meta name="description" content="Acesse sua conta, acompanhe seus pedidos e veja seu histórico no Mercado Jesi.">
+  <title>Minha conta | Mercado Jesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <link rel="stylesheet" href="./assets/css/customer-account.css">
+</head>
+<body class="customer-account-page">
+  <div class="top-strip">Frete grátis acima de R$ 100,00 <span aria-hidden="true">•</span> Ofertas especiais todos os dias!</div>
+  <header class="site-header customer-site-header">
+    <a class="brand" href="./index.html" aria-label="Mercado Jesi - início"><img class="brand-logo" src="./assets/imagens/jesi-logo.webp" alt="Mercado Jesi"></a>
+    <a class="customer-back-link" href="./index.html"><i class="fa-solid fa-arrow-left"></i><span>Voltar às compras</span></a>
+  </header>
+
+  <main class="customer-shell">
+    <section class="customer-welcome">
+      <div class="customer-welcome-copy">
+        <span class="customer-kicker"><i class="fa-solid fa-heart"></i> BOM TER VOCÊ POR AQUI</span>
+        <h1>Sua experiência,<br><em>do seu jeito.</em></h1>
+        <p>Acesse sua conta para acompanhar seus pedidos, consultar suas compras e deixar tudo pronto para a próxima visita.</p>
+        <div class="customer-benefits"><span><i class="fa-solid fa-box-open"></i> Histórico de pedidos</span><span><i class="fa-solid fa-shield-heart"></i> Conta protegida</span></div>
+      </div>
+      <div class="customer-welcome-art" aria-hidden="true"><span class="customer-art-circle"></span><i class="fa-solid fa-basket-shopping"></i><span class="customer-art-spark spark-one">✦</span><span class="customer-art-spark spark-two">✦</span></div>
+    </section>
+
+    <section class="customer-content" aria-live="polite">
+      <div class="customer-auth-card" id="customer-auth-card">
+        <div class="customer-card-heading"><span class="customer-heading-icon"><i class="fa-regular fa-user"></i></span><div><span class="customer-kicker">ÁREA DO CLIENTE</span><h2 id="auth-title">Entre na sua conta</h2><p id="auth-subtitle">Que bom ter você de volta!</p></div></div>
+        <div class="customer-auth-tabs" role="tablist" aria-label="Acesso à conta">
+          <button class="is-active" type="button" role="tab" aria-selected="true" data-auth-mode="login">Entrar</button>
+          <button type="button" role="tab" aria-selected="false" data-auth-mode="signup">Criar conta</button>
+        </div>
+        <form class="customer-form" id="customer-auth-form">
+          <label class="customer-field" id="customer-name-field" hidden><span>Seu nome</span><span class="customer-input-wrap"><i class="fa-regular fa-user"></i><input name="full_name" autocomplete="name" maxlength="100" placeholder="Como podemos chamar você?"></span></label>
+          <label class="customer-field"><span>E-mail</span><span class="customer-input-wrap"><i class="fa-regular fa-envelope"></i><input name="email" type="email" autocomplete="email" required maxlength="254" placeholder="voce@email.com"></span></label>
+          <label class="customer-field"><span>Senha</span><span class="customer-input-wrap"><i class="fa-solid fa-lock"></i><input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="Mínimo de 8 caracteres"><button class="password-toggle" type="button" aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button></span></label>
+          <label class="customer-field" id="customer-phone-field" hidden><span>Telefone / WhatsApp</span><span class="customer-input-wrap"><i class="fa-brands fa-whatsapp"></i><input name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="(00) 00000-0000"></span></label>
+          <label class="customer-field" id="customer-password-confirm-field" hidden><span>Confirme a nova senha</span><span class="customer-input-wrap"><i class="fa-solid fa-lock"></i><input name="password_confirm" type="password" autocomplete="new-password" minlength="8" placeholder="Digite a senha novamente"></span></label>
+          <button class="customer-submit" type="submit"><span id="auth-submit-label">Entrar na minha conta</span><i class="fa-solid fa-arrow-right"></i></button>
+          <button class="customer-forgot" id="customer-forgot" type="button">Esqueci minha senha</button>
+        </form>
+        <p class="customer-feedback" id="customer-feedback" role="status"></p>
+        <div class="customer-auth-foot"><i class="fa-solid fa-lock"></i> Seus dados são protegidos e usados somente para sua experiência no Mercado Jesi.</div>
+      </div>
+
+      <div class="customer-dashboard" id="customer-dashboard" hidden>
+        <div class="customer-dashboard-head"><div><span class="customer-kicker">SEU ESPAÇO NO MERCADO JESI</span><h2>Olá, <em id="customer-first-name">cliente</em>!</h2><p>Que bom ter você por aqui. Veja como estão suas compras.</p></div><button class="customer-logout" id="customer-logout" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sair</span></button></div>
+        <div class="customer-summary-grid"><article class="customer-summary-card"><span class="summary-icon"><i class="fa-solid fa-bag-shopping"></i></span><div><small>Pedidos realizados</small><strong id="customer-order-count">0</strong></div></article><article class="customer-summary-card"><span class="summary-icon summary-icon-warm"><i class="fa-solid fa-wallet"></i></span><div><small>Total em compras</small><strong id="customer-order-total">R$ 0,00</strong></div></article></div>
+        <section class="customer-orders-panel"><div class="customer-panel-heading"><div><span class="customer-kicker">ACOMPANHE TUDO</span><h3>Meus pedidos</h3></div><span class="customer-orders-caption"><i class="fa-solid fa-clock-rotate-left"></i> Seu histórico</span></div><div class="customer-orders-list" id="customer-orders-list"><div class="customer-loading"><i class="fa-solid fa-circle-notch fa-spin"></i> Carregando seus pedidos...</div></div></section>
+        <section class="customer-profile-panel"><div class="customer-panel-heading"><div><span class="customer-kicker">SEUS DADOS</span><h3>Meu perfil</h3></div><span class="customer-profile-badge"><i class="fa-solid fa-circle-check"></i> Conta ativa</span></div><div class="customer-profile-details"><div><small>Nome</small><strong id="profile-name">—</strong></div><div><small>E-mail</small><strong id="profile-email">—</strong></div><div><small>Telefone</small><strong id="profile-phone">Não informado</strong></div></div></section>
+      </div>
+    </section>
+  </main>
+  <footer class="customer-footer"><a href="./index.html"><img src="./assets/imagens/jesi-logo.webp" alt="Mercado Jesi"></a><p>Qualidade, economia e praticidade no seu dia a dia.</p><small>© <span id="customer-year"></span> Mercado Jesi. Todos os direitos reservados.</small></footer>
+  <script type="module" src="./assets/js/customer-account.js"></script>
+</body>
+</html>

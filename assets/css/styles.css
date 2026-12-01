@@ -3124,3 +3124,11 @@ button.primary:hover,
         width: 112px;
     }
 }
+
+/* Acesso à área do cliente no cabeçalho */
+.header-actions .customer-header-link{align-items:center;background:linear-gradient(135deg,#fff4ef,#ffebe3);border:1px solid #f4d8cd;border-radius:13px;box-shadow:0 5px 14px rgba(125,75,57,.07);color:#a95849;display:inline-flex;font-size:12px;font-weight:900;gap:8px;justify-content:center;min-height:42px;padding:0 14px;text-decoration:none;transition:transform .2s ease,background .2s ease,box-shadow .2s ease;white-space:nowrap}
+.header-actions .customer-header-link i{font-size:14px}
+.header-actions .customer-header-link:hover{background:linear-gradient(135deg,#ffece5,#ffdfd3);box-shadow:0 8px 18px rgba(125,75,57,.12);transform:translateY(-2px)}
+.header-actions .customer-header-link:focus-visible{outline:3px solid rgba(239,128,109,.28);outline-offset:3px}
+@media(max-width:850px){.header-actions .customer-header-link{display:inline-flex}}
+@media(max-width:560px){.header-actions .customer-header-link{flex:1;font-size:11px;min-height:40px;padding:0 10px}.header-actions .tracking-header-link{flex:1}}
