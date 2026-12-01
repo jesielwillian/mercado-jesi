@@ -656,63 +656,25 @@ td {
     transform: translateY(0);
 }
 
-@media (max-width:1100px) {
-    .sidebar {
-        width: 225px;
-    }
 
-    .main-area {
-        margin-left: 225px;
-    }
-
-    .metric-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .page-content {
-        padding: 25px 22px;
-    }
-}
 
 @media (max-width:760px) {
-    .sidebar {
-        box-shadow: 15px 0 40px #0001;
-        transform: translateX(-100%);
-        transition: .25s;
-        width: 265px;
-    }
+    
 
-    .sidebar.open {
-        transform: translateX(0);
-    }
+    
 
-    .main-area {
-        margin-left: 0;
-    }
+    
 
-    .topbar {
-        height: 72px;
-        padding: 0 17px;
-    }
+    
 
-    .mobile-menu {
-        background: var(--green-soft);
-        border: 0;
-        border-radius: 8px;
-        color: var(--green);
-        display: block;
-        margin-right: 10px;
-        padding: 8px 10px;
-    }
+    
 
     .topbar-left {
         align-items: center;
         display: flex;
     }
 
-    .topbar h1 {
-        font-size: 17px;
-    }
+    
 
     .topbar-actions {
         gap: 10px;
@@ -723,13 +685,9 @@ td {
         padding: 9px;
     }
 
-    .page-content {
-        padding: 22px 15px;
-    }
+    
 
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-    }
+    
 
     .welcome-row {
         align-items: start;
@@ -755,9 +713,7 @@ td {
 }
 
 @media (max-width:420px) {
-    .metric-grid {
-        gap: 8px;
-    }
+    
 
     .metric-card {
         padding: 10px;
@@ -2254,9 +2210,7 @@ option {
         gap: 8px;
     }
 
-    .page-content {
-        padding: 24px 18px 38px;
-    }
+    
 }
 
 /* escala tipográfica compacta no administrativo */
@@ -3699,32 +3653,15 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 @media (max-width: 1024px) {
-    .sidebar {
-        box-shadow: 16px 0 42px rgba(0, 0, 0, .12);
-        transform: translateX(-105%);
-        transition: transform .25s ease;
-        width: min(290px, 86vw);
-        z-index: 40;
-    }
+    
 
-    .sidebar.open {
-        transform: translateX(0);
-    }
+    
 
-    .main-area {
-        margin-left: 0;
-        width: 100%;
-    }
+    
 
-    .mobile-menu {
-        display: inline-grid;
-        flex: 0 0 auto;
-        place-items: center;
-    }
+    
 
-    .sidebar-backdrop {
-        display: block;
-    }
+    
 
     body.sidebar-open .sidebar-backdrop {
         opacity: 1;
@@ -3737,16 +3674,7 @@ body>.admin-select-menu>.admin-select-option {
     }
 }
 
-@media (max-width: 760px) {
-    .topbar {
-        padding-inline: 14px;
-    }
 
-    .page-content {
-        padding: 20px 14px 34px;
-        width: 100%;
-    }
-}
 
 /* PAINEL ADMINISTRATIVO — TABLET E MOBILE */
 
@@ -3758,35 +3686,15 @@ body>.admin-select-menu>.admin-select-option {
         width: 100%;
     }
 
-    .main-area,
-  .page-content,
-  .content-area,
-  .dashboard-grid,
-  .panel,
-  .panel-body,
-  .section-content,
-  .tab-content,
-  .view-content {
-        max-width: 100%;
-        min-width: 0;
-    }
+    
 
-    .main-area {
-        margin-left: 0 !important;
-        width: 100%;
-    }
+    
 
-    .page-content {
-        padding: 22px clamp(12px, 3vw, 24px) 36px;
-    }
+    
 
-    .metric-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+    
 
-    .dashboard-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
+    
 
     .panel-heading,
   .welcome-row,
@@ -3832,15 +3740,7 @@ body>.admin-select-menu>.admin-select-option {
         min-width: 0;
     }
 
-    .panel input,
-  .panel select,
-  .panel textarea,
-  .page-content input,
-  .page-content select,
-  .page-content textarea {
-        max-width: 100%;
-        min-width: 0;
-    }
+    
 
     .modal,
   .modal-content,
@@ -3860,22 +3760,14 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 @media (max-width: 600px) {
-    .topbar {
-        gap: 8px;
-        height: auto;
-        min-height: 64px;
-        padding: 10px 12px;
-    }
+    
 
     .topbar-left {
         flex: 1 1 auto;
         min-width: 0;
     }
 
-    .topbar h1 {
-        font-size: 15px;
-        overflow-wrap: anywhere;
-    }
+    
 
     .topbar-actions {
         flex: 0 1 auto;
@@ -3888,9 +3780,7 @@ body>.admin-select-menu>.admin-select-option {
         white-space: normal;
     }
 
-    .page-content {
-        padding: 18px 12px 30px;
-    }
+    
 
     .welcome-row,
   .products-toolbar {
@@ -3902,15 +3792,7 @@ body>.admin-select-menu>.admin-select-option {
         align-self: flex-start;
     }
 
-    .metric-grid,
-  .form-grid,
-  .fields-grid,
-  .filter-grid,
-  .settings-grid,
-  .stats-grid,
-  .quick-actions {
-        grid-template-columns: minmax(0, 1fr);
-    }
+    
 
     .metric-card {
         width: 100%;
@@ -3972,10 +3854,7 @@ body>.admin-select-menu>.admin-select-option {
         text-align: center;
     }
 
-    .sidebar {
-        max-width: 86vw;
-        width: min(290px, 86vw);
-    }
+    
 }
 
 @media (max-width: 380px) {
@@ -3984,13 +3863,9 @@ body>.admin-select-menu>.admin-select-option {
         padding: 7px;
     }
 
-    .mobile-menu {
-        margin-right: 6px;
-    }
+    
 
-    .page-content {
-        padding-inline: 10px;
-    }
+    
 
     .panel {
         padding: 11px;
@@ -5134,60 +5009,9 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
 }
 
 /* Menu compacto para tablets: um único conjunto de regras, sem sobrescritas. */
-@media (min-width: 761px) and (max-width: 1024px) {
-    .mobile-menu {
-        align-items: center;
-        background: #fff;
-        border: 1px solid #dce9df;
-        border-radius: 10px;
-        box-shadow: 0 8px 24px rgba(33, 78, 57, .12);
-        color: var(--green);
-        cursor: pointer;
-        display: inline-flex;
-        height: 40px;
-        justify-content: center;
-        left: 14px;
-        margin: 0;
-        min-height: 40px;
-        min-width: 40px;
-        padding: 0;
-        position: fixed;
-        top: 118px;
-        transition: transform .2s ease, background .2s ease, color .2s ease, box-shadow .2s ease;
-        width: 40px;
-        z-index: 41;
-    }
 
-    .mobile-menu i,
-    .mobile-menu .fa-bars {
-        font-size: 22px;
-        height: auto;
-        line-height: 1;
-        width: auto;
-    }
 
-    .mobile-menu:hover {
-        background: var(--green-soft);
-        box-shadow: 0 10px 28px rgba(33, 78, 57, .16);
-        color: var(--green-dark);
-        transform: translateY(-1px);
-    }
 
-    .page-content {
-        padding-left: 68px;
-    }
-}
-
-@media (min-width: 761px) and (max-width: 900px) and (orientation: portrait) {
-    .mobile-menu {
-        left: 12px;
-    }
-
-    .page-content {
-        padding-left: 66px;
-        padding-right: 18px;
-    }
-}
 
 /* Frente de caixa: separação entre os campos de pagamento e o resumo da venda */
 
@@ -5195,107 +5019,139 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
     margin-top: 18px;
 }
 
-/* ==========================================================
-   LAYOUT HORIZONTAL DO PAINEL — DESKTOP E TELAS INTERMEDIÁRIAS
-   Mantém a navegação lateral no desktop e evita colunas espremidas.
-   ========================================================== */
-@media (min-width: 901px) {
+/* ============================================================
+   LAYOUT RESPONSIVO CONSOLIDADO — PAINEL MERCADO JESI
+   Sidebar fixa no desktop/tablet; gaveta somente no celular.
+   ============================================================ */
+
+@media (min-width: 761px) and (max-width: 1100px) {
     .sidebar {
-        transform: none !important;
+        box-shadow: none;
+        padding: 20px 11px 14px;
+        transform: none;
         transition: none;
-        width: 218px;
+        width: 208px;
+    }
+
+    .sidebar.open {
+        transform: none;
     }
 
     .main-area {
-        margin-left: 218px !important;
-        width: calc(100% - 218px);
+        margin-left: 208px;
         min-width: 0;
+        width: calc(100% - 208px);
+    }
+
+    .topbar {
+        height: 72px;
+        padding: 0 clamp(16px, 2.2vw, 28px);
+    }
+
+    .topbar-actions {
+        gap: 10px;
+    }
+
+    .page-content {
+        margin: 0 auto;
+        max-width: 1500px;
+        padding: clamp(18px, 2vw, 28px) clamp(16px, 2.2vw, 28px) 40px;
+        width: 100%;
+    }
+
+    .metric-grid {
+        gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        gap: 12px;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr);
+    }
+
+    .panel {
+        min-width: 0;
+        padding: clamp(12px, 1.5vw, 18px);
     }
 
     .mobile-menu,
     .sidebar-backdrop {
         display: none !important;
     }
-
-    .page-content {
-        width: 100%;
-        max-width: 1600px;
-        padding: 26px clamp(18px, 2.2vw, 34px) 42px;
-    }
-
-    .metric-grid,
-    .dashboard-grid,
-    .panel,
-    .panel-body,
-    .chart-container {
-        min-width: 0;
-    }
-
-    .metric-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
-        gap: 14px;
-        align-items: start;
-    }
-
-    .metric-card {
-        min-width: 0;
-        padding: 14px;
-    }
-
-    .topbar {
-        padding-inline: clamp(18px, 2.2vw, 34px);
-    }
-
-    .page-content > *,
-    .dashboard-grid > *,
-    .metric-grid > * {
-        min-width: 0;
-    }
-}
-
-@media (min-width: 1200px) {
-    .sidebar {
-        width: 238px;
-    }
-
-    .main-area {
-        margin-left: 238px !important;
-        width: calc(100% - 238px);
-    }
-
-    .metric-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 14px;
-    }
-
-    .dashboard-grid {
-        grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
-        gap: 16px;
-    }
-}
-
-@media (min-width: 761px) and (max-width: 900px) {
-    .metric-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .dashboard-grid {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .page-content {
-        width: 100%;
-        padding: 22px 18px 36px;
-    }
 }
 
 @media (max-width: 760px) {
+    html,
+    body.dashboard-body {
+        max-width: 100%;
+        overflow-x: clip;
+        width: 100%;
+    }
+
+    .sidebar {
+        box-shadow: 16px 0 42px rgba(0, 0, 0, .12);
+        max-width: 86vw;
+        transform: translateX(-105%);
+        transition: transform .25s ease;
+        width: min(290px, 86vw);
+        z-index: 40;
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-area {
+        margin-left: 0;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .topbar {
+        gap: 8px;
+        height: auto;
+        min-height: 68px;
+        padding: 10px 14px;
+    }
+
+    .mobile-menu {
+        align-items: center;
+        background: var(--green-soft);
+        border: 0;
+        border-radius: 8px;
+        color: var(--green);
+        display: inline-flex;
+        flex: 0 0 auto;
+        justify-content: center;
+        margin: 0 8px 0 0;
+        min-height: 38px;
+        min-width: 38px;
+        padding: 8px 10px;
+    }
+
+    .sidebar-backdrop {
+        display: block;
+    }
+
+    body.sidebar-open .sidebar-backdrop {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+
+    .page-content {
+        margin: 0 auto;
+        max-width: 100%;
+        padding: 20px 14px 34px;
+        width: 100%;
+    }
+
     .metric-grid {
+        gap: 12px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
@@ -5303,10 +5159,17 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
         grid-template-columns: minmax(0, 1fr);
     }
 
-    .page-content,
-    .main-area {
+    .panel {
         min-width: 0;
-        width: 100%;
     }
 }
 
+@media (max-width: 600px) {
+    .page-content {
+        padding: 18px 12px 30px;
+    }
+
+    .metric-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
