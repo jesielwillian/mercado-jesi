@@ -454,45 +454,29 @@ body {
 }
 
 .site-footer {
-    padding: 20px 5% 20px 5%;
+    padding: 10px 5% 20px 5%;
     background: #204232;
     color: #fff;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
+    text-align: center
 }
 
 .site-footer .brand {
     justify-content: center;
-    color: #fff;
-    margin-bottom: 5px;
-    width: auto;
-}
-
-.site-footer .brand img {
-    width: 70px !important;
-    height: 70px !important;
-    max-width: 70px !important;
-    object-fit: contain;
-    display: block;
+    color: #fff
 }
 
 .site-footer .brand small {
-    color: #c4d7ca;
+    color: #c4d7ca
 }
 
 .site-footer p {
     font-size: 13px;
-    color: #d4e3d8;
-    margin: 0;
+    color: #d4e3d8
 }
 
 .site-footer>small {
     font-size: 10px;
-    color: #b2c1b7;
-    margin: 0;
+    color: #b2c1b7
 }
 
 .toast {
@@ -3054,4 +3038,13 @@ button.primary:hover,
     .not-found-orbit {
         animation: none
     }
+}
+
+/* Logo do rodapé */
+.footer-logo img {
+    width: 100%;
+    max-width: 150px;
+    height: auto;
+    object-fit: contain;
+    display: block;
 }
