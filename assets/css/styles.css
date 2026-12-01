@@ -2869,3 +2869,47 @@ button.primary:hover,
     min-width: 0 !important;
   }
 }
+
+/* Estado vazio da pesquisa de produtos */
+.product-search-empty {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 42px 20px;
+    border: 1px dashed var(--line, #dfe8df);
+    border-radius: 16px;
+    background: #fbfdfb;
+    color: var(--text, #26382c);
+    text-align: center;
+}
+.product-search-empty-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: #edf5ef;
+    color: var(--green, #176b43);
+    font-size: 23px;
+}
+.product-search-empty h3 { margin: 3px 0 0; font-size: 17px; }
+.product-search-empty p { margin: 0; color: var(--muted, #778078); font-size: 13px; }
+.product-search-empty small { color: var(--muted, #778078); font-size: 12px; }
+.product-search-clear {
+    min-height: 38px;
+    margin-top: 7px;
+    padding: 0 16px;
+    border: 1px solid var(--green, #176b43);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--green, #176b43);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+}
+.product-search-clear:hover { background: #edf5ef; }

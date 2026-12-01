@@ -19,6 +19,8 @@ const grid = document.querySelector("#product-grid"),
   cartItems = document.querySelector("#cart-items"),
   CART_STORAGE_KEY = "mercado-jesi:cart:v1";
 let products = [],
+  productsLoaded = false,
+  currentSearchQuery = "",
   currentProductItems = [],
   currentProductPage = 0,
   cart = restoreCart(),
@@ -237,6 +239,25 @@ function renderCart() {
     cart.reduce((sum, item) => sum + item.qty * item.price, 0),
   );
 }
+function normalizeProductSearch(value) {
+  return String(value ?? "")
+    .normalize("NFD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR")
+    .trim();
+}
+function getFilteredProducts() {
+  if (!currentSearchQuery) return products;
+  return products.filter((product) =>
+    normalizeProductSearch(
+      `${product.name || ""} ${product.category_name || ""}`,
+    ).includes(currentSearchQuery),
+  );
+}
+function renderFilteredProducts() {
+  currentProductPage = 0;
+  renderProducts(getFilteredProducts());
+}
 function renderProducts(items) {
   currentProductItems = Array.isArray(items) ? items : [];
   const pageSize = 8;
@@ -249,7 +270,18 @@ function renderProducts(items) {
     : "0 produto(s)";
 
   if (!currentProductItems.length) {
-    grid.innerHTML = '<div class="loading">Nenhum produto encontrado.</div>';
+    if (currentSearchQuery) {
+      grid.innerHTML = `<div class="product-search-empty" role="status" aria-live="polite">
+        <span class="product-search-empty-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
+        <h3>Produto não encontrado</h3>
+        <p>Não encontramos nenhum produto para <strong>“${escapeHtml(searchInput.value.trim())}”</strong>.</p>
+        <small>Confira a escrita ou tente pesquisar por outro nome.</small>
+        <button type="button" class="product-search-clear" data-clear-search>Limpar pesquisa</button>
+      </div>`;
+      count.textContent = "0 resultados";
+    } else {
+      grid.innerHTML = '<div class="loading">Nenhum produto encontrado nesta categoria.</div>';
+    }
     updateProductsNavigation();
     return;
   }
@@ -298,7 +330,8 @@ async function loadProducts() {
             category_name: product.category_name || "Mercado",
           })),
       );
-      renderProducts(products);
+      productsLoaded = true;
+      renderFilteredProducts();
       if (!products.length) {
         grid.innerHTML =
           '<div class="loading">Os produtos cadastrados no painel aparecerão aqui. Acesse o painel administrativo para adicionar o primeiro produto.</div>';
@@ -330,7 +363,8 @@ async function loadProducts() {
       }),
     );
 
-    renderProducts(products);
+    productsLoaded = true;
+    renderFilteredProducts();
     if (!products.length) {
       grid.innerHTML =
         '<div class="loading">Nenhum produto ativo foi encontrado. Confira se os produtos estão ativos no painel administrativo.</div>';
@@ -361,15 +395,25 @@ grid.addEventListener("click", (event) => {
 });
 searchForm.addEventListener("submit", (event) => {
   event.preventDefault();
-  currentProductPage = 0;
-  const q = searchInput.value.trim().toLocaleLowerCase("pt-BR");
-  renderProducts(
-    products.filter((p) =>
-      `${p.name} ${p.category_name || ""}`
-        .toLocaleLowerCase("pt-BR")
-        .includes(q),
-    ),
-  );
+  currentSearchQuery = normalizeProductSearch(searchInput.value);
+  document
+    .querySelectorAll(".category-card")
+    .forEach((el) => el.classList.remove("active"));
+
+  // Se a pesquisa acontecer durante o carregamento, ela será aplicada
+  // assim que a lista original terminar de carregar.
+  if (!productsLoaded) {
+    count.textContent = "Carregando catálogo...";
+    return;
+  }
+  renderFilteredProducts();
+});
+
+grid.addEventListener("click", (event) => {
+  if (!event.target.closest("[data-clear-search]")) return;
+  currentSearchQuery = "";
+  searchInput.value = "";
+  renderFilteredProducts();
 });
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));
@@ -377,6 +421,8 @@ document.querySelector("#category-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
   currentProductPage = 0;
+  currentSearchQuery = "";
+  searchInput.value = "";
   document
     .querySelectorAll(".category-card")
     .forEach((el) => el.classList.toggle("active", el === button));
