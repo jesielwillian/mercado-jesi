@@ -2383,6 +2383,19 @@ html body #back-to-top.back-to-top {
         font-size: clamp(20px, 6vw, 27px);
     }
 
+    .product-bottom {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-category {
+        align-self: center;
+    }
+
+    .product-info h3 {
+        text-align: center;
+    }
+
     .product-grid {
         display: grid;
         grid-template-columns: 1fr;
