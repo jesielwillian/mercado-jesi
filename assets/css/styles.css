@@ -2360,7 +2360,7 @@ html body #back-to-top.back-to-top {
 
     .category-grid,
     .product-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .hero {
@@ -3016,27 +3016,37 @@ button.primary:hover,
 
 /* HERO — efeito máquina de escrever */
 .hero-typewriter {
-  min-height: 2.08em;
+    min-height: 2.08em;
 }
+
 .hero-typewriter-text {
-  display: inline;
+    display: inline;
 }
+
 .hero-typewriter-cursor {
-  display: inline-block;
-  width: 2px;
-  height: .9em;
-  margin-left: 3px;
-  vertical-align: -.06em;
-  background: var(--green, #2e684c);
-  animation: hero-cursor-blink .8s steps(1, end) infinite;
+    display: inline-block;
+    width: 2px;
+    height: .9em;
+    margin-left: 3px;
+    vertical-align: -.06em;
+    background: var(--green, #2e684c);
+    animation: hero-cursor-blink .8s steps(1, end) infinite;
 }
-@keyframes hero-cursor-blink { 50% { opacity: 0; } }
+
+@keyframes hero-cursor-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .hero-typewriter-cursor { animation: none; }
+    .hero-typewriter-cursor {
+        animation: none;
+    }
 }
 
 /* Mantém o destaque original de "muito mais fácil." no efeito typewriter */
 .hero-typewriter-text em {
-  color: var(--green);
-  font-style: normal;
+    color: var(--green);
+    font-style: normal;
 }
