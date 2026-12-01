@@ -2981,11 +2981,11 @@ button.primary:hover,
     color: #fff;
     display: grid;
     font-size: 26px;
-    height: 74px;
+    height: 60px;
     margin: 0 auto 20px;
     place-items: center;
     position: relative;
-    width: 74px;
+    width: 60px;
 }
 
 .not-found-orbit {
