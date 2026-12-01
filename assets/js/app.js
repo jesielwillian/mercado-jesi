@@ -320,6 +320,18 @@ searchForm.addEventListener("submit", (event) => {
 });
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));
+function normalizeCategoryName(value) {
+    const normalized = String(value || "")
+        .normalize("NFD")
+        .replace(/[\\u0300-\\u036f]/g, "")
+        .trim()
+        .toLocaleLowerCase("pt-BR");
+    // Compatibilidade com produtos/categorias antigos cadastrados como "Pet".
+    return normalized === "pet" || normalized === "pet shop"
+        ? "pet shop"
+        : normalized;
+}
+
 document.querySelector("#category-list").addEventListener("click", (event) => {
     const button = event.target.closest("[data-category]");
     if (!button)
@@ -328,7 +340,11 @@ document.querySelector("#category-list").addEventListener("click", (event) => {
     document
         .querySelectorAll(".category-card")
         .forEach((el) => el.classList.toggle("active", el === button));
-    renderProducts(products.filter((p) => p.category_name === button.dataset.category));
+    const selectedCategory = normalizeCategoryName(button.dataset.category);
+    renderProducts(products.filter((product) =>
+        normalizeCategoryName(product.category_name) === selectedCategory
+    ));
+    document.querySelector("#produtos")?.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 cartItems.addEventListener("click", (event) => {
     const removeButton = event.target.closest("[data-cart-remove]");
