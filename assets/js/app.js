@@ -321,15 +321,21 @@ searchForm.addEventListener("submit", (event) => {
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));
 function normalizeCategoryName(value) {
-    const normalized = String(value || "")
+    const normalized = String(value ?? "")
         .normalize("NFD")
-        .replace(/[\\u0300-\\u036f]/g, "")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLocaleLowerCase("pt-BR")
+        .replace(/[^a-z0-9]+/g, " ")
         .trim()
-        .toLocaleLowerCase("pt-BR");
-    // Compatibilidade com produtos/categorias antigos cadastrados como "Pet".
-    return normalized === "pet" || normalized === "pet shop"
-        ? "pet shop"
-        : normalized;
+        .replace(/\s+/g, " ");
+
+    // Mantém compatibilidade com produtos antigos cadastrados como "Pet",
+    // "PetShop" ou com variações de espaços e capitalização.
+    if (["pet", "pet shop", "petshop"].includes(normalized)) {
+        return "pet shop";
+    }
+
+    return normalized;
 }
 
 document.querySelector("#category-list").addEventListener("click", (event) => {
