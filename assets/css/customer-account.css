@@ -1,0 +1,108 @@
+/* Mercado Jesi | Área do cliente */
+.customer-page{background:#f5f8f4;min-height:100vh}\n.customer-page [hidden]{display:none!important}
+.customer-site-header{height:74px}
+.customer-site-header .header-actions{align-items:center;display:flex;gap:18px}
+.customer-site-header .header-actions a{align-items:center;color:#315b43;display:inline-flex;font-size:13px;font-weight:800;gap:8px;text-decoration:none}
+.customer-main{margin:0 auto;max-width:1120px;padding:38px 24px 56px}
+.customer-welcome{align-items:center;background:linear-gradient(120deg,#174f36,#28764d);border-radius:24px;color:#fff;display:flex;justify-content:space-between;margin-bottom:24px;min-height:190px;overflow:hidden;padding:34px 42px;position:relative}
+.customer-welcome h1{font-size:clamp(25px,4vw,36px);line-height:1.15;margin:8px 0}
+.customer-welcome p{color:#e2f0e6;font-size:14px;margin:0;max-width:560px}
+.customer-eyebrow{color:#f4d64e;font-size:10px;font-weight:900;letter-spacing:.16em}
+.customer-welcome-icon{align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:28px;color:#f4d64e;display:flex;font-size:52px;height:112px;justify-content:center;margin-right:20px;width:112px}
+.customer-auth-card,.customer-dashboard{background:#fff;border:1px solid #e4ece5;border-radius:22px;box-shadow:0 14px 38px rgba(23,65,40,.07);padding:30px}
+.customer-auth-card{margin:0 auto;max-width:540px}
+.customer-auth-intro h2,.customer-dashboard-heading h2{color:#244c36;font-size:25px;margin:6px 0}
+.customer-auth-intro p,.customer-dashboard-heading p,.customer-panel-heading p{color:#758078;font-size:13px;margin:0}
+.customer-auth-tabs{background:#f0f5f0;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;margin:22px 0;padding:4px}
+.customer-auth-tabs button{background:transparent;border:0;border-radius:9px;color:#607268;cursor:pointer;font:800 13px Nunito;padding:11px}
+.customer-auth-tabs button.is-active{background:#fff;box-shadow:0 2px 8px #244c3614;color:#236744}
+.customer-form{display:grid;gap:14px}
+.customer-form label{color:#425348;display:grid;font-size:12px;font-weight:800;gap:6px}
+.customer-form input{background:#fbfdfb;border:1px solid #dce7de;border-radius:11px;color:#27372d;font:600 14px Nunito;min-height:44px;outline:none;padding:10px 12px;width:100%}
+.customer-form input:focus{border-color:#69a982;box-shadow:0 0 0 3px #69a98220}
+.customer-form input[disabled]{background:#f1f4f1;color:#7b857e}
+.customer-primary-button{align-items:center;background:#246b45;border:0;border-radius:11px;color:#fff;cursor:pointer;display:inline-flex;font:900 13px Nunito;gap:9px;justify-content:center;min-height:46px;padding:0 18px;transition:background .2s,transform .2s}
+.customer-primary-button:hover{background:#194e32;transform:translateY(-1px)}
+.customer-primary-button:disabled{cursor:wait;opacity:.65;transform:none}
+.customer-text-button{background:transparent;border:0;color:#397653;cursor:pointer;font:800 12px Nunito;justify-self:center;padding:5px}
+.customer-form-hint{color:#77837a;font-size:11px;line-height:1.5;margin:0}
+.customer-feedback{color:#397653;font-size:12px;font-weight:800;min-height:18px;margin:12px 0 0}
+.customer-feedback.is-error{color:#b34d42}
+.customer-dashboard-heading{align-items:center;display:flex;justify-content:space-between;margin-bottom:24px}
+.customer-dashboard-heading h2{font-size:27px}
+.customer-logout-button{background:#fff7f3;border:1px solid #f0d9cf;border-radius:10px;color:#a75b4a;cursor:pointer;font:800 12px Nunito;padding:10px 14px}
+.customer-tabs{border-bottom:1px solid #e8eee9;display:flex;gap:7px;margin-bottom:20px;overflow-x:auto;padding-bottom:12px}
+.customer-tabs button{align-items:center;background:#f5f8f5;border:1px solid transparent;border-radius:10px;color:#637268;cursor:pointer;display:inline-flex;flex:0 0 auto;font:800 12px Nunito;gap:8px;padding:11px 15px}
+.customer-tabs button.is-active{background:#eaf5ed;border-color:#cce4d2;color:#236744}
+.customer-panel{display:none}
+.customer-panel.is-active{display:block}
+.customer-panel-heading{align-items:center;display:flex;justify-content:space-between;margin-bottom:18px}
+.customer-panel-heading h3{color:#294b36;font-size:19px;margin:0 0 3px}
+.customer-count{background:#eef6ef;border-radius:30px;color:#397653;font-size:11px;font-weight:900;padding:8px 12px;white-space:nowrap}
+.customer-loading,.customer-empty{background:#f7faf7;border:1px dashed #dce8dd;border-radius:13px;color:#78857b;font-size:13px;padding:25px;text-align:center}
+.customer-order-card,.customer-address-card,.customer-favorite-card{border:1px solid #e6ede7;border-radius:14px;margin-bottom:12px;padding:16px}
+.customer-order-top,.customer-address-top{align-items:center;display:flex;gap:12px;justify-content:space-between}
+.customer-order-number{color:#244c36;font-size:15px;font-weight:900}
+.customer-order-date{color:#839087;font-size:11px}
+.customer-order-status{background:#eef6ef;border-radius:20px;color:#34704d;font-size:10px;font-weight:900;padding:6px 10px}
+.customer-order-meta{color:#67756b;display:flex;flex-wrap:wrap;font-size:12px;gap:14px;margin:12px 0}
+.customer-order-items{border-top:1px solid #edf1ed;color:#66746a;font-size:12px;line-height:1.8;padding-top:10px}
+.customer-order-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.customer-small-button{background:#f0f6f1;border:1px solid #d9e8dc;border-radius:9px;color:#2d6b46;cursor:pointer;font:800 11px Nunito;padding:8px 11px;text-decoration:none}
+.customer-small-button.danger{background:#fff7f5;border-color:#f1ddd8;color:#a85b4d}
+.customer-profile-form{grid-template-columns:repeat(2,minmax(0,1fr));max-width:760px}
+.customer-profile-form .customer-primary-button{grid-column:1/-1;justify-self:start}
+.customer-address-form{grid-template-columns:repeat(3,minmax(0,1fr))}
+.customer-address-form .customer-primary-button{grid-column:1/-1;justify-self:start}
+.customer-check-label{align-items:center;display:flex!important;flex-direction:row;gap:9px!important}
+.customer-check-label input{accent-color:#28764d;min-height:16px;width:16px}
+.customer-address-list{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:22px}
+.customer-address-card strong{color:#2c5039;font-size:13px}
+.customer-address-card p{color:#6d7a70;font-size:12px;line-height:1.6;margin:8px 0}
+.customer-default-label{background:#eff7e8;border-radius:20px;color:#5a7934;font-size:9px;font-weight:900;padding:5px 8px}
+.customer-favorite-list{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.customer-favorite-card{align-items:center;display:flex;justify-content:space-between;gap:12px;margin:0}
+.customer-favorite-card strong{color:#294b36;font-size:13px}
+.customer-favorite-card small{color:#748076;display:block;font-size:11px;margin-top:4px}
+.customer-security-note{align-items:center;color:#7b877e;display:flex;font-size:11px;gap:9px;justify-content:center;margin:22px auto 0;max-width:700px;text-align:center}
+.customer-security-note i{color:#39805a}
+.customer-footer{color:#89938b;font-size:11px;padding:0 20px 28px;text-align:center}
+.customer-footer a{color:#397653;font-weight:900;text-decoration:none}
+@media(max-width:760px){.customer-main{padding:22px 14px 40px}.customer-welcome{min-height:155px;padding:25px 22px}.customer-welcome-icon{font-size:36px;height:76px;margin:0;width:76px}.customer-auth-card,.customer-dashboard{border-radius:17px;padding:21px 17px}.customer-dashboard-heading{align-items:flex-start;gap:12px}.customer-dashboard-heading h2{font-size:22px}.customer-logout-button{font-size:0;padding:10px 12px}.customer-logout-button i{font-size:14px}.customer-profile-form{grid-template-columns:1fr}.customer-address-form{grid-template-columns:repeat(2,minmax(0,1fr))}.customer-address-list,.customer-favorite-list{grid-template-columns:1fr}.customer-site-header{padding:0 15px}.customer-site-header .header-actions{gap:12px}.customer-site-header .header-actions a{font-size:11px}}
+@media(max-width:480px){.customer-welcome{align-items:flex-start}.customer-welcome-icon{display:none}.customer-welcome p{font-size:12px}.customer-auth-intro h2{font-size:22px}.customer-address-form{grid-template-columns:1fr}.customer-panel-heading{align-items:flex-start;gap:10px}.customer-order-top{align-items:flex-start;flex-direction:column}.customer-order-meta{gap:8px 12px}.customer-site-header .brand-logo{width:130px}.customer-site-header .header-actions a:first-child{font-size:0}.customer-site-header .header-actions a:first-child i{font-size:16px}}
+
+
+/* Acesso do cliente em formato horizontal */
+@media (min-width: 761px) {
+  .customer-auth-card {
+    align-items: center;
+    display: grid;
+    gap: 14px 34px;
+    grid-template-columns: minmax(220px, .85fr) minmax(0, 1.15fr);
+    max-width: 900px;
+    padding: 34px 38px;
+  }
+  .customer-auth-intro { grid-column: 1; grid-row: 1 / span 2; padding-right: 18px; }
+  .customer-auth-intro h2 { font-size: 29px; letter-spacing: -.04em; }
+  .customer-auth-intro p { line-height: 1.7; max-width: 290px; }
+  .customer-auth-tabs { grid-column: 2; grid-row: 1; margin: 0; }
+  .customer-auth-card > .customer-form { grid-column: 2; grid-row: 2; }
+  .customer-auth-card > .customer-feedback { grid-column: 1 / -1; }
+  #customer-signup-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #customer-signup-form .customer-primary-button,
+  #customer-signup-form .customer-form-hint { grid-column: 1 / -1; }
+}
+.customer-auth-tabs { background: #edf4ee; border: 1px solid #e1ebe2; border-radius: 14px; gap: 5px; padding: 5px; }
+.customer-auth-tabs button { border: 1px solid transparent; border-radius: 10px; min-height: 43px; transition: .2s ease; }
+.customer-auth-tabs button:hover { color: #176b43; background: #ffffffa8; }
+.customer-auth-tabs button.is-active { background: #176b43; box-shadow: 0 5px 13px #176b4328; color: #fff; }
+.customer-primary-button { border-radius: 12px; box-shadow: 0 7px 16px #176b4320; letter-spacing: .01em; }
+.customer-primary-button:hover { box-shadow: 0 9px 20px #176b4330; }
+.customer-text-button { border-radius: 9px; min-height: 34px; padding: 7px 12px; }
+.customer-text-button:hover { background: #f0f6f1; }
+.customer-favorite-button { align-items:center; background:#fff; border:1px solid #e5ece6; border-radius:999px; color:#718078; cursor:pointer; display:grid; height:38px; place-items:center; transition:.2s ease; width:38px; }
+.customer-favorite-button:hover,.customer-favorite-button.is-favorite { background:#fff0f0; border-color:#f2caca; color:#df4654; }
+@media(max-width:760px) {
+  .customer-auth-card { display:block; }
+  .customer-auth-intro { margin-bottom:18px; }
+}
