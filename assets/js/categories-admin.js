@@ -1,39 +1,30 @@
+/* Mercado Jesi | categories-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
-
 let categories = [];
 let editing = null;
 let content;
 let notify;
 let slugManuallyEdited = false;
-
-const escapeHTML = (value = "") =>
-  String(value).replace(
-    /[&<>"']/g,
-    (char) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;",
-      })[char],
-  );
-
-const createSlug = (value) =>
-  value
+const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;",
+})[char]);
+const createSlug = (value) => value
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
-
 function addStyles() {
-  if (document.querySelector("#categories-admin-styles")) return;
-
-  const style = document.createElement("style");
-  style.id = "categories-admin-styles";
-  style.textContent = `
+    if (document.querySelector("#categories-admin-styles"))
+        return;
+    const style = document.createElement("style");
+    style.id = "categories-admin-styles";
+    style.textContent = `
     .categories-admin { display:grid; gap:22px; }
     .categories-admin .category-heading {
       display:flex; align-items:center; justify-content:space-between;
@@ -151,13 +142,11 @@ function addStyles() {
       .categories-admin .category-actions { grid-column:auto; }
     }
   `;
-  document.head.appendChild(style);
+    document.head.appendChild(style);
 }
-
 function render() {
-  const activeCount = categories.filter((item) => item.active).length;
-
-  content.innerHTML = `
+    const activeCount = categories.filter((item) => item.active).length;
+    content.innerHTML = `
     <div class="categories-admin">
       <div class="category-heading">
         <div>
@@ -215,14 +204,12 @@ function render() {
             <button class="category-btn category-btn-primary" type="submit">
               ${editing ? "Salvar alterações" : "Cadastrar categoria"}
             </button>
-            ${
-              editing
-                ? `
+            ${editing
+        ? `
               <button class="category-btn category-btn-secondary"
                 type="button" data-action="cancel-edit">Cancelar</button>
             `
-                : ""
-            }
+        : ""}
           </div>
         </form>
       </section>
@@ -241,11 +228,9 @@ function render() {
               </tr>
             </thead>
             <tbody>
-              ${
-                categories.length
-                  ? categories
-                      .map(
-                        (item) => `
+              ${categories.length
+        ? categories
+            .map((item) => `
                 <tr>
                   <td><strong>${escapeHTML(item.name)}</strong></td>
                   <td>${escapeHTML(item.slug)}</td>
@@ -268,15 +253,13 @@ function render() {
                     </div>
                   </td>
                 </tr>
-              `,
-                      )
-                      .join("")
-                  : `
+              `)
+            .join("")
+        : `
                 <tr><td colspan="5" class="category-empty">
                   Nenhuma categoria cadastrada.
                 </td></tr>
-              `
-              }
+              `}
             </tbody>
           </table>
         </div>
@@ -284,214 +267,173 @@ function render() {
     </div>
   `;
 }
-
 async function loadCategories() {
-  content.innerHTML = `
+    content.innerHTML = `
     <div class="category-panel">Carregando categorias...</div>
   `;
-
-  const { data, error } = await supabase
-    .from("categories")
-    .select("id,name,slug,description,active,sort_order,created_at")
-    .order("sort_order", { ascending: true })
-    .order("name", { ascending: true });
-
-  if (error) {
-    console.error("Erro ao carregar categorias:", error);
-    content.innerHTML = `
+    const { data, error } = await supabase
+        .from("categories")
+        .select("id,name,slug,description,active,sort_order,created_at")
+        .order("sort_order", { ascending: true })
+        .order("name", { ascending: true });
+    if (error) {
+        console.error("Erro ao carregar categorias:", error);
+        content.innerHTML = `
       <div class="category-panel">
         Não foi possível carregar as categorias. Verifique sua conexão e permissões.
       </div>
     `;
-    notify("Erro ao carregar categorias: " + error.message);
-    return;
-  }
-
-  categories = data || [];
-  render();
-}
-
-async function handleSubmit(event) {
-  event.preventDefault();
-
-  const form = content.querySelector("#category-form");
-
-  if (!form) {
-    console.error("Formulário de categorias não encontrado.");
-    notify("Erro ao localizar o formulário.");
-    return;
-  }
-
-  const formData = new FormData(form);
-
-  const name = String(formData.get("name") || "").trim();
-  const slug = createSlug(String(formData.get("slug") || name));
-  const description = String(formData.get("description") || "").trim();
-  const sortOrder = Number(formData.get("sort_order") || 0);
-  const active = formData.get("active") === "on";
-
-  if (!name || !slug) {
-    notify("Informe um nome válido para a categoria.");
-    return;
-  }
-
-  if (!Number.isSafeInteger(sortOrder) || sortOrder < 0) {
-    notify("Informe uma ordem válida.");
-    return;
-  }
-
-  const payload = {
-    name,
-    slug,
-    description: description || null,
-    sort_order: sortOrder,
-    active,
-  };
-
-  const submitButton = form.querySelector('[type="submit"]');
-  submitButton.disabled = true;
-
-  try {
-    const result = editing
-      ? await supabase.from("categories").update(payload).eq("id", editing.id)
-      : await supabase.from("categories").insert(payload);
-
-    if (result.error) {
-      console.error("Erro ao salvar categoria:", result.error);
-
-      const message =
-        result.error.code === "23505"
-          ? "Já existe uma categoria com esse nome ou slug."
-          : result.error.code === "42501" ||
-              /row-level security|permission denied/i.test(
-                result.error.message || "",
-              )
-            ? "O Supabase bloqueou o cadastro por falta de permissão. Confira as políticas RLS e seu perfil."
-            : `Falha ao salvar categoria: ${result.error.message || "erro desconhecido"} (código ${result.error.code || "sem código"}).`;
-
-      notify(message);
-      return;
-    }
-
-    editing = null;
-    slugManuallyEdited = false;
-    notify("Categoria salva com sucesso.");
-    await loadCategories();
-  } catch (error) {
-    console.error("Erro inesperado ao salvar categoria:", error);
-    notify("Erro inesperado: " + (error.message || "verifique o console."));
-  } finally {
-    submitButton.disabled = false;
-  }
-}
-
-async function handleAction(event) {
-  const button = event.target.closest("[data-action]");
-  if (!button) return;
-
-  const { action, id } = button.dataset;
-
-  if (action === "cancel-edit") {
-    editing = null;
-    slugManuallyEdited = false;
-    render();
-    return;
-  }
-
-  const category = categories.find((item) => item.id === id);
-  if (!category) return;
-
-  if (action === "edit") {
-    editing = category;
-    slugManuallyEdited = true;
-    render();
-    content.querySelector("#category-name")?.focus();
-    return;
-  }
-
-  if (action === "toggle") {
-    button.disabled = true;
-
-    const { error } = await supabase
-      .from("categories")
-      .update({ active: !category.active })
-      .eq("id", category.id);
-
-    if (error) {
-      console.error("Erro ao alterar status:", error);
-      notify("Não foi possível alterar o status: " + error.message);
-      button.disabled = false;
-      return;
-    }
-
-    notify(category.active ? "Categoria desativada." : "Categoria ativada.");
-    await loadCategories();
-    return;
-  }
-
-  if (action === "delete") {
-    const confirmed = window.confirm(
-      `Excluir a categoria "${category.name}"? Produtos vinculados deixarão de ter essa categoria associada.`,
-    );
-
-    if (!confirmed) return;
-
-    button.disabled = true;
-
-    const { error } = await supabase
-      .from("categories")
-      .delete()
-      .eq("id", category.id);
-
-    if (error) {
-      console.error("Erro ao excluir categoria:", error);
-      notify("Não foi possível excluir a categoria: " + error.message);
-      button.disabled = false;
-      return;
-    }
-
-    if (editing?.id === category.id) editing = null;
-
-    notify("Categoria excluída.");
-    await loadCategories();
-  }
-}
-
-export async function mountCategoriesAdmin(options = {}) {
-  content = options.content || document.querySelector("#page-content");
-  notify = options.notify || (() => {});
-
-  if (!supabase || !content) {
-    notify("Supabase não está configurado.");
-    return;
-  }
-
-  addStyles();
-
-  if (!content.dataset.categoriesAdminBound) {
-    content.addEventListener("input", (event) => {
-      if (event.target.id === "category-slug") {
-        slugManuallyEdited = true;
+        notify("Erro ao carregar categorias: " + error.message);
         return;
-      }
-
-      if (event.target.id === "category-name" && !slugManuallyEdited) {
-        const slugInput = content.querySelector("#category-slug");
-        if (slugInput) {
-          slugInput.value = createSlug(event.target.value);
+    }
+    categories = data || [];
+    render();
+}
+async function handleSubmit(event) {
+    event.preventDefault();
+    const form = content.querySelector("#category-form");
+    if (!form) {
+        console.error("Formulário de categorias não encontrado.");
+        notify("Erro ao localizar o formulário.");
+        return;
+    }
+    const formData = new FormData(form);
+    const name = String(formData.get("name") || "").trim();
+    const slug = createSlug(String(formData.get("slug") || name));
+    const description = String(formData.get("description") || "").trim();
+    const sortOrder = Number(formData.get("sort_order") || 0);
+    const active = formData.get("active") === "on";
+    if (!name || !slug) {
+        notify("Informe um nome válido para a categoria.");
+        return;
+    }
+    if (!Number.isSafeInteger(sortOrder) || sortOrder < 0) {
+        notify("Informe uma ordem válida.");
+        return;
+    }
+    const payload = {
+        name,
+        slug,
+        description: description || null,
+        sort_order: sortOrder,
+        active,
+    };
+    const submitButton = form.querySelector('[type="submit"]');
+    submitButton.disabled = true;
+    try {
+        const result = editing
+            ? await supabase.from("categories").update(payload).eq("id", editing.id)
+            : await supabase.from("categories").insert(payload);
+        if (result.error) {
+            console.error("Erro ao salvar categoria:", result.error);
+            const message = result.error.code === "23505"
+                ? "Já existe uma categoria com esse nome ou slug."
+                : result.error.code === "42501" ||
+                    /row-level security|permission denied/i.test(result.error.message || "")
+                    ? "O Supabase bloqueou o cadastro por falta de permissão. Confira as políticas RLS e seu perfil."
+                    : `Falha ao salvar categoria: ${result.error.message || "erro desconhecido"} (código ${result.error.code || "sem código"}).`;
+            notify(message);
+            return;
         }
-      }
-    });
-
-    content.addEventListener("submit", (event) => {
-      if (event.target.id === "category-form") {
-        handleSubmit(event);
-      }
-    });
-
-    content.addEventListener("click", handleAction);
-    content.dataset.categoriesAdminBound = "true";
-  }
-
-  await loadCategories();
+        editing = null;
+        slugManuallyEdited = false;
+        notify("Categoria salva com sucesso.");
+        await loadCategories();
+    }
+    catch (error) {
+        console.error("Erro inesperado ao salvar categoria:", error);
+        notify("Erro inesperado: " + (error.message || "verifique o console."));
+    }
+    finally {
+        submitButton.disabled = false;
+    }
+}
+async function handleAction(event) {
+    const button = event.target.closest("[data-action]");
+    if (!button)
+        return;
+    const { action, id } = button.dataset;
+    if (action === "cancel-edit") {
+        editing = null;
+        slugManuallyEdited = false;
+        render();
+        return;
+    }
+    const category = categories.find((item) => item.id === id);
+    if (!category)
+        return;
+    if (action === "edit") {
+        editing = category;
+        slugManuallyEdited = true;
+        render();
+        content.querySelector("#category-name")?.focus();
+        return;
+    }
+    if (action === "toggle") {
+        button.disabled = true;
+        const { error } = await supabase
+            .from("categories")
+            .update({ active: !category.active })
+            .eq("id", category.id);
+        if (error) {
+            console.error("Erro ao alterar status:", error);
+            notify("Não foi possível alterar o status: " + error.message);
+            button.disabled = false;
+            return;
+        }
+        notify(category.active ? "Categoria desativada." : "Categoria ativada.");
+        await loadCategories();
+        return;
+    }
+    if (action === "delete") {
+        const confirmed = window.confirm(`Excluir a categoria "${category.name}"? Produtos vinculados deixarão de ter essa categoria associada.`);
+        if (!confirmed)
+            return;
+        button.disabled = true;
+        const { error } = await supabase
+            .from("categories")
+            .delete()
+            .eq("id", category.id);
+        if (error) {
+            console.error("Erro ao excluir categoria:", error);
+            notify("Não foi possível excluir a categoria: " + error.message);
+            button.disabled = false;
+            return;
+        }
+        if (editing?.id === category.id)
+            editing = null;
+        notify("Categoria excluída.");
+        await loadCategories();
+    }
+}
+export async function mountCategoriesAdmin(options = {}) {
+    content = options.content || document.querySelector("#page-content");
+    notify = options.notify || (() => { });
+    if (!supabase || !content) {
+        notify("Supabase não está configurado.");
+        return;
+    }
+    addStyles();
+    if (!content.dataset.categoriesAdminBound) {
+        content.addEventListener("input", (event) => {
+            if (event.target.id === "category-slug") {
+                slugManuallyEdited = true;
+                return;
+            }
+            if (event.target.id === "category-name" && !slugManuallyEdited) {
+                const slugInput = content.querySelector("#category-slug");
+                if (slugInput) {
+                    slugInput.value = createSlug(event.target.value);
+                }
+            }
+        });
+        content.addEventListener("submit", (event) => {
+            if (event.target.id === "category-form") {
+                handleSubmit(event);
+            }
+        });
+        content.addEventListener("click", handleAction);
+        content.dataset.categoriesAdminBound = "true";
+    }
+    await loadCategories();
 }

@@ -1,4 +1,5 @@
-<!doctype html>
+<!DOCTYPE html>
+<!-- Mercado Jesi | Entregador | Estrutura da página -->
 <html lang="pt-BR">
 <head>
   <meta charset="utf-8">
@@ -8,7 +9,7 @@
   <title>Painel do entregador | Mercado Jesi</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="assets/css/driver.css">
 </head>
@@ -29,38 +30,63 @@
       <section class="driver-welcome">
         <div>
           <span class="driver-eyebrow">CENTRAL DO ENTREGADOR</span>
-          <h1>Sua rota começa aqui<span>.</span></h1>
+          <h1>Sua rota começa aqui<span>.</span>
+</h1>
           <p>Acompanhe seus pedidos e compartilhe sua localização durante as entregas.</p>
         </div>
-        <div class="driver-welcome-art" aria-hidden="true"><i class="fa-solid fa-truck-fast"></i><span></span></div>
+        <div class="driver-welcome-art" aria-hidden="true">
+<i class="fa-solid fa-truck-fast"></i><span></span>
+</div>
       </section>
 
       <section class="driver-card driver-auth-card" id="driver-auth-card">
         <div class="driver-section-heading">
           <div class="driver-heading-icon"><i class="fa-solid fa-user-lock"></i></div>
-          <div><span class="driver-eyebrow">ACESSO DO TIME</span><h2>Entre na sua conta</h2><p>Use os dados fornecidos pela administração.</p></div>
+          <div>
+<span class="driver-eyebrow">ACESSO DO TIME</span><h2>Entre na sua conta</h2>
+<p>Use os dados fornecidos pela administração.</p>
+</div>
         </div>
         <form id="driver-login-form" class="driver-form">
-          <label class="driver-field"><span>E-mail</span><div class="driver-input-wrap"><i class="fa-regular fa-envelope"></i><input id="driver-email" type="email" placeholder="seuemail@exemplo.com" autocomplete="username" required></div></label>
-          <label class="driver-field"><span>Senha</span><div class="driver-input-wrap"><i class="fa-solid fa-lock"></i><input id="driver-password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required></div></label>
+          <label class="driver-field"><span>E-mail</span><div class="driver-input-wrap">
+<i class="fa-regular fa-envelope"></i><input id="driver-email" type="email" placeholder="seuemail@exemplo.com" autocomplete="username" required>
+</div></label>
+          <label class="driver-field"><span>Senha</span><div class="driver-input-wrap">
+<i class="fa-solid fa-lock"></i><input id="driver-password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+</div></label>
           <div class="driver-form-action"><button class="driver-btn primary" id="driver-login" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Entrar no painel</button></div>
         </form>
         <p class="driver-message" id="driver-auth-message" role="status" hidden></p>
-        <div class="driver-login-note"><i class="fa-solid fa-circle-info"></i> Sua localização só será compartilhada durante uma entrega ativa e após sua autorização.</div>
+        <div class="driver-login-note">
+<i class="fa-solid fa-circle-info"></i> Sua localização só será compartilhada durante uma entrega ativa e após sua autorização.</div>
       </section>
 
       <section class="driver-panel driver-hidden" id="driver-panel">
         <div class="driver-session-card">
           <div class="driver-session-avatar"><i class="fa-solid fa-user"></i></div>
-          <div class="driver-session-copy"><span class="driver-eyebrow">SESSÃO ATIVA</span><strong id="driver-name">Entregador</strong><small><i class="fa-solid fa-circle-check"></i> Conta autenticada</small></div>
+          <div class="driver-session-copy">
+<span class="driver-eyebrow">SESSÃO ATIVA</span><strong id="driver-name">Entregador</strong><small><i class="fa-solid fa-circle-check"></i> Conta autenticada</small>
+</div>
           <button class="driver-btn outline" id="driver-logout" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
         </div>
 
-        <div class="driver-section-title"><div><span class="driver-eyebrow">SUA OPERAÇÃO</span><h2>Minhas entregas</h2><p>Pedidos vinculados à sua conta de entregador.</p></div><button class="driver-btn outline refresh-btn" id="driver-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar</button></div>
-        <div class="driver-info-strip"><span class="driver-info-icon"><i class="fa-solid fa-location-dot"></i></span><p>Para iniciar o rastreamento, o pedido precisa estar com status <strong>Pronto</strong>. O GPS será compartilhado enquanto a entrega estiver ativa.</p></div>
-        <div id="driver-deliveries" class="driver-order-list"><div class="driver-empty"><span><i class="fa-solid fa-box-open"></i></span><strong>Carregando seus pedidos…</strong><small>Estamos consultando as entregas vinculadas à sua conta.</small></div></div>
+        <div class="driver-section-title">
+<div>
+<span class="driver-eyebrow">SUA OPERAÇÃO</span><h2>Minhas entregas</h2>
+<p>Pedidos vinculados à sua conta de entregador.</p>
+</div>
+<button class="driver-btn outline refresh-btn" id="driver-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+</div>
+        <div class="driver-info-strip">
+<span class="driver-info-icon"><i class="fa-solid fa-location-dot"></i></span><p>Para iniciar o rastreamento, o pedido precisa estar com status <strong>Pronto</strong>. O GPS será compartilhado enquanto a entrega estiver ativa.</p>
+</div>
+        <div id="driver-deliveries" class="driver-order-list"><div class="driver-empty">
+<span><i class="fa-solid fa-box-open"></i></span><strong>Carregando seus pedidos…</strong><small>Estamos consultando as entregas vinculadas à sua conta.</small>
+</div></div>
         <p class="driver-message" id="driver-message" role="status" hidden></p>
-        <div class="driver-foot"><i class="fa-solid fa-mobile-screen-button"></i><span>Mantenha esta página aberta durante a entrega. O navegador pode limitar a localização em segundo plano. O compartilhamento utiliza a permissão de localização deste dispositivo.</span></div>
+        <div class="driver-foot">
+<i class="fa-solid fa-mobile-screen-button"></i><span>Mantenha esta página aberta durante a entrega. O navegador pode limitar a localização em segundo plano. O compartilhamento utiliza a permissão de localização deste dispositivo.</span>
+</div>
       </section>
       <footer class="driver-footer"><span>© Mercado Jesi</span><span><i class="fa-solid fa-leaf"></i> Entregas com cuidado e agilidade</span></footer>
     </main>

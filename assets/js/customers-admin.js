@@ -1,48 +1,40 @@
+/* Mercado Jesi | customers-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
-
 let content;
 let notify;
 let customers = [];
 let editingCustomer = null;
 let busy = false;
-
-const escapeHTML = (value = "") =>
-  String(value).replace(/[&<>"']/g, (char) => ({
+const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#039;",
-  })[char]);
-
-const formatDate = (value) =>
-  value
+})[char]);
+const formatDate = (value) => value
     ? new Date(value).toLocaleDateString("pt-BR")
     : "—";
-
-const money = (value) =>
-  Number(value || 0).toLocaleString("pt-BR", {
+const money = (value) => Number(value || 0).toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL",
-  });
-
+});
 const orderStatuses = {
-  pending: "Pendente",
-  confirmed: "Confirmado",
-  preparing: "Em preparação",
-  ready: "Pronto",
-  out_for_delivery: "Saiu para entrega",
-  completed: "Concluído",
-  cancelled: "Cancelado",
+    pending: "Pendente",
+    confirmed: "Confirmado",
+    preparing: "Em preparação",
+    ready: "Pronto",
+    out_for_delivery: "Saiu para entrega",
+    completed: "Concluído",
+    cancelled: "Cancelado",
 };
-
 function addStyles() {
-  if (document.querySelector("#customers-admin-styles")) return;
-
-  const style = document.createElement("style");
-  style.id = "customers-admin-styles";
-  style.textContent = `
+    if (document.querySelector("#customers-admin-styles"))
+        return;
+    const style = document.createElement("style");
+    style.id = "customers-admin-styles";
+    style.textContent = `
     .customers-admin{display:grid;gap:22px}
     .customers-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
     .customers-heading h2{margin:0 0 6px;font-size:1.35rem}
@@ -78,31 +70,25 @@ function addStyles() {
     .customers-muted{color:var(--muted,#9298a6)}
     @media(max-width:650px){.customers-form,.customers-details{grid-template-columns:1fr}.customers-field-full,.customers-form-actions{grid-column:auto}.customers-panel{padding:15px}}
   `;
-  document.head.appendChild(style);
+    document.head.appendChild(style);
 }
-
 function filteredCustomers() {
-  const query = content.querySelector("#customers-search")?.value
-    .trim()
-    .toLocaleLowerCase("pt-BR") || "";
-
-  return customers.filter((customer) =>
-    [customer.full_name, customer.email, customer.phone]
-      .some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query))
-  );
+    const query = content.querySelector("#customers-search")?.value
+        .trim()
+        .toLocaleLowerCase("pt-BR") || "";
+    return customers.filter((customer) => [customer.full_name, customer.email, customer.phone]
+        .some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query)));
 }
-
 function renderRows() {
-  const rows = filteredCustomers();
-  const target = content.querySelector("#customers-rows");
-  const count = content.querySelector("#customers-count");
-
-  if (!target) return;
-
-  if (count) count.textContent = `${rows.length} cliente(s)`;
-
-  target.innerHTML = rows.length
-    ? rows.map((customer) => `
+    const rows = filteredCustomers();
+    const target = content.querySelector("#customers-rows");
+    const count = content.querySelector("#customers-count");
+    if (!target)
+        return;
+    if (count)
+        count.textContent = `${rows.length} cliente(s)`;
+    target.innerHTML = rows.length
+        ? rows.map((customer) => `
         <tr>
           <td><strong>${escapeHTML(customer.full_name)}</strong></td>
           <td>${escapeHTML(customer.email || "—")}</td>
@@ -117,11 +103,10 @@ function renderRows() {
           </td>
         </tr>
       `).join("")
-    : `<tr><td colspan="5"><div class="customers-empty">Nenhum cliente encontrado.</div></td></tr>`;
+        : `<tr><td colspan="5"><div class="customers-empty">Nenhum cliente encontrado.</div></td></tr>`;
 }
-
 function render() {
-  content.innerHTML = `
+    content.innerHTML = `
     <section class="customers-admin">
       <div class="customers-heading">
         <div>
@@ -171,73 +156,62 @@ function render() {
       </section>
     </section>
   `;
-
-  renderRows();
+    renderRows();
 }
-
 async function loadCustomers() {
-  const { data, error } = await supabase
-    .from("customers")
-    .select("id, full_name, email, phone, created_at")
-    .order("full_name", { ascending: true });
-
-  if (error) throw error;
-
-  customers = data || [];
-  render();
+    const { data, error } = await supabase
+        .from("customers")
+        .select("id, full_name, email, phone, created_at")
+        .order("full_name", { ascending: true });
+    if (error)
+        throw error;
+    customers = data || [];
+    render();
 }
-
 function openForm(customer = null) {
-  editingCustomer = customer;
-  const panel = content.querySelector("#customers-form-panel");
-  const form = panel.querySelector("form");
-
-  form.reset();
-
-  content.querySelector("#customers-form-title").textContent =
-    customer ? "Editar cliente" : "Novo cliente";
-
-  if (customer) {
-    form.elements.full_name.value = customer.full_name || "";
-    form.elements.email.value = customer.email || "";
-    form.elements.phone.value = customer.phone || "";
-  }
-
-  panel.hidden = false;
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
-  form.elements.full_name.focus();
+    editingCustomer = customer;
+    const panel = content.querySelector("#customers-form-panel");
+    const form = panel.querySelector("form");
+    form.reset();
+    content.querySelector("#customers-form-title").textContent =
+        customer ? "Editar cliente" : "Novo cliente";
+    if (customer) {
+        form.elements.full_name.value = customer.full_name || "";
+        form.elements.email.value = customer.email || "";
+        form.elements.phone.value = customer.phone || "";
+    }
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.elements.full_name.focus();
 }
-
 async function showDetails(id) {
-  const customer = customers.find((item) => item.id === id);
-  if (!customer) return;
-
-  const panel = content.querySelector("#customers-details-panel");
-  panel.hidden = false;
-  panel.innerHTML = `<p class="customers-muted">Carregando dados do cliente...</p>`;
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
-
-  const [addressResult, orderResult] = await Promise.all([
-    supabase
-      .from("addresses")
-      .select("id, label, recipient, postal_code, street, number, complement, neighborhood, city, state, is_default")
-      .eq("customer_id", id)
-      .order("is_default", { ascending: false }),
-    supabase
-      .from("orders")
-      .select("id, order_number, status, total, fulfillment, created_at")
-      .eq("customer_id", id)
-      .order("created_at", { ascending: false })
-      .limit(10),
-  ]);
-
-  if (addressResult.error) throw addressResult.error;
-  if (orderResult.error) throw orderResult.error;
-
-  const addresses = addressResult.data || [];
-  const orders = orderResult.data || [];
-
-  panel.innerHTML = `
+    const customer = customers.find((item) => item.id === id);
+    if (!customer)
+        return;
+    const panel = content.querySelector("#customers-details-panel");
+    panel.hidden = false;
+    panel.innerHTML = `<p class="customers-muted">Carregando dados do cliente...</p>`;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    const [addressResult, orderResult] = await Promise.all([
+        supabase
+            .from("addresses")
+            .select("id, label, recipient, postal_code, street, number, complement, neighborhood, city, state, is_default")
+            .eq("customer_id", id)
+            .order("is_default", { ascending: false }),
+        supabase
+            .from("orders")
+            .select("id, order_number, status, total, fulfillment, created_at")
+            .eq("customer_id", id)
+            .order("created_at", { ascending: false })
+            .limit(10),
+    ]);
+    if (addressResult.error)
+        throw addressResult.error;
+    if (orderResult.error)
+        throw orderResult.error;
+    const addresses = addressResult.data || [];
+    const orders = orderResult.data || [];
+    panel.innerHTML = `
     <div class="customers-heading">
       <div>
         <h3>${escapeHTML(customer.full_name)}</h3>
@@ -275,142 +249,132 @@ async function showDetails(id) {
     </div>
   `;
 }
-
 async function saveCustomer(form) {
-  const values = new FormData(form);
-  const payload = {
-    full_name: String(values.get("full_name") || "").trim(),
-    email: String(values.get("email") || "").trim() || null,
-    phone: String(values.get("phone") || "").trim() || null,
-  };
-
-  if (!payload.full_name) {
-    throw new Error("Informe o nome do cliente.");
-  }
-
-  const request = editingCustomer
-    ? supabase.from("customers").update(payload).eq("id", editingCustomer.id)
-    : supabase.from("customers").insert(payload);
-
-  const { error } = await request;
-  if (error) throw error;
-
-  notify(editingCustomer ? "Cliente atualizado." : "Cliente cadastrado.");
-  editingCustomer = null;
-  await loadCustomers();
+    const values = new FormData(form);
+    const payload = {
+        full_name: String(values.get("full_name") || "").trim(),
+        email: String(values.get("email") || "").trim() || null,
+        phone: String(values.get("phone") || "").trim() || null,
+    };
+    if (!payload.full_name) {
+        throw new Error("Informe o nome do cliente.");
+    }
+    const request = editingCustomer
+        ? supabase.from("customers").update(payload).eq("id", editingCustomer.id)
+        : supabase.from("customers").insert(payload);
+    const { error } = await request;
+    if (error)
+        throw error;
+    notify(editingCustomer ? "Cliente atualizado." : "Cliente cadastrado.");
+    editingCustomer = null;
+    await loadCustomers();
 }
-
 async function deleteCustomer(id) {
-  const customer = customers.find((item) => item.id === id);
-  if (!customer) return;
-
-  const confirmed = window.confirm(
-    `Excluir o cliente "${customer.full_name}"? Os endereços vinculados também serão excluídos. Os pedidos permanecerão no sistema, mas perderão o vínculo com este cadastro.`
-  );
-
-  if (!confirmed) return;
-
-  const { error } = await supabase
-    .from("customers")
-    .delete()
-    .eq("id", id);
-
-  if (error) throw error;
-
-  notify("Cliente excluído.");
-  await loadCustomers();
+    const customer = customers.find((item) => item.id === id);
+    if (!customer)
+        return;
+    const confirmed = window.confirm(`Excluir o cliente "${customer.full_name}"? Os endereços vinculados também serão excluídos. Os pedidos permanecerão no sistema, mas perderão o vínculo com este cadastro.`);
+    if (!confirmed)
+        return;
+    const { error } = await supabase
+        .from("customers")
+        .delete()
+        .eq("id", id);
+    if (error)
+        throw error;
+    notify("Cliente excluído.");
+    await loadCustomers();
 }
-
 export function mountCustomersAdmin({ content: target, notify: showNotify }) {
-  content = target;
-  notify = showNotify;
-  editingCustomer = null;
-
-  addStyles();
-
-  content.innerHTML = `
+    content = target;
+    notify = showNotify;
+    editingCustomer = null;
+    addStyles();
+    content.innerHTML = `
     <section class="customers-admin">
       <div class="customers-panel customers-empty">Carregando clientes...</div>
     </section>
   `;
-
-  if (!content.dataset.customersAdminEventsBound) {
-    content.addEventListener("click", handleClick);
-    content.addEventListener("submit", handleSubmit);
-    content.addEventListener("input", handleInput);
-    content.dataset.customersAdminEventsBound = "true";
-  }
-
-  loadCustomers().catch((error) => {
-    console.error(error);
-    content.innerHTML = `
+    if (!content.dataset.customersAdminEventsBound) {
+        content.addEventListener("click", handleClick);
+        content.addEventListener("submit", handleSubmit);
+        content.addEventListener("input", handleInput);
+        content.dataset.customersAdminEventsBound = "true";
+    }
+    loadCustomers().catch((error) => {
+        console.error(error);
+        content.innerHTML = `
       <section class="customers-panel">
         <h3>Não foi possível carregar os clientes</h3>
         <p class="customers-muted">${escapeHTML(translateErrorMessage(error.message, "Verifique sua conexão e as permissões no Supabase."))}</p>
         <button class="customers-btn customers-secondary" data-action="retry">Tentar novamente</button>
       </section>
     `;
-  });
+    });
 }
-
 async function handleClick(event) {
-  const button = event.target.closest("[data-action]");
-  if (!button || busy) return;
-
-  const { action, id } = button.dataset;
-
-  try {
-    if (action === "new") openForm();
-    if (action === "cancel") {
-      editingCustomer = null;
-      content.querySelector("#customers-form-panel").hidden = true;
+    const button = event.target.closest("[data-action]");
+    if (!button || busy)
+        return;
+    const { action, id } = button.dataset;
+    try {
+        if (action === "new")
+            openForm();
+        if (action === "cancel") {
+            editingCustomer = null;
+            content.querySelector("#customers-form-panel").hidden = true;
+        }
+        if (action === "close-details") {
+            content.querySelector("#customers-details-panel").hidden = true;
+        }
+        if (action === "edit") {
+            const customer = customers.find((item) => item.id === id);
+            if (customer)
+                openForm(customer);
+        }
+        if (action === "details")
+            await showDetails(id);
+        if (action === "delete") {
+            busy = true;
+            button.disabled = true;
+            await deleteCustomer(id);
+        }
+        if (action === "retry") {
+            busy = true;
+            await loadCustomers();
+        }
     }
-    if (action === "close-details") {
-      content.querySelector("#customers-details-panel").hidden = true;
+    catch (error) {
+        console.error(error);
+        notify(error.message || "Não foi possível concluir a operação.");
     }
-    if (action === "edit") {
-      const customer = customers.find((item) => item.id === id);
-      if (customer) openForm(customer);
+    finally {
+        busy = false;
     }
-    if (action === "details") await showDetails(id);
-    if (action === "delete") {
-      busy = true;
-      button.disabled = true;
-      await deleteCustomer(id);
-    }
-    if (action === "retry") {
-      busy = true;
-      await loadCustomers();
-    }
-  } catch (error) {
-    console.error(error);
-    notify(error.message || "Não foi possível concluir a operação.");
-  } finally {
-    busy = false;
-  }
 }
-
 async function handleSubmit(event) {
-  const form = event.target.closest('form[data-form="customer"]');
-  if (!form || busy) return;
-
-  event.preventDefault();
-  busy = true;
-
-  const button = form.querySelector('button[type="submit"]');
-  if (button) button.disabled = true;
-
-  try {
-    await saveCustomer(form);
-  } catch (error) {
-    console.error(error);
-    notify(error.message || "Não foi possível salvar o cliente.");
-  } finally {
-    busy = false;
-    if (button?.isConnected) button.disabled = false;
-  }
+    const form = event.target.closest('form[data-form="customer"]');
+    if (!form || busy)
+        return;
+    event.preventDefault();
+    busy = true;
+    const button = form.querySelector('button[type="submit"]');
+    if (button)
+        button.disabled = true;
+    try {
+        await saveCustomer(form);
+    }
+    catch (error) {
+        console.error(error);
+        notify(error.message || "Não foi possível salvar o cliente.");
+    }
+    finally {
+        busy = false;
+        if (button?.isConnected)
+            button.disabled = false;
+    }
 }
-
 function handleInput(event) {
-  if (event.target.id === "customers-search") renderRows();
+    if (event.target.id === "customers-search")
+        renderRows();
 }

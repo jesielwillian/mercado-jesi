@@ -1,59 +1,49 @@
+/* Mercado Jesi | cash-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
-
-const money = (value) =>
-  Number(value || 0).toLocaleString("pt-BR", {
+const money = (value) => Number(value || 0).toLocaleString("pt-BR", {
     style: "currency",
     currency: "BRL",
-  });
-
+});
 const formatMoneyInput = (value) => {
-  const digits = String(value ?? "").replace(/\D/g, "").slice(0, 14);
-  if (!digits) return "";
-  const amount = Number(digits) / 100;
-  return `R$ ${amount.toLocaleString("pt-BR", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  })}`;
+    const digits = String(value ?? "").replace(/\D/g, "").slice(0, 14);
+    if (!digits)
+        return "";
+    const amount = Number(digits) / 100;
+    return `R$ ${amount.toLocaleString("pt-BR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+    })}`;
 };
-
 // Converte valores digitados no padrão brasileiro (100,00 / 1.000,00)
 // e também aceita o padrão decimal com ponto (100.00).
 const parseMoney = (value) => {
-  let raw = String(value ?? "").trim().replace(/^R\$\s*/i, "").replace(/\s/g, "");
-  if (!raw) return Number.NaN;
-
-  if (raw.includes(",")) {
-    raw = raw.replace(/\./g, "").replace(",", ".");
-  } else if (/^\d{1,3}(?:\.\d{3})+$/.test(raw)) {
-    raw = raw.replace(/\./g, "");
-  }
-
-  if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) return Number.NaN;
-  return Number(raw);
+    let raw = String(value ?? "").trim().replace(/^R\$\s*/i, "").replace(/\s/g, "");
+    if (!raw)
+        return Number.NaN;
+    if (raw.includes(",")) {
+        raw = raw.replace(/\./g, "").replace(",", ".");
+    }
+    else if (/^\d{1,3}(?:\.\d{3})+$/.test(raw)) {
+        raw = raw.replace(/\./g, "");
+    }
+    if (!/^\d+(?:\.\d{1,2})?$/.test(raw))
+        return Number.NaN;
+    return Number(raw);
 };
-
-const dateTime = (value) =>
-  value
+const dateTime = (value) => value
     ? new Date(value).toLocaleString("pt-BR", {
         dateStyle: "short",
         timeStyle: "short",
-      })
+    })
     : "—";
-
-const escapeHTML = (value) =>
-  String(value ?? "").replace(
-    /[&<>"']/g,
-    (char) =>
-      ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      })[char],
-  );
-
+const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;",
+})[char]);
 const styles = `
   .cash-admin{display:grid;gap:22px;color:var(--text,#f4f5f7)}
   .cash-header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -100,133 +90,119 @@ const styles = `
   @media(max-width:900px){.cash-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cash-columns{grid-template-columns:1fr}}
   @media(max-width:520px){.cash-grid{grid-template-columns:1fr 1fr}.cash-card,.cash-panel{padding:14px}.cash-card strong{font-size:17px}}
 `;
-
 export function mountCashAdmin({ content, notify }) {
-  let register = null;
-  let transactions = [];
-  let busy = false;
-  let loadSequence = 0;
-  let mounted = true;
-
-  let style = document.querySelector("#cash-admin-styles");
-  if (!style) {
-    style = document.createElement("style");
-    style.id = "cash-admin-styles";
-    style.textContent = styles;
-    document.head.appendChild(style);
-  }
-
-  content.innerHTML = `
+    let register = null;
+    let transactions = [];
+    let busy = false;
+    let loadSequence = 0;
+    let mounted = true;
+    let style = document.querySelector("#cash-admin-styles");
+    if (!style) {
+        style = document.createElement("style");
+        style.id = "cash-admin-styles";
+        style.textContent = styles;
+        document.head.appendChild(style);
+    }
+    content.innerHTML = `
     <section class="cash-admin">
       <div class="cash-loading">Carregando controle de caixa...</div>
     </section>
   `;
-
-  const root = content.querySelector(".cash-admin");
-
-  const mountObserver = new MutationObserver(() => {
-    if (!root.isConnected) {
-      mounted = false;
-      loadSequence++;
-      mountObserver.disconnect();
+    const root = content.querySelector(".cash-admin");
+    const mountObserver = new MutationObserver(() => {
+        if (!root.isConnected) {
+            mounted = false;
+            loadSequence++;
+            mountObserver.disconnect();
+        }
+    });
+    mountObserver.observe(content, { childList: true });
+    function totals() {
+        const result = {
+            cash: 0,
+            pix: 0,
+            card: 0,
+            expenses: 0,
+            withdrawals: 0,
+            deposits: 0,
+        };
+        for (const item of transactions) {
+            const amount = Number(item.amount || 0);
+            if (item.transaction_type === "sale") {
+                if (item.payment_method === "cash")
+                    result.cash += amount;
+                if (item.payment_method === "pix")
+                    result.pix += amount;
+                if (item.payment_method === "card")
+                    result.card += amount;
+            }
+            if (item.transaction_type === "expense")
+                result.expenses += amount;
+            if (item.transaction_type === "withdrawal")
+                result.withdrawals += amount;
+            if (item.transaction_type === "deposit")
+                result.deposits += amount;
+        }
+        const opening = Number(register?.opening_amount || 0);
+        result.expected =
+            opening +
+                result.cash +
+                result.deposits -
+                result.expenses -
+                result.withdrawals;
+        return result;
     }
-  });
-  mountObserver.observe(content, { childList: true });
-
-  function totals() {
-    const result = {
-      cash: 0,
-      pix: 0,
-      card: 0,
-      expenses: 0,
-      withdrawals: 0,
-      deposits: 0,
-    };
-
-    for (const item of transactions) {
-      const amount = Number(item.amount || 0);
-
-      if (item.transaction_type === "sale") {
-        if (item.payment_method === "cash") result.cash += amount;
-        if (item.payment_method === "pix") result.pix += amount;
-        if (item.payment_method === "card") result.card += amount;
-      }
-
-      if (item.transaction_type === "expense") result.expenses += amount;
-      if (item.transaction_type === "withdrawal") result.withdrawals += amount;
-      if (item.transaction_type === "deposit") result.deposits += amount;
+    async function loadData({ showLoading = true } = {}) {
+        const sequence = ++loadSequence;
+        // Não destrói a tela atual durante uma atualização rápida.
+        // Isso evita que cliques consecutivos deixem o módulo visualmente quebrado.
+        if (showLoading && root && !root.querySelector(".cash-loading")) {
+            root.classList.add("is-refreshing");
+        }
+        const isCurrent = () => mounted && sequence === loadSequence && root?.isConnected;
+        const { data: activeRegister, error: registerError } = await supabase
+            .from("cash_registers")
+            .select("id, opening_amount, opened_at, status")
+            .eq("status", "open")
+            .order("opened_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+        if (registerError)
+            throw registerError;
+        if (!isCurrent())
+            return;
+        register = activeRegister;
+        transactions = [];
+        if (register) {
+            const { data, error } = await supabase
+                .from("cash_transactions")
+                .select("id, transaction_type, description, amount, payment_method, created_at, order_id")
+                .eq("cash_register_id", register.id)
+                .order("created_at", { ascending: false });
+            if (error)
+                throw error;
+            if (!isCurrent())
+                return;
+            transactions = data || [];
+        }
+        if (!isCurrent())
+            return;
+        await render(sequence);
+        if (isCurrent())
+            root.classList.remove("is-refreshing");
     }
-
-    const opening = Number(register?.opening_amount || 0);
-    result.expected =
-      opening +
-      result.cash +
-      result.deposits -
-      result.expenses -
-      result.withdrawals;
-
-    return result;
-  }
-
-  async function loadData({ showLoading = true } = {}) {
-    const sequence = ++loadSequence;
-
-    // Não destrói a tela atual durante uma atualização rápida.
-    // Isso evita que cliques consecutivos deixem o módulo visualmente quebrado.
-    if (showLoading && root && !root.querySelector(".cash-loading")) {
-      root.classList.add("is-refreshing");
-    }
-
-    const isCurrent = () => mounted && sequence === loadSequence && root?.isConnected;
-
-    const { data: activeRegister, error: registerError } = await supabase
-      .from("cash_registers")
-      .select("id, opening_amount, opened_at, status")
-      .eq("status", "open")
-      .order("opened_at", { ascending: false })
-      .limit(1)
-      .maybeSingle();
-
-    if (registerError) throw registerError;
-    if (!isCurrent()) return;
-
-    register = activeRegister;
-    transactions = [];
-
-    if (register) {
-      const { data, error } = await supabase
-        .from("cash_transactions")
-        .select(
-          "id, transaction_type, description, amount, payment_method, created_at, order_id",
-        )
-        .eq("cash_register_id", register.id)
-        .order("created_at", { ascending: false });
-
-      if (error) throw error;
-      if (!isCurrent()) return;
-      transactions = data || [];
-    }
-
-    if (!isCurrent()) return;
-    await render(sequence);
-    if (isCurrent()) root.classList.remove("is-refreshing");
-  }
-
-  function renderTransactions() {
-    if (!transactions.length) {
-      return `<tr><td colspan="5"><div class="cash-empty">Nenhuma movimentação registrada neste caixa.</div></td></tr>`;
-    }
-
-    const labels = {
-      sale: "Venda",
-      expense: "Despesa",
-      withdrawal: "Retirada",
-      deposit: "Suprimento",
-    };
-
-    return transactions
-      .map(
-        (item) => `
+    function renderTransactions() {
+        if (!transactions.length) {
+            return `<tr><td colspan="5"><div class="cash-empty">Nenhuma movimentação registrada neste caixa.</div></td></tr>`;
+        }
+        const labels = {
+            sale: "Venda",
+            expense: "Despesa",
+            withdrawal: "Retirada",
+            deposit: "Suprimento",
+        };
+        return transactions
+            .map((item) => `
       <tr>
         <td>${dateTime(item.created_at)}</td>
         <td><span class="cash-tag ${escapeHTML(item.transaction_type)}">${labels[item.transaction_type] || "Movimentação"}</span></td>
@@ -234,29 +210,26 @@ export function mountCashAdmin({ content, notify }) {
         <td>${escapeHTML(item.payment_method || "—")}</td>
         <td>${money(item.amount)}</td>
       </tr>
-    `,
-      )
-      .join("");
-  }
-
-  async function render(sequence = loadSequence) {
-    const canRender = () => mounted && sequence === loadSequence && root?.isConnected;
-    if (!canRender()) return;
-    if (!register) {
-      const { data: history, error } = await supabase
-        .from("cash_registers")
-        .select(
-          "id, opening_amount, closing_amount, opened_at, closed_at, status, archived_at",
-        )
-        .eq("status", "closed")
-        .is("archived_at", null)
-        .order("closed_at", { ascending: false })
-        .limit(5);
-
-      if (error) throw error;
-      if (!canRender()) return;
-
-      root.innerHTML = `
+    `)
+            .join("");
+    }
+    async function render(sequence = loadSequence) {
+        const canRender = () => mounted && sequence === loadSequence && root?.isConnected;
+        if (!canRender())
+            return;
+        if (!register) {
+            const { data: history, error } = await supabase
+                .from("cash_registers")
+                .select("id, opening_amount, closing_amount, opened_at, closed_at, status, archived_at")
+                .eq("status", "closed")
+                .is("archived_at", null)
+                .order("closed_at", { ascending: false })
+                .limit(5);
+            if (error)
+                throw error;
+            if (!canRender())
+                return;
+            root.innerHTML = `
         <div class="cash-header">
           <div>
             <h2>Controle de caixa</h2>
@@ -287,35 +260,29 @@ export function mountCashAdmin({ content, notify }) {
             <table class="cash-table">
               <thead><tr><th>Abertura</th><th>Fechamento</th><th>Valor inicial</th><th>Valor contado</th></tr></thead>
               <tbody>
-                ${
-                  (history || []).length
-                    ? history
-                        .map(
-                          (item) => `
+                ${(history || []).length
+                ? history
+                    .map((item) => `
                   <tr>
                     <td>${dateTime(item.opened_at)}</td>
                     <td>${dateTime(item.closed_at)}</td>
                     <td>${money(item.opening_amount)}</td>
                     <td>${money(item.closing_amount)}</td>
                   </tr>
-                `,
-                        )
-                        .join("")
-                    : `<tr><td colspan="4"><div class="cash-empty">Nenhum caixa fechado anteriormente.</div></td></tr>`
-                }
+                `)
+                    .join("")
+                : `<tr><td colspan="4"><div class="cash-empty">Nenhum caixa fechado anteriormente.</div></td></tr>`}
               </tbody>
             </table>
           </div>
         </div>
       `;
-      return;
-    }
-
-    const t = totals();
-
-    if (!canRender()) return;
-
-    root.innerHTML = `
+            return;
+        }
+        const t = totals();
+        if (!canRender())
+            return;
+        root.innerHTML = `
       <div class="cash-header">
         <div>
           <h2>Controle de caixa</h2>
@@ -395,200 +362,180 @@ export function mountCashAdmin({ content, notify }) {
         </div>
       </section>
     `;
-  }
-
-  async function submitOpen(form) {
-    const amount = parseMoney(new FormData(form).get("opening_amount"));
-
-    if (!Number.isFinite(amount) || amount < 0) {
-      throw new Error("Informe um valor inicial válido.");
     }
-
-    const { error } = await supabase.rpc("open_cash_register", {
-      p_opening_amount: amount,
+    async function submitOpen(form) {
+        const amount = parseMoney(new FormData(form).get("opening_amount"));
+        if (!Number.isFinite(amount) || amount < 0) {
+            throw new Error("Informe um valor inicial válido.");
+        }
+        const { error } = await supabase.rpc("open_cash_register", {
+            p_opening_amount: amount,
+        });
+        if (error)
+            throw error;
+        notify("Caixa aberto com sucesso.");
+        await loadData();
+    }
+    async function submitMovement(form) {
+        if (!register)
+            throw new Error("Não existe um caixa aberto.");
+        const values = new FormData(form);
+        const type = values.get("transaction_type");
+        const description = String(values.get("description") || "").trim();
+        const amount = parseMoney(values.get("amount"));
+        if (!["expense", "withdrawal", "deposit"].includes(type)) {
+            throw new Error("Tipo de movimentação inválido.");
+        }
+        if (!description || !Number.isFinite(amount) || amount <= 0) {
+            throw new Error("Informe uma descrição e um valor válido.");
+        }
+        const { data: userData, error: userError } = await supabase.auth.getUser();
+        if (userError)
+            throw userError;
+        const { error } = await supabase.from("cash_transactions").insert({
+            cash_register_id: register.id,
+            transaction_type: type,
+            description,
+            amount,
+            payment_method: "cash",
+            created_by: userData.user.id,
+        });
+        if (error)
+            throw error;
+        notify("Movimentação registrada.");
+        await loadData();
+    }
+    async function submitClose(form) {
+        if (!register)
+            throw new Error("Não existe um caixa aberto.");
+        const rawAmount = new FormData(form).get("closing_amount");
+        const amount = parseMoney(rawAmount);
+        if (!Number.isFinite(amount) || amount < 0) {
+            throw new Error("Informe o valor contado corretamente.");
+        }
+        const expected = totals().expected;
+        const confirmed = window.confirm(`Confirma o fechamento do caixa?\n\nSaldo esperado: ${money(expected)}\nValor contado: ${money(amount)}`);
+        if (!confirmed)
+            return;
+        const { data, error } = await supabase.rpc("close_cash_register", {
+            p_register_id: register.id,
+            p_closing_amount: amount,
+        });
+        if (error)
+            throw error;
+        const result = Array.isArray(data) ? data[0] : data;
+        const difference = Number(result?.difference ?? amount - expected);
+        const label = difference > 0
+            ? `Sobra de ${money(difference)}`
+            : difference < 0
+                ? `Quebra de ${money(Math.abs(difference))}`
+                : "Caixa sem diferença";
+        notify(`Caixa fechado. ${label}.`);
+        await loadData();
+    }
+    root.addEventListener("input", (event) => {
+        const input = event.target;
+        if (!input.matches('input[name="opening_amount"], input[name="amount"], input[name="closing_amount"]'))
+            return;
+        input.value = formatMoneyInput(input.value);
     });
-
-    if (error) throw error;
-
-    notify("Caixa aberto com sucesso.");
-    await loadData();
-  }
-
-  async function submitMovement(form) {
-    if (!register) throw new Error("Não existe um caixa aberto.");
-
-    const values = new FormData(form);
-    const type = values.get("transaction_type");
-    const description = String(values.get("description") || "").trim();
-    const amount = parseMoney(values.get("amount"));
-
-    if (!["expense", "withdrawal", "deposit"].includes(type)) {
-      throw new Error("Tipo de movimentação inválido.");
-    }
-
-    if (!description || !Number.isFinite(amount) || amount <= 0) {
-      throw new Error("Informe uma descrição e um valor válido.");
-    }
-
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-    if (userError) throw userError;
-
-    const { error } = await supabase.from("cash_transactions").insert({
-      cash_register_id: register.id,
-      transaction_type: type,
-      description,
-      amount,
-      payment_method: "cash",
-      created_by: userData.user.id,
-    });
-
-    if (error) throw error;
-
-    notify("Movimentação registrada.");
-    await loadData();
-  }
-
-  async function submitClose(form) {
-    if (!register) throw new Error("Não existe um caixa aberto.");
-
-    const rawAmount = new FormData(form).get("closing_amount");
-    const amount = parseMoney(rawAmount);
-
-    if (!Number.isFinite(amount) || amount < 0) {
-      throw new Error("Informe o valor contado corretamente.");
-    }
-
-    const expected = totals().expected;
-    const confirmed = window.confirm(
-      `Confirma o fechamento do caixa?\n\nSaldo esperado: ${money(expected)}\nValor contado: ${money(amount)}`,
-    );
-
-    if (!confirmed) return;
-
-    const { data, error } = await supabase.rpc("close_cash_register", {
-      p_register_id: register.id,
-      p_closing_amount: amount,
-    });
-
-    if (error) throw error;
-
-    const result = Array.isArray(data) ? data[0] : data;
-    const difference = Number(result?.difference ?? amount - expected);
-    const label =
-      difference > 0
-        ? `Sobra de ${money(difference)}`
-        : difference < 0
-          ? `Quebra de ${money(Math.abs(difference))}`
-          : "Caixa sem diferença";
-
-    notify(`Caixa fechado. ${label}.`);
-    await loadData();
-  }
-
-  root.addEventListener("input", (event) => {
-    const input = event.target;
-    if (!input.matches(
-      'input[name="opening_amount"], input[name="amount"], input[name="closing_amount"]',
-    )) return;
-
-    input.value = formatMoneyInput(input.value);
-  });
-
-  root.addEventListener("click", async (event) => {
-    const clearButton = event.target.closest('[data-action="clear-history"]');
-    const refreshButton = event.target.closest('[data-action="refresh"]');
-    const button = clearButton || refreshButton;
-    if (!button || busy) return;
-
-    if (clearButton) {
-      const confirmed = window.confirm(
-        "Deseja limpar a lista de últimos caixas fechados?\n\nOs registros financeiros e as movimentações serão preservados. Essa ação apenas arquiva os fechamentos desta lista."
-      );
-      if (!confirmed) return;
-    }
-
-    busy = true;
-    // Invalida qualquer leitura anterior antes de iniciar uma nova operação.
-    // Assim, uma resposta atrasada do Supabase nunca consegue reconstruir o painel.
-    const operationSequence = ++loadSequence;
-    button.disabled = true;
-    root.classList.add("is-busy", "is-refreshing");
-
-    try {
-      if (clearButton) {
-        const { error } = await supabase
-          .from("cash_registers")
-          .update({ archived_at: new Date().toISOString() })
-          .eq("status", "closed")
-          .is("archived_at", null);
-
-        if (error) throw error;
-        notify("Histórico de caixas fechado foi limpo. Os dados financeiros foram preservados.");
-      }
-      // A operação acima pode ter alterado o histórico. Faz uma única leitura nova,
-      // já marcada como a operação mais recente.
-      if (mounted && operationSequence === loadSequence) {
-        await loadData({ showLoading: false });
-      }
-    } catch (error) {
-      console.error("Falha ao atualizar o histórico do caixa:", error);
-      notify(translateErrorMessage(error?.message, "Não foi possível atualizar o caixa. Verifique a conexão e tente novamente."));
-      if (mounted && root.isConnected) {
-        root.classList.remove("is-busy", "is-refreshing");
-        root.innerHTML = `
+    root.addEventListener("click", async (event) => {
+        const clearButton = event.target.closest('[data-action="clear-history"]');
+        const refreshButton = event.target.closest('[data-action="refresh"]');
+        const button = clearButton || refreshButton;
+        if (!button || busy)
+            return;
+        if (clearButton) {
+            const confirmed = window.confirm("Deseja limpar a lista de últimos caixas fechados?\n\nOs registros financeiros e as movimentações serão preservados. Essa ação apenas arquiva os fechamentos desta lista.");
+            if (!confirmed)
+                return;
+        }
+        busy = true;
+        // Invalida qualquer leitura anterior antes de iniciar uma nova operação.
+        // Assim, uma resposta atrasada do Supabase nunca consegue reconstruir o painel.
+        const operationSequence = ++loadSequence;
+        button.disabled = true;
+        root.classList.add("is-busy", "is-refreshing");
+        try {
+            if (clearButton) {
+                const { error } = await supabase
+                    .from("cash_registers")
+                    .update({ archived_at: new Date().toISOString() })
+                    .eq("status", "closed")
+                    .is("archived_at", null);
+                if (error)
+                    throw error;
+                notify("Histórico de caixas fechado foi limpo. Os dados financeiros foram preservados.");
+            }
+            // A operação acima pode ter alterado o histórico. Faz uma única leitura nova,
+            // já marcada como a operação mais recente.
+            if (mounted && operationSequence === loadSequence) {
+                await loadData({ showLoading: false });
+            }
+        }
+        catch (error) {
+            console.error("Falha ao atualizar o histórico do caixa:", error);
+            notify(translateErrorMessage(error?.message, "Não foi possível atualizar o caixa. Verifique a conexão e tente novamente."));
+            if (mounted && root.isConnected) {
+                root.classList.remove("is-busy", "is-refreshing");
+                root.innerHTML = `
           <div class="cash-panel" role="alert">
             <h3>Não foi possível atualizar o caixa</h3>
             <p class="cash-muted">${escapeHTML(translateErrorMessage(error?.message, "Verifique sua conexão e tente novamente."))}</p>
             <button class="cash-button secondary" type="button" data-action="refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Tentar novamente</button>
           </div>
         `;
-      }
-    } finally {
-      busy = false;
-      root.classList.remove("is-busy", "is-refreshing");
-      if (button.isConnected) button.disabled = false;
-    }
-  });
-
-  root.addEventListener("submit", async (event) => {
-    const form = event.target.closest("form[data-form]");
-    if (!form || busy) return;
-
-    event.preventDefault();
-    busy = true;
-
-    const button = form.querySelector('button[type="submit"]');
-    if (button) button.disabled = true;
-
-    try {
-      const action = form.dataset.form;
-
-      if (action === "open") await submitOpen(form);
-      if (action === "movement") await submitMovement(form);
-      if (action === "close") await submitClose(form);
-    } catch (error) {
-      console.error(error);
-      notify(error.message || "Não foi possível concluir a operação.");
-    } finally {
-      busy = false;
-      if (button?.isConnected) button.disabled = false;
-    }
-  });
-
-  const initialLoadSequence = loadSequence + 1;
-  loadData().catch((error) => {
-    // Uma falha de uma leitura antiga não pode substituir a tela de uma
-    // atualização mais recente nem a tela de outro módulo.
-    if (!mounted || !root.isConnected || loadSequence !== initialLoadSequence) return;
-
-    console.error("Falha ao carregar o módulo de caixa:", error);
-    root.classList.remove("is-refreshing", "is-busy");
-    root.innerHTML = `
+            }
+        }
+        finally {
+            busy = false;
+            root.classList.remove("is-busy", "is-refreshing");
+            if (button.isConnected)
+                button.disabled = false;
+        }
+    });
+    root.addEventListener("submit", async (event) => {
+        const form = event.target.closest("form[data-form]");
+        if (!form || busy)
+            return;
+        event.preventDefault();
+        busy = true;
+        const button = form.querySelector('button[type="submit"]');
+        if (button)
+            button.disabled = true;
+        try {
+            const action = form.dataset.form;
+            if (action === "open")
+                await submitOpen(form);
+            if (action === "movement")
+                await submitMovement(form);
+            if (action === "close")
+                await submitClose(form);
+        }
+        catch (error) {
+            console.error(error);
+            notify(error.message || "Não foi possível concluir a operação.");
+        }
+        finally {
+            busy = false;
+            if (button?.isConnected)
+                button.disabled = false;
+        }
+    });
+    const initialLoadSequence = loadSequence + 1;
+    loadData().catch((error) => {
+        // Uma falha de uma leitura antiga não pode substituir a tela de uma
+        // atualização mais recente nem a tela de outro módulo.
+        if (!mounted || !root.isConnected || loadSequence !== initialLoadSequence)
+            return;
+        console.error("Falha ao carregar o módulo de caixa:", error);
+        root.classList.remove("is-refreshing", "is-busy");
+        root.innerHTML = `
       <div class="cash-panel" role="alert">
         <h3>Não foi possível carregar o caixa</h3>
         <p class="cash-muted">${escapeHTML(translateErrorMessage(error?.message, "Verifique sua conexão e as permissões no Supabase."))}</p>
         <button class="cash-button secondary" type="button" data-action="refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Tentar novamente</button>
       </div>
     `;
-  });
+    });
 }

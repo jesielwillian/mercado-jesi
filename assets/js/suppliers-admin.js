@@ -1,30 +1,25 @@
+/* Mercado Jesi | suppliers-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
-
 let content;
 let notify;
 let suppliers = [];
 let editingSupplier = null;
 let busy = false;
-
-const escapeHTML = (value = "") =>
-  String(value).replace(/[&<>"']/g, (char) => ({
+const escapeHTML = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#039;",
-  })[char]);
-
-const formatDate = (value) =>
-  value ? new Date(value).toLocaleDateString("pt-BR") : "—";
-
+})[char]);
+const formatDate = (value) => value ? new Date(value).toLocaleDateString("pt-BR") : "—";
 function addStyles() {
-  if (document.querySelector("#suppliers-admin-styles")) return;
-
-  const style = document.createElement("style");
-  style.id = "suppliers-admin-styles";
-  style.textContent = `
+    if (document.querySelector("#suppliers-admin-styles"))
+        return;
+    const style = document.createElement("style");
+    style.id = "suppliers-admin-styles";
+    style.textContent = `
     .suppliers-admin{display:grid;gap:22px}
     .suppliers-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
     .suppliers-heading h2{margin:0 0 6px;font-size:1.35rem}
@@ -58,46 +53,36 @@ function addStyles() {
     .suppliers-muted{color:var(--muted,#9298a6)}
     @media(max-width:650px){.suppliers-form{grid-template-columns:1fr}.suppliers-field-full,.suppliers-form-actions{grid-column:auto}.suppliers-panel{padding:15px}}
   `;
-  document.head.appendChild(style);
+    document.head.appendChild(style);
 }
-
 function filteredSuppliers() {
-  const query = content.querySelector("#suppliers-search")?.value
-    .trim()
-    .toLocaleLowerCase("pt-BR") || "";
-
-  const status = content.querySelector("#suppliers-filter")?.value || "all";
-
-  return suppliers.filter((supplier) => {
-    const matchesQuery = [
-      supplier.name,
-      supplier.document,
-      supplier.phone,
-      supplier.email,
-    ].some((value) =>
-      String(value || "").toLocaleLowerCase("pt-BR").includes(query)
-    );
-
-    const matchesStatus =
-      status === "all" ||
-      (status === "active" && supplier.active) ||
-      (status === "inactive" && !supplier.active);
-
-    return matchesQuery && matchesStatus;
-  });
+    const query = content.querySelector("#suppliers-search")?.value
+        .trim()
+        .toLocaleLowerCase("pt-BR") || "";
+    const status = content.querySelector("#suppliers-filter")?.value || "all";
+    return suppliers.filter((supplier) => {
+        const matchesQuery = [
+            supplier.name,
+            supplier.document,
+            supplier.phone,
+            supplier.email,
+        ].some((value) => String(value || "").toLocaleLowerCase("pt-BR").includes(query));
+        const matchesStatus = status === "all" ||
+            (status === "active" && supplier.active) ||
+            (status === "inactive" && !supplier.active);
+        return matchesQuery && matchesStatus;
+    });
 }
-
 function renderRows() {
-  const rows = filteredSuppliers();
-  const target = content.querySelector("#suppliers-rows");
-  const count = content.querySelector("#suppliers-count");
-
-  if (!target) return;
-
-  if (count) count.textContent = `${rows.length} fornecedor(es)`;
-
-  target.innerHTML = rows.length
-    ? rows.map((supplier) => `
+    const rows = filteredSuppliers();
+    const target = content.querySelector("#suppliers-rows");
+    const count = content.querySelector("#suppliers-count");
+    if (!target)
+        return;
+    if (count)
+        count.textContent = `${rows.length} fornecedor(es)`;
+    target.innerHTML = rows.length
+        ? rows.map((supplier) => `
         <tr>
           <td><strong>${escapeHTML(supplier.name)}</strong></td>
           <td>${escapeHTML(supplier.document || "—")}</td>
@@ -119,11 +104,10 @@ function renderRows() {
           </td>
         </tr>
       `).join("")
-    : `<tr><td colspan="6"><div class="suppliers-empty">Nenhum fornecedor encontrado.</div></td></tr>`;
+        : `<tr><td colspan="6"><div class="suppliers-empty">Nenhum fornecedor encontrado.</div></td></tr>`;
 }
-
 function render() {
-  content.innerHTML = `
+    content.innerHTML = `
     <section class="suppliers-admin">
       <div class="suppliers-heading">
         <div>
@@ -205,208 +189,183 @@ function render() {
       </section>
     </section>
   `;
-
-  renderRows();
+    renderRows();
 }
-
 async function loadSuppliers() {
-  const { data, error } = await supabase
-    .from("suppliers")
-    .select("id, name, document, phone, email, notes, active, created_at")
-    .order("name", { ascending: true });
-
-  if (error) throw error;
-
-  suppliers = data || [];
-  render();
+    const { data, error } = await supabase
+        .from("suppliers")
+        .select("id, name, document, phone, email, notes, active, created_at")
+        .order("name", { ascending: true });
+    if (error)
+        throw error;
+    suppliers = data || [];
+    render();
 }
-
 function openForm(supplier = null) {
-  editingSupplier = supplier;
-
-  const panel = content.querySelector("#suppliers-form-panel");
-  const form = panel.querySelector("form");
-
-  form.reset();
-
-  content.querySelector("#suppliers-form-title").textContent =
-    supplier ? "Editar fornecedor" : "Novo fornecedor";
-
-  if (supplier) {
-    form.elements.name.value = supplier.name || "";
-    form.elements.document.value = supplier.document || "";
-    form.elements.phone.value = supplier.phone || "";
-    form.elements.email.value = supplier.email || "";
-    form.elements.notes.value = supplier.notes || "";
-    form.elements.active.value = String(supplier.active);
-  } else {
-    form.elements.active.value = "true";
-  }
-
-  panel.hidden = false;
-  panel.scrollIntoView({ behavior: "smooth", block: "start" });
-  form.elements.name.focus();
+    editingSupplier = supplier;
+    const panel = content.querySelector("#suppliers-form-panel");
+    const form = panel.querySelector("form");
+    form.reset();
+    content.querySelector("#suppliers-form-title").textContent =
+        supplier ? "Editar fornecedor" : "Novo fornecedor";
+    if (supplier) {
+        form.elements.name.value = supplier.name || "";
+        form.elements.document.value = supplier.document || "";
+        form.elements.phone.value = supplier.phone || "";
+        form.elements.email.value = supplier.email || "";
+        form.elements.notes.value = supplier.notes || "";
+        form.elements.active.value = String(supplier.active);
+    }
+    else {
+        form.elements.active.value = "true";
+    }
+    panel.hidden = false;
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+    form.elements.name.focus();
 }
-
 async function saveSupplier(form) {
-  const values = new FormData(form);
-
-  const payload = {
-    name: String(values.get("name") || "").trim(),
-    document: String(values.get("document") || "").trim() || null,
-    phone: String(values.get("phone") || "").trim() || null,
-    email: String(values.get("email") || "").trim() || null,
-    notes: String(values.get("notes") || "").trim() || null,
-    active: values.get("active") === "true",
-  };
-
-  if (!payload.name) {
-    throw new Error("Informe o nome do fornecedor.");
-  }
-
-  const request = editingSupplier
-    ? supabase.from("suppliers").update(payload).eq("id", editingSupplier.id)
-    : supabase.from("suppliers").insert(payload);
-
-  const { error } = await request;
-  if (error) throw error;
-
-  notify(editingSupplier ? "Fornecedor atualizado." : "Fornecedor cadastrado.");
-  editingSupplier = null;
-  await loadSuppliers();
+    const values = new FormData(form);
+    const payload = {
+        name: String(values.get("name") || "").trim(),
+        document: String(values.get("document") || "").trim() || null,
+        phone: String(values.get("phone") || "").trim() || null,
+        email: String(values.get("email") || "").trim() || null,
+        notes: String(values.get("notes") || "").trim() || null,
+        active: values.get("active") === "true",
+    };
+    if (!payload.name) {
+        throw new Error("Informe o nome do fornecedor.");
+    }
+    const request = editingSupplier
+        ? supabase.from("suppliers").update(payload).eq("id", editingSupplier.id)
+        : supabase.from("suppliers").insert(payload);
+    const { error } = await request;
+    if (error)
+        throw error;
+    notify(editingSupplier ? "Fornecedor atualizado." : "Fornecedor cadastrado.");
+    editingSupplier = null;
+    await loadSuppliers();
 }
-
 async function toggleSupplier(id) {
-  const supplier = suppliers.find((item) => item.id === id);
-  if (!supplier) return;
-
-  const { error } = await supabase
-    .from("suppliers")
-    .update({ active: !supplier.active })
-    .eq("id", id);
-
-  if (error) throw error;
-
-  notify(supplier.active ? "Fornecedor desativado." : "Fornecedor ativado.");
-  await loadSuppliers();
+    const supplier = suppliers.find((item) => item.id === id);
+    if (!supplier)
+        return;
+    const { error } = await supabase
+        .from("suppliers")
+        .update({ active: !supplier.active })
+        .eq("id", id);
+    if (error)
+        throw error;
+    notify(supplier.active ? "Fornecedor desativado." : "Fornecedor ativado.");
+    await loadSuppliers();
 }
-
 async function deleteSupplier(id) {
-  const supplier = suppliers.find((item) => item.id === id);
-  if (!supplier) return;
-
-  const confirmed = window.confirm(
-    `Excluir o fornecedor "${supplier.name}"? Essa operação não pode ser desfeita.`
-  );
-
-  if (!confirmed) return;
-
-  const { error } = await supabase
-    .from("suppliers")
-    .delete()
-    .eq("id", id);
-
-  if (error) throw error;
-
-  notify("Fornecedor excluído.");
-  await loadSuppliers();
+    const supplier = suppliers.find((item) => item.id === id);
+    if (!supplier)
+        return;
+    const confirmed = window.confirm(`Excluir o fornecedor "${supplier.name}"? Essa operação não pode ser desfeita.`);
+    if (!confirmed)
+        return;
+    const { error } = await supabase
+        .from("suppliers")
+        .delete()
+        .eq("id", id);
+    if (error)
+        throw error;
+    notify("Fornecedor excluído.");
+    await loadSuppliers();
 }
-
 export function mountSuppliersAdmin({ content: target, notify: showNotify }) {
-  content = target;
-  notify = showNotify;
-  editingSupplier = null;
-  busy = false;
-
-  addStyles();
-
-  content.innerHTML = `
+    content = target;
+    notify = showNotify;
+    editingSupplier = null;
+    busy = false;
+    addStyles();
+    content.innerHTML = `
     <section class="suppliers-panel suppliers-empty">Carregando fornecedores...</section>
   `;
-
-  if (!content.dataset.suppliersAdminEventsBound) {
-    content.addEventListener("click", handleClick);
-    content.addEventListener("submit", handleSubmit);
-    content.addEventListener("input", handleInput);
-    content.addEventListener("change", handleInput);
-    content.dataset.suppliersAdminEventsBound = "true";
-  }
-
-  loadSuppliers().catch((error) => {
-    console.error(error);
-    content.innerHTML = `
+    if (!content.dataset.suppliersAdminEventsBound) {
+        content.addEventListener("click", handleClick);
+        content.addEventListener("submit", handleSubmit);
+        content.addEventListener("input", handleInput);
+        content.addEventListener("change", handleInput);
+        content.dataset.suppliersAdminEventsBound = "true";
+    }
+    loadSuppliers().catch((error) => {
+        console.error(error);
+        content.innerHTML = `
       <section class="suppliers-panel">
         <h3>Não foi possível carregar os fornecedores</h3>
         <p class="suppliers-muted">${escapeHTML(translateErrorMessage(error.message, "Verifique sua conexão e as permissões no Supabase."))}</p>
         <button class="suppliers-btn suppliers-secondary" data-action="retry">Tentar novamente</button>
       </section>
     `;
-  });
+    });
 }
-
 async function handleClick(event) {
-  const button = event.target.closest("[data-action]");
-  if (!button || busy) return;
-
-  const { action, id } = button.dataset;
-
-  if (action === "new") {
-    openForm();
-    return;
-  }
-
-  if (action === "cancel") {
-    editingSupplier = null;
-    content.querySelector("#suppliers-form-panel").hidden = true;
-    return;
-  }
-
-  if (action === "edit") {
-    const supplier = suppliers.find((item) => item.id === id);
-    if (supplier) openForm(supplier);
-    return;
-  }
-
-  if (!["toggle", "delete", "retry"].includes(action)) return;
-
-  busy = true;
-  button.disabled = true;
-
-  try {
-    if (action === "toggle") await toggleSupplier(id);
-    if (action === "delete") await deleteSupplier(id);
-    if (action === "retry") await loadSuppliers();
-  } catch (error) {
-    console.error(error);
-    notify(error.message || "Não foi possível concluir a operação.");
-  } finally {
-    busy = false;
-  }
+    const button = event.target.closest("[data-action]");
+    if (!button || busy)
+        return;
+    const { action, id } = button.dataset;
+    if (action === "new") {
+        openForm();
+        return;
+    }
+    if (action === "cancel") {
+        editingSupplier = null;
+        content.querySelector("#suppliers-form-panel").hidden = true;
+        return;
+    }
+    if (action === "edit") {
+        const supplier = suppliers.find((item) => item.id === id);
+        if (supplier)
+            openForm(supplier);
+        return;
+    }
+    if (!["toggle", "delete", "retry"].includes(action))
+        return;
+    busy = true;
+    button.disabled = true;
+    try {
+        if (action === "toggle")
+            await toggleSupplier(id);
+        if (action === "delete")
+            await deleteSupplier(id);
+        if (action === "retry")
+            await loadSuppliers();
+    }
+    catch (error) {
+        console.error(error);
+        notify(error.message || "Não foi possível concluir a operação.");
+    }
+    finally {
+        busy = false;
+    }
 }
-
 async function handleSubmit(event) {
-  const form = event.target.closest('form[data-form="supplier"]');
-  if (!form || busy) return;
-
-  event.preventDefault();
-  busy = true;
-
-  const button = form.querySelector('button[type="submit"]');
-  if (button) button.disabled = true;
-
-  try {
-    await saveSupplier(form);
-  } catch (error) {
-    console.error(error);
-    notify(error.message || "Não foi possível salvar o fornecedor.");
-  } finally {
-    busy = false;
-    if (button?.isConnected) button.disabled = false;
-  }
+    const form = event.target.closest('form[data-form="supplier"]');
+    if (!form || busy)
+        return;
+    event.preventDefault();
+    busy = true;
+    const button = form.querySelector('button[type="submit"]');
+    if (button)
+        button.disabled = true;
+    try {
+        await saveSupplier(form);
+    }
+    catch (error) {
+        console.error(error);
+        notify(error.message || "Não foi possível salvar o fornecedor.");
+    }
+    finally {
+        busy = false;
+        if (button?.isConnected)
+            button.disabled = false;
+    }
 }
-
 function handleInput(event) {
-  if (["suppliers-search", "suppliers-filter"].includes(event.target.id)) {
-    renderRows();
-  }
+    if (["suppliers-search", "suppliers-filter"].includes(event.target.id)) {
+        renderRows();
+    }
 }

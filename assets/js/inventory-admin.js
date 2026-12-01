@@ -1,112 +1,84 @@
+/* Mercado Jesi | inventory-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
-
-const escapeHTML = value =>
-  String(value ?? "").replace(/[&<>"']/g, char => ({
+const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[char]));
-
-const number = value =>
-  Number(value || 0).toLocaleString("pt-BR", {
+}[char]));
+const number = value => Number(value || 0).toLocaleString("pt-BR", {
     minimumFractionDigits: 0,
     maximumFractionDigits: 3
-  });
-
-const money = value =>
-  new Intl.NumberFormat("pt-BR", {
+});
+const money = value => new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL"
-  }).format(Number(value || 0));
-
+}).format(Number(value || 0));
 const translateInventoryError = message => {
-  const text = String(message || "");
-  if (/inventory is not defined/i.test(text)) return "Estoque não está definido. Atualize a página; se persistir, aplique a migration de movimentação de estoque no Supabase.";
-  return text;
+    const text = String(message || "");
+    if (/inventory is not defined/i.test(text))
+        return "Estoque não está definido. Atualize a página; se persistir, aplique a migration de movimentação de estoque no Supabase.";
+    return text;
 };
-
 const movementLabels = {
-  in: "Entrada",
-  out: "Saída",
-  adjustment: "Ajuste",
-  sale: "Venda",
-  return: "Devolução"
+    in: "Entrada",
+    out: "Saída",
+    adjustment: "Ajuste",
+    sale: "Venda",
+    return: "Devolução"
 };
-
 let content;
 let notify;
 let products = [];
 let movements = [];
 let selectedProduct = null;
-
 function getStock(product) {
-  const inventory = Array.isArray(product.inventory)
-    ? product.inventory[0]
-    : product.inventory;
-
-  return {
-    quantity: Number(inventory?.quantity || 0),
-    minimum: Number(inventory?.minimum_quantity || 0)
-  };
+    const inventory = Array.isArray(product.inventory)
+        ? product.inventory[0]
+        : product.inventory;
+    return {
+        quantity: Number(inventory?.quantity || 0),
+        minimum: Number(inventory?.minimum_quantity || 0)
+    };
 }
-
 function render() {
-  const query = (
-    content.querySelector("#inventory-search")?.value || ""
-  ).trim().toLocaleLowerCase("pt-BR");
-
-  const filter = content.querySelector("#inventory-filter")?.value || "all";
-
-  const filtered = products.filter(product => {
-    const stock = getStock(product);
-    const matchesQuery =
-      `${product.name} ${product.sku || ""}`
-        .toLocaleLowerCase("pt-BR")
-        .includes(query);
-
-    const matchesFilter =
-      filter === "all" ||
-      (filter === "low" && stock.quantity <= stock.minimum) ||
-      (filter === "available" && stock.quantity > stock.minimum) ||
-      (filter === "zero" && stock.quantity === 0);
-
-    return matchesQuery && matchesFilter;
-  });
-
-  const total = products.length;
-  const low = products.filter(product => {
-    const stock = getStock(product);
-    return stock.quantity <= stock.minimum;
-  }).length;
-
-  const units = products.reduce(
-    (sum, product) => sum + getStock(product).quantity,
-    0
-  );
-
-  content.querySelector("#inventory-products-count").textContent = total;
-  content.querySelector("#inventory-low-count").textContent = low;
-  content.querySelector("#inventory-units-count").textContent = number(units);
-
-  const table = content.querySelector("#inventory-table-body");
-
-  if (!filtered.length) {
-    table.innerHTML = `
+    const query = (content.querySelector("#inventory-search")?.value || "").trim().toLocaleLowerCase("pt-BR");
+    const filter = content.querySelector("#inventory-filter")?.value || "all";
+    const filtered = products.filter(product => {
+        const stock = getStock(product);
+        const matchesQuery = `${product.name} ${product.sku || ""}`
+            .toLocaleLowerCase("pt-BR")
+            .includes(query);
+        const matchesFilter = filter === "all" ||
+            (filter === "low" && stock.quantity <= stock.minimum) ||
+            (filter === "available" && stock.quantity > stock.minimum) ||
+            (filter === "zero" && stock.quantity === 0);
+        return matchesQuery && matchesFilter;
+    });
+    const total = products.length;
+    const low = products.filter(product => {
+        const stock = getStock(product);
+        return stock.quantity <= stock.minimum;
+    }).length;
+    const units = products.reduce((sum, product) => sum + getStock(product).quantity, 0);
+    content.querySelector("#inventory-products-count").textContent = total;
+    content.querySelector("#inventory-low-count").textContent = low;
+    content.querySelector("#inventory-units-count").textContent = number(units);
+    const table = content.querySelector("#inventory-table-body");
+    if (!filtered.length) {
+        table.innerHTML = `
       <tr><td colspan="6" class="inventory-empty">
         ${query || filter !== "all"
-          ? "Nenhum produto encontrado para esse filtro."
-          : "Nenhum produto cadastrado."}
+            ? "Nenhum produto encontrado para esse filtro."
+            : "Nenhum produto cadastrado."}
       </td></tr>`;
-    return;
-  }
-
-  table.innerHTML = filtered.map(product => {
-    const stock = getStock(product);
-    const isLow = stock.quantity <= stock.minimum;
-    const status = stock.quantity === 0
-      ? "Sem estoque"
-      : isLow ? "Estoque baixo" : "Disponível";
-
-    return `
+        return;
+    }
+    table.innerHTML = filtered.map(product => {
+        const stock = getStock(product);
+        const isLow = stock.quantity <= stock.minimum;
+        const status = stock.quantity === 0
+            ? "Sem estoque"
+            : isLow ? "Estoque baixo" : "Disponível";
+        return `
       <tr>
         <td>
           <div class="inventory-product">
@@ -138,11 +110,10 @@ function render() {
           </div>
         </td>
       </tr>`;
-  }).join("");
+    }).join("");
 }
-
 function renderPage() {
-  content.innerHTML = `
+    content.innerHTML = `
     <style id="inventory-admin-styles">
       .inventory-toolbar {
         display:flex;justify-content:space-between;align-items:center;
@@ -345,57 +316,51 @@ function renderPage() {
 
     <div id="inventory-modal-root"></div>
   `;
-
-  content.querySelector("#inventory-search").addEventListener("input", render);
-  content.querySelector("#inventory-filter").addEventListener("change", render);
-  content.querySelector("#inventory-refresh").addEventListener("click", loadInventory);
-  content.querySelector("#inventory-new-movement").addEventListener("click", () => openMovement());
-  content.querySelector("#inventory-table-body").addEventListener("click", handleTableAction);
+    content.querySelector("#inventory-search").addEventListener("input", render);
+    content.querySelector("#inventory-filter").addEventListener("change", render);
+    content.querySelector("#inventory-refresh").addEventListener("click", loadInventory);
+    content.querySelector("#inventory-new-movement").addEventListener("click", () => openMovement());
+    content.querySelector("#inventory-table-body").addEventListener("click", handleTableAction);
 }
-
 async function loadInventory() {
-  const table = content.querySelector("#inventory-table-body");
-  table.innerHTML = `
+    const table = content.querySelector("#inventory-table-body");
+    table.innerHTML = `
     <tr><td colspan="6" class="inventory-empty">Carregando estoque...</td></tr>`;
-
-  try {
-    if (!supabase) throw new Error("Supabase não está configurado.");
-
-    const { data, error } = await supabase
-      .from("products")
-      .select(`
+    try {
+        if (!supabase)
+            throw new Error("Supabase não está configurado.");
+        const { data, error } = await supabase
+            .from("products")
+            .select(`
         id,name,sku,unit,price,cost_price,active,
         inventory(quantity,minimum_quantity)
       `)
-      .order("name");
-
-    if (error) throw error;
-
-    products = data || [];
-    render();
-  } catch (error) {
-    console.error("Erro ao carregar estoque:", error);
-    table.innerHTML = `
+            .order("name");
+        if (error)
+            throw error;
+        products = data || [];
+        render();
+    }
+    catch (error) {
+        console.error("Erro ao carregar estoque:", error);
+        table.innerHTML = `
       <tr><td colspan="6" class="inventory-empty">
         Não foi possível carregar o estoque: ${escapeHTML(translateErrorMessage(error.message))}
       </td></tr>`;
-    notify(`Erro ao carregar estoque: ${translateInventoryError(error.message)}`);
-  }
+        notify(`Erro ao carregar estoque: ${translateInventoryError(error.message)}`);
+    }
 }
-
 function openMovement(productId = "") {
-  const product = products.find(item => item.id === productId);
-  selectedProduct = product || null;
-
-  const options = products.map(item => {
-    const stock = getStock(item);
-    return `
+    const product = products.find(item => item.id === productId);
+    selectedProduct = product || null;
+    const options = products.map(item => {
+        const stock = getStock(item);
+        return `
       <option value="${escapeHTML(item.id)}" ${item.id === productId ? "selected" : ""}>
         ${escapeHTML(item.name)} — saldo: ${number(stock.quantity)}
       </option>`;
-  }).join("");
-
-  content.querySelector("#inventory-modal-root").innerHTML = `
+    }).join("");
+    content.querySelector("#inventory-modal-root").innerHTML = `
     <div class="inventory-modal-backdrop" data-close-modal>
       <section class="inventory-modal" role="dialog" aria-modal="true" aria-labelledby="inventory-modal-title">
         <h3 id="inventory-modal-title">Nova movimentação</h3>
@@ -444,92 +409,79 @@ function openMovement(productId = "") {
       </section>
     </div>
   `;
-
-  const root = content.querySelector("#inventory-modal-root");
-
-  root.querySelector("#movement-product").addEventListener("change", event => {
-    selectedProduct = products.find(item => item.id === event.target.value) || null;
-  });
-
-  root.querySelector("#movement-type").addEventListener("change", event => {
-    const adjustment = event.target.value === "adjustment";
-    root.querySelector("#movement-quantity-label").textContent =
-      adjustment ? "Novo saldo final" : "Quantidade";
-    root.querySelector("#movement-quantity").placeholder =
-      adjustment ? "Informe o saldo final" : "0,000";
-    root.querySelector("#movement-quantity").min =
-      adjustment ? "0" : "0.001";
-  });
-
-  root.querySelector("#inventory-movement-form").addEventListener("submit", saveMovement);
-
-  root.addEventListener("click", event => {
-    if (event.target.matches("[data-close-modal]")) closeModal();
-  });
-}
-
-function closeModal() {
-  content.querySelector("#inventory-modal-root").innerHTML = "";
-  selectedProduct = null;
-}
-
-async function saveMovement(event) {
-  event.preventDefault();
-
-  const root = content.querySelector("#inventory-modal-root");
-  const productId = root.querySelector("#movement-product").value;
-  const type = root.querySelector("#movement-type").value;
-  const quantity = Number(root.querySelector("#movement-quantity").value);
-  const costValue = root.querySelector("#movement-cost").value;
-  const notes = root.querySelector("#movement-notes").value.trim();
-  const button = root.querySelector("#movement-submit");
-
-  if (!productId) {
-    notify("Selecione um produto.");
-    return;
-  }
-
-  if (!Number.isFinite(quantity) || quantity < 0 || (type !== "adjustment" && quantity <= 0)) {
-    notify("Informe uma quantidade válida.");
-    return;
-  }
-
-  if (type === "adjustment" && quantity === 0) {
-    notify("O saldo final precisa ser maior que zero. Para zerar, registre uma saída.");
-    return;
-  }
-
-  button.disabled = true;
-  button.textContent = "Salvando...";
-
-  try {
-    const { data, error } = await supabase.rpc("manage_stock", {
-      p_product_id: productId,
-      p_movement_type: type,
-      p_quantity: quantity,
-      p_unit_cost: costValue === "" ? null : Number(costValue),
-      p_notes: notes || null
+    const root = content.querySelector("#inventory-modal-root");
+    root.querySelector("#movement-product").addEventListener("change", event => {
+        selectedProduct = products.find(item => item.id === event.target.value) || null;
     });
-
-    if (error) throw error;
-
-    closeModal();
-    notify(`Movimentação registrada. Novo saldo: ${number(data)}.`);
-    await loadInventory();
-  } catch (error) {
-    console.error("Erro ao movimentar estoque:", error);
-    notify(translateInventoryError(error.message) || "Não foi possível registrar a movimentação.");
-    button.disabled = false;
-    button.textContent = "Salvar movimentação";
-  }
+    root.querySelector("#movement-type").addEventListener("change", event => {
+        const adjustment = event.target.value === "adjustment";
+        root.querySelector("#movement-quantity-label").textContent =
+            adjustment ? "Novo saldo final" : "Quantidade";
+        root.querySelector("#movement-quantity").placeholder =
+            adjustment ? "Informe o saldo final" : "0,000";
+        root.querySelector("#movement-quantity").min =
+            adjustment ? "0" : "0.001";
+    });
+    root.querySelector("#inventory-movement-form").addEventListener("submit", saveMovement);
+    root.addEventListener("click", event => {
+        if (event.target.matches("[data-close-modal]"))
+            closeModal();
+    });
 }
-
+function closeModal() {
+    content.querySelector("#inventory-modal-root").innerHTML = "";
+    selectedProduct = null;
+}
+async function saveMovement(event) {
+    event.preventDefault();
+    const root = content.querySelector("#inventory-modal-root");
+    const productId = root.querySelector("#movement-product").value;
+    const type = root.querySelector("#movement-type").value;
+    const quantity = Number(root.querySelector("#movement-quantity").value);
+    const costValue = root.querySelector("#movement-cost").value;
+    const notes = root.querySelector("#movement-notes").value.trim();
+    const button = root.querySelector("#movement-submit");
+    if (!productId) {
+        notify("Selecione um produto.");
+        return;
+    }
+    if (!Number.isFinite(quantity) || quantity < 0 || (type !== "adjustment" && quantity <= 0)) {
+        notify("Informe uma quantidade válida.");
+        return;
+    }
+    if (type === "adjustment" && quantity === 0) {
+        notify("O saldo final precisa ser maior que zero. Para zerar, registre uma saída.");
+        return;
+    }
+    button.disabled = true;
+    button.textContent = "Salvando...";
+    try {
+        const { data, error } = await supabase.rpc("manage_stock", {
+            p_product_id: productId,
+            p_movement_type: type,
+            p_quantity: quantity,
+            p_unit_cost: costValue === "" ? null : Number(costValue),
+            p_notes: notes || null
+        });
+        if (error)
+            throw error;
+        closeModal();
+        notify(`Movimentação registrada. Novo saldo: ${number(data)}.`);
+        await loadInventory();
+    }
+    catch (error) {
+        console.error("Erro ao movimentar estoque:", error);
+        notify(translateInventoryError(error.message) || "Não foi possível registrar a movimentação.");
+        button.disabled = false;
+        button.textContent = "Salvar movimentação";
+    }
+}
 async function showHistory(productId) {
-  const product = products.find(item => item.id === productId);
-  if (!product) return;
-
-  const root = content.querySelector("#inventory-modal-root");
-  root.innerHTML = `
+    const product = products.find(item => item.id === productId);
+    if (!product)
+        return;
+    const root = content.querySelector("#inventory-modal-root");
+    root.innerHTML = `
     <div class="inventory-modal-backdrop" data-close-modal>
       <section class="inventory-modal" role="dialog" aria-modal="true">
         <h3>Histórico de movimentações</h3>
@@ -540,35 +492,31 @@ async function showHistory(productId) {
         </div>
       </section>
     </div>`;
-
-  root.addEventListener("click", event => {
-    if (event.target.matches("[data-close-modal]")) closeModal();
-  });
-
-  try {
-    const { data, error } = await supabase
-      .from("stock_movements")
-      .select("id,movement_type,quantity,unit_cost,notes,created_at")
-      .eq("product_id", productId)
-      .order("created_at", { ascending: false })
-      .limit(50);
-
-    if (error) throw error;
-
-    const history = root.querySelector("#inventory-history-content");
-    if (!history) return;
-
-    if (!data?.length) {
-      history.innerHTML = `<div class="inventory-empty">Nenhuma movimentação registrada.</div>`;
-      return;
-    }
-
-    history.innerHTML = data.map(item => {
-      const date = new Date(item.created_at).toLocaleString("pt-BR");
-      const positive = ["in", "return"].includes(item.movement_type);
-      const label = movementLabels[item.movement_type] || item.movement_type;
-
-      return `
+    root.addEventListener("click", event => {
+        if (event.target.matches("[data-close-modal]"))
+            closeModal();
+    });
+    try {
+        const { data, error } = await supabase
+            .from("stock_movements")
+            .select("id,movement_type,quantity,unit_cost,notes,created_at")
+            .eq("product_id", productId)
+            .order("created_at", { ascending: false })
+            .limit(50);
+        if (error)
+            throw error;
+        const history = root.querySelector("#inventory-history-content");
+        if (!history)
+            return;
+        if (!data?.length) {
+            history.innerHTML = `<div class="inventory-empty">Nenhuma movimentação registrada.</div>`;
+            return;
+        }
+        history.innerHTML = data.map(item => {
+            const date = new Date(item.created_at).toLocaleString("pt-BR");
+            const positive = ["in", "return"].includes(item.movement_type);
+            const label = movementLabels[item.movement_type] || item.movement_type;
+            return `
         <div class="inventory-history-item">
           <span>
             <b>${escapeHTML(label)}</b>
@@ -580,33 +528,32 @@ async function showHistory(productId) {
             ${number(item.quantity)}
           </span>
         </div>`;
-    }).join("");
-  } catch (error) {
-    console.error("Erro ao carregar histórico:", error);
-    const history = root.querySelector("#inventory-history-content");
-    if (history) {
-      history.innerHTML = `
+        }).join("");
+    }
+    catch (error) {
+        console.error("Erro ao carregar histórico:", error);
+        const history = root.querySelector("#inventory-history-content");
+        if (history) {
+            history.innerHTML = `
         <div class="inventory-empty">
           Erro ao carregar histórico: ${escapeHTML(translateErrorMessage(error.message))}
         </div>`;
+        }
     }
-  }
 }
-
 function handleTableAction(event) {
-  const moveButton = event.target.closest("[data-move]");
-  const historyButton = event.target.closest("[data-history]");
-
-  if (moveButton) openMovement(moveButton.dataset.move);
-  if (historyButton) showHistory(historyButton.dataset.history);
+    const moveButton = event.target.closest("[data-move]");
+    const historyButton = event.target.closest("[data-history]");
+    if (moveButton)
+        openMovement(moveButton.dataset.move);
+    if (historyButton)
+        showHistory(historyButton.dataset.history);
 }
-
 export async function mountInventoryAdmin(options = {}) {
-  content = options.content || document.querySelector("#page-content");
-  notify = options.notify || (message => console.log(message));
-
-  if (!content) return;
-
-  renderPage();
-  await loadInventory();
+    content = options.content || document.querySelector("#page-content");
+    notify = options.notify || (message => console.log(message));
+    if (!content)
+        return;
+    renderPage();
+    await loadInventory();
 }
