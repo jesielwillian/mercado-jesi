@@ -165,7 +165,7 @@ body {
     display: grid;
     grid-template-columns: 1.1fr .9fr;
     overflow: hidden;
-    padding: 58px 7%;
+    padding: 58px 5%;
     position: relative
 }
 
@@ -2202,7 +2202,7 @@ html body #back-to-top.back-to-top {
         width: 100%;
         max-width: none;
         margin: 16px 0 0;
-        padding: 28px 22px 24px;
+        padding: 28px 22px 30px;
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
         border-radius: 28px;
@@ -2358,7 +2358,7 @@ html body #back-to-top.back-to-top {
 
     .category-grid,
     .product-grid {
-        grid-template-columns: minmax(0, 1fr);
+        grid-template-columns: minmax(1, 1fr);
     }
 
     .hero {
