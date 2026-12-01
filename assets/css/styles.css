@@ -2684,7 +2684,7 @@ button.primary:hover,
 .dialog,
 .cart-drawer,
 .checkout-modal {
-    border-radius: 22px 0 0 20px !important;
+  border-radius: 22px 0 0 20px !important;
 }
 
 /* Carrossel de produtos da página inicial */
@@ -2775,31 +2775,16 @@ button.primary:hover,
 }
 
 @keyframes productsSlideNext {
-    from {
-        opacity: .35;
-        transform: translateX(22px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: .35; transform: translateX(22px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 @keyframes productsSlidePrev {
-    from {
-        opacity: .35;
-        transform: translateX(-22px);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
+    from { opacity: .35; transform: translateX(-22px); }
+    to { opacity: 1; transform: translateX(0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     .product-grid.products-slide-next,
     .product-grid.products-slide-prev {
         animation: none;
@@ -2810,37 +2795,37 @@ button.primary:hover,
    CONTATO — TABLET RETRATO EM UMA ÚNICA COLUNA
    ========================================================= */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-    .contact-fields {
-        display: grid;
-        grid-template-columns: 1fr;
-        gap: 14px;
-        margin-top: 23px;
-    }
+  .contact-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 23px;
+  }
 
-    .contact-field-wide {
-        grid-column: auto;
-    }
+  .contact-field-wide {
+    grid-column: auto;
+  }
 }
 
 /* =========================================================
    TABLET RETRATO — CAMPOS DE CONTATO EMPILHADOS
    ========================================================= */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-    .contact-fields {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        grid-auto-flow: row !important;
-        gap: 14px !important;
-        margin-top: 23px !important;
-        width: 100% !important;
-    }
+  .contact-fields {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+    gap: 14px !important;
+    margin-top: 23px !important;
+    width: 100% !important;
+  }
 
-    .contact-fields>.contact-field,
-    .contact-fields>.contact-field-wide {
-        grid-column: 1 / -1 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
+  .contact-fields > .contact-field,
+  .contact-fields > .contact-field-wide {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 
 /* =========================================================
@@ -2848,203 +2833,71 @@ button.primary:hover,
    Inclui iPad mini e demais larguras de tablet em portrait.
    ========================================================= */
 @media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
-    .contact-fields {
-        display: grid !important;
-        grid-template-columns: minmax(0, 1fr) !important;
-        grid-template-rows: auto !important;
-        grid-auto-flow: row !important;
-        gap: 14px !important;
-        width: 100% !important;
-    }
+  .contact-fields {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    grid-auto-flow: row !important;
+    gap: 14px !important;
+    width: 100% !important;
+  }
 
-    .contact-fields>* {
-        grid-column: 1 / -1 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
+  .contact-fields > * {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 
 /* =========================================================
    TABLET 1024 × 768 — CAMPOS EMPILHADOS
    ========================================================= */
 @media (width: 1024px) and (height: 768px) {
-    .contact-fields {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        grid-auto-flow: row !important;
-        gap: 14px !important;
-        margin-top: 23px !important;
-        width: 100% !important;
-    }
+  .contact-fields {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    grid-auto-flow: row !important;
+    gap: 14px !important;
+    margin-top: 23px !important;
+    width: 100% !important;
+  }
 
-    .contact-fields>.contact-field,
-    .contact-fields>.contact-field-wide {
-        grid-column: 1 / -1 !important;
-        width: 100% !important;
-        min-width: 0 !important;
-    }
+  .contact-fields > .contact-field,
+  .contact-fields > .contact-field-wide {
+    grid-column: 1 / -1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
 }
 
 /* Hero: efeito de máquina de escrever */
-.hero-typewriter {
-    min-height: 2.45em;
-}
-
-.hero-typewriter-text {
-    white-space: pre-wrap;
-}
-
-.typewriter-caret {
-    display: inline-block;
-    width: 2px;
-    height: .9em;
-    margin-left: 3px;
-    vertical-align: -.05em;
-    background: var(--green, #2c684b);
-    animation: typewriterBlink .8s steps(1) infinite;
-}
-
-@keyframes typewriterBlink {
-    50% {
-        opacity: 0;
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-    .typewriter-caret {
-        animation: none;
-        opacity: 0
-    }
-}
+.hero-typewriter { min-height: 2.45em; }
+.hero-typewriter-text { white-space: pre-wrap; }
+.typewriter-caret { display:inline-block; width:2px; height:.9em; margin-left:3px; vertical-align:-.05em; background:var(--green,#2c684b); animation:typewriterBlink .8s steps(1) infinite; }
+@keyframes typewriterBlink { 50% { opacity:0; } }
+@media(prefers-reduced-motion:reduce){.typewriter-caret{animation:none;opacity:0}}
 
 /* Estado de busca sem resultados */
-.product-not-found {
-    grid-column: 1/-1;
-    position: relative;
-    overflow: hidden;
-    width: min(100%, 720px);
-    justify-self: center;
-    box-sizing: border-box;
-    margin: clamp(12px, 2vw, 24px) auto;
-    padding: clamp(30px, 5vw, 52px) clamp(20px, 4vw, 38px);
-    border: 1px solid rgba(44, 104, 75, .13);
-    border-radius: 26px;
-    background: radial-gradient(ellipse at 90% 0%, rgba(244, 214, 78, .17), transparent 38%), linear-gradient(145deg, #fff 0%, #f5faf6 100%);
-    text-align: center;
-    box-shadow: 0 22px 55px rgba(33, 78, 57, .09);
-    animation: notFoundIn .38s cubic-bezier(.2, .75, .3, 1) both
-}
-
-.product-not-found:after {
-    content: "";
-    position: absolute;
-    inset: auto -70px -90px auto;
-    width: 220px;
-    height: 220px;
-    border: 1px solid rgba(44, 104, 75, .08);
-    border-radius: 50%;
-    pointer-events: none
-}
-
-.product-not-found-icon {
-    position: relative;
-    width: 74px;
-    height: 74px;
-    margin: 0 auto 20px;
-    display: grid;
-    place-items: center;
-    border-radius: 24px;
-    background: linear-gradient(145deg, #2c684b, #214e39);
-    color: #fff;
-    font-size: 26px;
-    box-shadow: 0 12px 28px rgba(33, 78, 57, .22)
-}
-
-.not-found-orbit {
-    position: absolute;
-    inset: -7px;
-    border: 1px solid rgba(44, 104, 75, .22);
-    border-radius: 28px;
-    animation: notFoundOrbit 5s linear infinite
-}
-
-.not-found-kicker {
-    display: block;
-    margin-bottom: 9px;
-    color: #2c684b;
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 1.8px
-}
-
-.product-not-found h3 {
-    margin: 0 0 12px;
-    color: #28322c;
-    font-size: clamp(21px, 3vw, 29px);
-    font-weight: 800;
-    letter-spacing: -.5px
-}
-
-.product-not-found p {
-    margin: 0 auto 16px;
-    color: #64746a;
-    line-height: 1.7;
-    overflow-wrap: anywhere
-}
-
-.product-not-found p strong {
-    display: inline-block;
-    padding: 2px 8px;
-    border-radius: 8px;
-    background: rgba(44, 104, 75, .08);
-    color: #2c684b
-}
-
-.not-found-hint {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 9px;
-    color: #78867d;
-    font-size: 13px;
-    line-height: 1.6
-}
-
-.not-found-hint i {
-    color: #b49a20
-}
-
-@keyframes notFoundOrbit {
-    to {
-        transform: rotate(360deg)
-    }
-}
-
-@keyframes notFoundIn {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(.985)
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1)
-    }
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-    .product-not-found,
-    .not-found-orbit {
-        animation: none
-    }
-}
+.product-not-found{grid-column:1/-1;position:relative;overflow:hidden;width:min(100%,720px);justify-self:center;box-sizing:border-box;margin:clamp(12px,2vw,24px) auto;padding:clamp(30px,5vw,52px) clamp(20px,4vw,38px);border:1px solid rgba(44,104,75,.13);border-radius:26px;background:radial-gradient(ellipse at 90% 0%,rgba(244,214,78,.17),transparent 38%),linear-gradient(145deg,#fff 0%,#f5faf6 100%);text-align:center;box-shadow:0 22px 55px rgba(33,78,57,.09);animation:notFoundIn .38s cubic-bezier(.2,.75,.3,1) both}
+.product-not-found:after{content:"";position:absolute;inset:auto -70px -90px auto;width:220px;height:220px;border:1px solid rgba(44,104,75,.08);border-radius:50%;pointer-events:none}
+.product-not-found-icon{position:relative;width:74px;height:74px;margin:0 auto 20px;display:grid;place-items:center;border-radius:24px;background:linear-gradient(145deg,#2c684b,#214e39);color:#fff;font-size:26px;box-shadow:0 12px 28px rgba(33,78,57,.22)}
+.not-found-orbit{position:absolute;inset:-7px;border:1px solid rgba(44,104,75,.22);border-radius:28px;animation:notFoundOrbit 5s linear infinite}
+.not-found-kicker{display:block;margin-bottom:9px;color:#2c684b;font-size:11px;font-weight:900;letter-spacing:1.8px}
+.product-not-found h3{margin:0 0 12px;color:#28322c;font-size:clamp(21px,3vw,29px);font-weight:800;letter-spacing:-.5px}
+.product-not-found p{margin:0 auto 16px;color:#64746a;line-height:1.7;overflow-wrap:anywhere}
+.product-not-found p strong{display:inline-block;padding:2px 8px;border-radius:8px;background:rgba(44,104,75,.08);color:#2c684b}
+.not-found-hint{display:inline-flex;align-items:center;justify-content:center;gap:9px;color:#78867d;font-size:13px;line-height:1.6}
+.not-found-hint i{color:#b49a20}
+@keyframes notFoundOrbit{to{transform:rotate(360deg)}}
+@keyframes notFoundIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.product-not-found,.not-found-orbit{animation:none}}
 
 /* Logo do rodapé */
-.footer-logo img {
-    width: 100%;
-    max-width: 150px;
+.site-footer .footer-logo {
+    display: block;
+    width: 150px;
+    max-width: 100%;
     height: auto;
     object-fit: contain;
-    display: block;
+    margin: 0 auto 15px;
 }
