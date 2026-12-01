@@ -2913,3 +2913,67 @@ button.primary:hover,
     cursor: pointer;
 }
 .product-search-clear:hover { background: #edf5ef; }
+
+
+/* Cabeçalho dinâmico: compacta ao descer e expande ao subir */
+.site-header {
+    transition:
+        height .28s ease,
+        min-height .28s ease,
+        padding .28s ease,
+        box-shadow .28s ease,
+        background-color .28s ease;
+}
+
+.site-header .brand-logo {
+    transition:
+        width .28s ease,
+        max-height .28s ease,
+        transform .28s ease;
+    transform-origin: left center;
+}
+
+.site-header.is-compact {
+    height: 66px;
+    box-shadow: 0 8px 24px rgba(22, 55, 35, .09);
+    background-color: rgba(255, 255, 255, .97);
+}
+
+.site-header.is-compact .brand-logo {
+    width: clamp(125px, 11vw, 150px);
+    max-height: 48px;
+}
+
+@media (max-width: 850px) {
+    .site-header.is-compact {
+        height: 66px;
+        min-height: 66px;
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .site-header.is-compact .brand-logo {
+        width: clamp(118px, 28vw, 145px);
+        max-height: 48px;
+    }
+}
+
+@media (max-width: 560px) {
+    .site-header.is-compact {
+        height: auto;
+        min-height: 60px;
+        padding: 7px 5%;
+    }
+
+    .site-header.is-compact .brand-logo {
+        width: clamp(108px, 29vw, 132px);
+        max-height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .site-header,
+    .site-header .brand-logo {
+        transition: none !important;
+    }
+}
