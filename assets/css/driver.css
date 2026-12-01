@@ -1,0 +1,1104 @@
+/* Mercado Jesi | Estilos do entregador | Organização e responsividade */
+
+
+:root {
+    --bg: #f6f8f5;
+    --green: #2c684b;
+    --green-dark: #214e39;
+    --green-soft: #eaf4ed;
+    --ink: #2a372f;
+    --line: #e8ede8;
+    --muted: #7b8980;
+    --radius: 14px;
+    --shadow: 0 8px 28px #173f2a0a;
+    --white: #fff;
+    --yellow: #f4d64e;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+body.driver-page {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Nunito",sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+.driver-layout {
+    min-height: 100vh;
+}
+
+.driver-topbar {
+    align-items: center;
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    height: 78px;
+    justify-content: space-between;
+    padding: 0 max(5vw,24px);
+}
+
+.driver-brand {
+    align-items: center;
+    color: var(--green-dark);
+    display: flex;
+    gap: 11px;
+    text-decoration: none;
+}
+
+.driver-brand-mark {
+    background: var(--yellow);
+    border-radius: 13px;
+    display: grid;
+    font-size: 19px;
+    height: 42px;
+    place-items: center;
+    width: 42px;
+}
+
+.driver-brand strong,.driver-brand small {
+    display: block;
+}
+
+.driver-brand strong {
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.driver-brand small {
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: .14em;
+    margin-top: 4px;
+}
+
+.driver-top-actions {
+    align-items: center;
+    display: flex;
+    gap: 18px;
+}
+
+.driver-secure {
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.driver-secure i {
+    color: var(--green);
+    margin-right: 5px;
+}
+
+.driver-store-link {
+    background: var(--green-soft);
+    border-radius: 9px;
+    color: var(--green);
+    font-size: 10px;
+    font-weight: 800;
+    padding: 10px 13px;
+    text-decoration: none;
+}
+
+.driver-store-link i {
+    margin-right: 6px;
+}
+
+.driver-main {
+    margin: 34px auto 0;
+    width: min(1050px,calc(100% - 40px));
+}
+
+.driver-welcome {
+    align-items: center;
+    background: linear-gradient(115deg,#214e39,#2c684b 70%,#428061);
+    border-radius: 16px;
+    color: #fff;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    min-height: 180px;
+    overflow: hidden;
+    padding: 30px 36px;
+    position: relative;
+}
+
+.driver-welcome:after {
+    border: 1px solid #ffffff18;
+    border-radius: 50%;
+    box-shadow: 0 0 0 28px #ffffff08,0 0 0 58px #ffffff06;
+    content: "";
+    height: 310px;
+    position: absolute;
+    right: 80px;
+    top: -190px;
+    width: 310px;
+}
+
+.driver-eyebrow {
+    color: #819b8a;
+    display: block;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .15em;
+}
+
+.driver-welcome .driver-eyebrow {
+    color: #c7dcce;
+}
+
+.driver-welcome h1 {
+    font-size: clamp(24px,4vw,34px);
+    letter-spacing: -.05em;
+    margin: 8px 0;
+}
+
+.driver-welcome h1 span {
+    color: var(--yellow);
+}
+
+.driver-welcome p {
+    color: #d5e8dc;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.driver-welcome-art {
+    color: #ffffffd9;
+    display: grid;
+    font-size: 66px;
+    height: 110px;
+    place-items: center;
+    position: relative;
+    transform: rotate(-7deg);
+    width: 130px;
+    z-index: 1;
+}
+
+.driver-welcome-art span {
+    border: 1px solid #ffffff38;
+    border-radius: 50%;
+    height: 110px;
+    position: absolute;
+    width: 110px;
+}
+
+.driver-card,.driver-session-card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.driver-auth-card {
+    margin: 0 auto;
+    max-width: 700px;
+    padding: 26px;
+}
+
+.driver-section-heading {
+    align-items: center;
+    display: flex;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.driver-heading-icon {
+    background: var(--green-soft);
+    border-radius: 11px;
+    color: var(--green);
+    display: grid;
+    font-size: 17px;
+    height: 42px;
+    place-items: center;
+    width: 42px;
+}
+
+.driver-section-heading h2,.driver-section-title h2 {
+    font-size: 19px;
+    letter-spacing: -.04em;
+    margin: 4px 0;
+}
+
+.driver-section-heading p,.driver-section-title p {
+    color: var(--muted);
+    font-size: 10px;
+    margin: 0;
+}
+
+.driver-form {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.driver-field {
+    color: #5e6a63;
+    display: grid;
+    font-size: 10px;
+    font-weight: 800;
+    gap: 7px;
+}
+
+.driver-input-wrap {
+    align-items: center;
+    background: #fbfdfb;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    color: #8a978e;
+    display: flex;
+    gap: 10px;
+    height: 43px;
+    padding: 0 12px;
+}
+
+.driver-input-wrap:focus-within {
+    border-color: #9ab4a3;
+    box-shadow: 0 0 0 3px #176b4312;
+}
+
+.driver-input-wrap input {
+    background: transparent;
+    border: 0;
+    color: var(--ink);
+    font: 600 11px Nunito,sans-serif;
+    min-width: 0;
+    outline: 0;
+    width: 100%;
+}
+
+.driver-input-wrap input::placeholder {
+    color: #a4afa7;
+}
+
+.driver-form-action {
+    grid-column: 1/-1;
+}
+
+.driver-btn {
+    align-items: center;
+    border: 0;
+    border-radius: 9px;
+    cursor: pointer;
+    display: inline-flex;
+    font: 800 10px Nunito,sans-serif;
+    gap: 8px;
+    justify-content: center;
+    min-height: 38px;
+    padding: 10px 14px;
+    transition: background .18s,transform .18s,border-color .18s;
+}
+
+.driver-btn:disabled {
+    cursor: not-allowed;
+    opacity: .55;
+    transform: none;
+}
+
+.driver-btn.primary {
+    background: var(--green);
+    box-shadow: 0 5px 14px #176b4320;
+    color: #fff;
+}
+
+.driver-btn.primary:hover {
+    background: var(--green-dark);
+    transform: translateY(-1px);
+}
+
+.driver-btn.outline {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: #5e6a63;
+}
+
+.driver-btn.outline:hover {
+    background: var(--green-soft);
+    border-color: #c8ddce;
+    color: var(--green);
+}
+
+.driver-btn.danger {
+    background: #fff0e9;
+    border: 1px solid #f5ded5;
+    color: #b94e31;
+}
+
+.driver-login-note {
+    background: #f6f9f6;
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.55;
+    margin-top: 18px;
+    padding: 12px 13px;
+}
+
+.driver-login-note i {
+    color: var(--green);
+    margin-right: 6px;
+}
+
+.driver-message {
+    background: #eef6ef;
+    border-radius: 9px;
+    color: #405e4b;
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 15px 0 0;
+    padding: 12px 14px;
+}
+
+.driver-message.error {
+    background: #fff0ed;
+    color: #9d3325;
+}
+
+.driver-message.success {
+    background: #eaf6ed;
+    border: 1px solid #d4ead9;
+    color: #366347;
+}
+
+.driver-message[hidden] {
+    display: none;
+}
+
+.driver-hidden {
+    display: none !important;
+}
+
+.driver-panel {
+    display: block;
+}
+
+.driver-session-card {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding: 15px 17px;
+}
+
+.driver-session-avatar {
+    background: var(--yellow);
+    border-radius: 12px;
+    color: var(--green-dark);
+    display: grid;
+    font-size: 16px;
+    height: 42px;
+    place-items: center;
+    width: 42px;
+}
+
+.driver-session-copy {
+    flex: 1;
+}
+
+.driver-session-copy strong {
+    display: block;
+    font-size: 13px;
+    margin: 3px 0;
+}
+
+.driver-session-copy small {
+    color: var(--green);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.driver-session-copy small i {
+    margin-right: 4px;
+}
+
+.driver-section-title {
+    align-items: end;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.driver-section-title h2 {
+    font-size: 23px;
+}
+
+.driver-info-strip {
+    align-items: center;
+    background: #f0f7f1;
+    border: 1px solid #e4eee5;
+    border-radius: 11px;
+    display: flex;
+    gap: 12px;
+    margin-bottom: 14px;
+    padding: 13px 15px;
+}
+
+.driver-info-icon {
+    background: #dceee0;
+    border-radius: 9px;
+    color: var(--green);
+    display: grid;
+    flex: none;
+    height: 32px;
+    place-items: center;
+    width: 32px;
+}
+
+.driver-info-strip p {
+    color: #6c7870;
+    font-size: 10px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.driver-info-strip strong {
+    color: var(--green-dark);
+}
+
+.driver-order-list {
+    display: grid;
+    gap: 13px;
+}
+
+.driver-order {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    box-shadow: var(--shadow);
+    padding: 18px;
+}
+
+.driver-order-head {
+    align-items: center;
+    border-bottom: 1px solid #f0f3f0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    padding-bottom: 12px;
+}
+
+.driver-order h3 {
+    font-size: 15px;
+    letter-spacing: -.03em;
+    margin: 0;
+}
+
+.driver-status {
+    background: #edf2ee;
+    border-radius: 20px;
+    color: #5f6d64;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: .04em;
+    padding: 6px 9px;
+}
+
+.driver-status.ready {
+    background: #e5f5eb;
+    color: #2c684b;
+}
+
+.driver-status.out {
+    background: #fff5d9;
+    color: #8a650c;
+}
+
+.driver-order p {
+    color: #747e78;
+    font-size: 10px;
+    line-height: 1.55;
+    margin: 11px 0;
+}
+
+.driver-order p strong {
+    color: #405145;
+}
+
+.driver-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.driver-empty {
+    background: #fff;
+    border: 1px dashed #dce7de;
+    border-radius: 12px;
+    color: var(--muted);
+    padding: 30px 18px;
+    text-align: center;
+}
+
+.driver-empty>span {
+    background: var(--green-soft);
+    border-radius: 12px;
+    color: var(--green);
+    display: grid;
+    font-size: 18px;
+    height: 43px;
+    margin: 0 auto 10px;
+    place-items: center;
+    width: 43px;
+}
+
+.driver-empty strong,.driver-empty small {
+    display: block;
+}
+
+.driver-empty strong {
+    color: #5e6a63;
+    font-size: 12px;
+}
+
+.driver-empty small {
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.driver-foot {
+    align-items: flex-start;
+    color: #87938b;
+    display: flex;
+    font-size: 9px;
+    gap: 9px;
+    line-height: 1.6;
+    margin: 17px 2px;
+}
+
+.driver-foot i {
+    color: var(--green);
+    margin-top: 2px;
+}
+
+.driver-footer {
+    border-top: 1px solid var(--line);
+    color: #9aa59d;
+    display: flex;
+    font-size: 9px;
+    gap: 12px;
+    justify-content: space-between;
+    margin-top: 34px;
+    padding: 17px 2px 24px;
+}
+
+.driver-footer i {
+    color: var(--green);
+    margin-right: 4px;
+}
+
+body.driver-page ::-webkit-scrollbar {
+    width: 10px;
+}
+
+body.driver-page ::-webkit-scrollbar-track {
+    background: #edf3ee;
+}
+
+body.driver-page ::-webkit-scrollbar-thumb {
+    background: #9ab0a4;
+    border: 3px solid #edf3ee;
+    border-radius: 99px;
+}
+
+body.driver-page {
+    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-width: thin;
+}
+
+@media (max-width:700px) {
+    .driver-topbar {
+        height: 68px;
+        padding: 0 16px;
+    }
+
+    .driver-secure {
+        display: none;
+    }
+
+    .driver-main {
+        margin-top: 17px;
+        width: calc(100% - 24px);
+    }
+
+    .driver-welcome {
+        min-height: 150px;
+        padding: 24px 21px;
+    }
+
+    .driver-welcome-art {
+        font-size: 47px;
+        width: 80px;
+    }
+
+    .driver-welcome-art span {
+        height: 75px;
+        width: 75px;
+    }
+
+    .driver-welcome:after {
+        right: -80px;
+    }
+
+    .driver-auth-card {
+        padding: 20px;
+    }
+
+    .driver-form {
+        grid-template-columns: 1fr;
+    }
+
+    .driver-form-action {
+        grid-column: auto;
+    }
+
+    .driver-form-action .driver-btn {
+        width: 100%;
+    }
+
+    .driver-session-card {
+        padding: 12px;
+    }
+
+    .driver-section-title {
+        align-items: flex-start;
+    }
+
+    .driver-section-title h2 {
+        font-size: 20px;
+    }
+
+    .refresh-btn {
+        padding: 9px 10px;
+    }
+
+    .driver-footer {
+        font-size: 8px;
+    }
+}
+
+@media (max-width:420px) {
+    .driver-brand small {
+        font-size: 7px;
+    }
+
+    .driver-store-link {
+        padding: 9px 10px;
+    }
+
+    .driver-store-link span {
+        display: none;
+    }
+
+    .driver-welcome-art {
+        display: none;
+    }
+
+    .driver-welcome h1 {
+        font-size: 25px;
+    }
+
+    .driver-session-card {
+        gap: 9px;
+    }
+
+    .driver-session-card>.driver-btn {
+        font-size: 9px;
+        padding: 9px;
+    }
+
+    .driver-section-title {
+        gap: 7px;
+    }
+
+    .driver-section-title p {
+        max-width: 230px;
+    }
+
+    .driver-footer {
+        flex-direction: column;
+    }
+}
+
+/* Ações de GPS com hierarquia visual clara */
+
+.driver-actions .gps-action-start,.driver-actions .gps-action-resume {
+    background: linear-gradient(115deg,#2c684b,#3b7f5c);
+    border-radius: 11px;
+    box-shadow: 0 7px 17px #176b4326;
+    color: #fff;
+    font-size: 11px;
+    min-height: 43px;
+    padding: 12px 17px;
+}
+
+.driver-actions .gps-action-start:hover,.driver-actions .gps-action-resume:hover {
+    background: linear-gradient(115deg,#214e39,#2c684b);
+    box-shadow: 0 9px 20px #176b4333;
+    transform: translateY(-2px);
+}
+
+.driver-actions .gps-action-pause {
+    background: #fff3ef;
+    border: 1px solid #f2d7ce;
+    border-radius: 11px;
+    color: #a84b36;
+    font-size: 10px;
+    min-height: 43px;
+    padding: 11px 15px;
+}
+
+.driver-actions .gps-action-pause:hover {
+    background: #ffe9e2;
+    border-color: #e9bcae;
+}
+
+.driver-actions .gps-action-wait {
+    background: #f3f5f3;
+    border: 1px solid #e7ece7;
+    color: #87938b;
+    min-height: 40px;
+}
+
+.driver-actions .driver-btn i {
+    font-size: 12px;
+}
+
+@media (max-width:760px) {
+    .drivers-admin-hero {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    .drivers-admin-primary {
+        width: 100%;
+    }
+
+    .drivers-admin-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .drivers-admin-panel {
+        padding: 14px;
+    }
+
+    .gps-admin-panel .panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .gps-refresh-button {
+        width: 100%;
+    }
+}
+
+/* Botões alinhados ao padrão nativo do painel administrativo */
+
+.driver-page .driver-btn,
+.dashboard-body .drivers-admin-primary,
+.dashboard-body .drivers-admin-open,
+.dashboard-body .gps-refresh-button,
+.dashboard-body .gps-map-button {
+    border-radius: 9px;
+    box-shadow: none;
+    font: 700 11px/1.25 "Nunito",sans-serif;
+    letter-spacing: 0;
+    min-height: 32px;
+    padding: 7px 12px;
+    transform: none;
+}
+
+.driver-page .driver-btn.primary,
+.dashboard-body .gps-refresh-button {
+    background: #487961;
+    border: 1px solid #487961;
+    color: #fff;
+}
+
+.driver-page .driver-btn.primary:hover,
+.dashboard-body .gps-refresh-button:hover {
+    background: #3a6550;
+    border-color: #3a6550;
+    box-shadow: none;
+    transform: none;
+}
+
+.driver-page .driver-btn.outline,
+.dashboard-body .drivers-admin-open,
+.dashboard-body .gps-map-button {
+    background: #f5f8f5;
+    border: 1px solid #dce7de;
+    color: #5e6d64;
+}
+
+.driver-page .driver-btn.outline:hover,
+.dashboard-body .drivers-admin-open:hover,
+.dashboard-body .gps-map-button:hover {
+    background: #eef5ef;
+    border-color: #c9dccd;
+    color: #2c684b;
+    transform: none;
+}
+
+.driver-page .driver-btn.danger {
+    background: #fff8f7;
+    border: 1px solid #efd9d5;
+    color: #b45a4f;
+}
+
+.driver-page .driver-btn.danger:hover {
+    background: #fff1ee;
+    border-color: #efd9d5;
+    transform: none;
+}
+
+.driver-page .driver-btn:focus-visible,
+.dashboard-body .gps-refresh-button:focus-visible,
+.dashboard-body .gps-map-button:focus-visible {
+    outline: 3px solid rgba(23,107,67,.14);
+    outline-offset: 2px;
+}
+
+.driver-page .driver-actions .gps-action-start,
+.driver-page .driver-actions .gps-action-resume,
+.driver-page .driver-actions .gps-action-pause,
+.driver-page .driver-actions .gps-action-wait {
+    border-radius: 9px;
+    box-shadow: none;
+    font: 700 11px/1.25 "Nunito",sans-serif;
+    min-height: 32px;
+    padding: 7px 12px;
+    transform: none;
+}
+
+.driver-page .driver-actions .gps-action-start,
+.driver-page .driver-actions .gps-action-resume {
+    background: #487961;
+    border: 1px solid #487961;
+    color: #fff;
+}
+
+.driver-page .driver-actions .gps-action-start:hover,
+.driver-page .driver-actions .gps-action-resume:hover {
+    background: #3a6550;
+    border-color: #3a6550;
+    box-shadow: none;
+    transform: none;
+}
+
+.driver-page .driver-actions .gps-action-pause {
+    background: #fff8f7;
+    border: 1px solid #efd9d5;
+    color: #b45a4f;
+}
+
+.driver-page .driver-actions .gps-action-pause:hover {
+    background: #fff1ee;
+    border-color: #efd9d5;
+}
+
+.driver-page .driver-actions .gps-action-wait {
+    background: #f5f8f5;
+    border: 1px solid #dce7de;
+    color: #87938b;
+}
+
+.dashboard-body .drivers-admin-primary {
+    background: #487961;
+    border: 1px solid #487961;
+    color: #fff;
+}
+
+.dashboard-body .drivers-admin-primary:hover {
+    background: #3a6550;
+    border-color: #3a6550;
+    transform: none;
+}
+
+/* Botão Atualizar do rastreamento: mesmo padrão dos botões secundários do site */
+
+.dashboard-body .gps-refresh-button {
+    background: #f6f9f6;
+    border: 1px solid #dfe8e1;
+    border-radius: 10px;
+    box-shadow: none;
+    color: #5b6a61;
+    font: 700 11px/1.25 "Nunito",sans-serif;
+    letter-spacing: -.01em;
+    min-height: 32px;
+    padding: 7px 12px;
+    transform: none;
+}
+
+.dashboard-body .gps-refresh-button:hover {
+    background: #eef5ef;
+    border-color: #c9dccd;
+    box-shadow: none;
+    color: #5b6a61;
+    transform: translateY(-1px);
+}
+
+.dashboard-body .gps-refresh-button:focus-visible {
+    outline: 3px solid rgba(23,107,67,.14);
+    outline-offset: 2px;
+}
+
+/* ÁREA DO ENTREGADOR — TABLET E MOBILE */
+
+@media (max-width: 1024px) {
+    html, body.driver-page {
+        max-width: 100%;
+        overflow-x: clip;
+        width: 100%;
+    }
+
+    .driver-main, .driver-header, .driver-content,
+    .driver-section, .driver-order {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .driver-main {
+        width: calc(100% - 32px);
+    }
+
+    .driver-welcome, .driver-section-title,
+    .driver-session-card, .driver-order-head,
+    .driver-footer {
+        flex-wrap: wrap;
+        min-width: 0;
+    }
+
+    .driver-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .driver-form > * {
+        max-width: 100%;
+        min-width: 0;
+    }
+
+    .driver-order {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 600px) {
+    .driver-main {
+        margin-top: 14px;
+        width: calc(100% - 24px);
+    }
+
+    .driver-topbar {
+        gap: 8px;
+        padding-inline: 12px;
+    }
+
+    .driver-welcome {
+        gap: 12px;
+        padding: 20px 16px;
+    }
+
+    .driver-welcome h1 {
+        font-size: clamp(22px, 7vw, 28px);
+        overflow-wrap: anywhere;
+    }
+
+    .driver-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .driver-auth-card, .driver-session-card,
+    .driver-order {
+        padding: 14px;
+    }
+
+    .driver-section-title {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .driver-section-title .driver-btn,
+    .driver-actions .driver-btn {
+        width: 100%;
+    }
+
+    .driver-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .driver-footer {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* ENTREGADOR — ações com cores semânticas */
+
+.driver-btn,.drivers-admin-primary,.gps-refresh-button,.gps-map-button {
+    transition: transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease !important;
+}
+
+.driver-btn.primary,.drivers-admin-primary {
+    background: linear-gradient(135deg,#3f8d6c,#2c684b) !important;
+    border: 1px solid #2c684b !important;
+    box-shadow: 0 8px 20px rgba(23,107,67,.15) !important;
+    color: #fff !important;
+}
+
+.driver-btn.primary:hover,.drivers-admin-primary:hover {
+    box-shadow: 0 12px 25px rgba(23,107,67,.22) !important;
+    transform: translateY(-2px) !important;
+}
+
+.driver-btn.outline,.gps-refresh-button {
+    background: #edf6ff !important;
+    border: 1px solid #cfe5f7 !important;
+    color: #2674b5 !important;
+}
+
+.driver-btn.outline:hover,.gps-refresh-button:hover {
+    background: #e2f1ff !important;
+    border-color: #b9d9f1 !important;
+    box-shadow: 0 8px 18px rgba(47,127,196,.14) !important;
+    color: #1d639c !important;
+    transform: translateY(-2px) !important;
+}
+
+.gps-map-button {
+    background: #edf7f8 !important;
+    border: 1px solid #cce5e8 !important;
+    color: #257886 !important;
+}
+
+.gps-map-button:hover {
+    background: #e0f1f3 !important;
+    border-color: #b7d9dd !important;
+    box-shadow: 0 8px 18px rgba(37,120,134,.13) !important;
+    color: #1d6874 !important;
+    transform: translateY(-2px) !important;
+}
+
+.driver-btn.danger,.driver-actions .danger {
+    background: #fff0f0 !important;
+    border: 1px solid #f2cccc !important;
+    color: #c94d4d !important;
+}
+
+.driver-btn.danger:hover,.driver-actions .danger:hover {
+    background: #ffe4e4 !important;
+    color: #ae3737 !important;
+    transform: translateY(-2px) !important;
+}

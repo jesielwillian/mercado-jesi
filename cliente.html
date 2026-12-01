@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#176b43">
+  <meta name="description" content="Acesse sua conta do Mercado Jesi, acompanhe pedidos e gerencie seus dados.">
+  <title>Minha conta | Mercado Jesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261201-1">
+  <link rel="stylesheet" href="./assets/css/customer-account.css?v=20261201-1">
+</head>
+<body class="customer-page">
+  <div class="top-strip">Mercado Jesi <span aria-hidden="true">•</span> Sua compra, nossa prioridade</div>
+  <header class="site-header customer-site-header">
+    <a class="brand" href="./index.html" aria-label="Mercado Jesi - início">
+      <img class="brand-logo" src="./assets/imagens/jesi-logo.webp" alt="Mercado Jesi">
+    </a>
+    <nav class="header-actions" aria-label="Navegação principal">
+      <a href="./index.html"><i class="fa-solid fa-store"></i> Voltar à loja</a>
+      <a class="tracking-header-link" href="./rastreamento.html"><i class="fa-solid fa-box"></i><span>Acompanhar pedido</span></a>
+    </nav>
+  </header>
+
+  <main class="customer-main">
+    <section class="customer-welcome">
+      <div>
+        <span class="customer-eyebrow">ÁREA EXCLUSIVA</span>
+        <h1>Olá! Que bom ter você aqui.</h1>
+        <p>Acesse sua conta para acompanhar compras e manter seus dados sempre atualizados.</p>
+      </div>
+      <div class="customer-welcome-icon" aria-hidden="true"><i class="fa-solid fa-user-check"></i></div>
+    </section>
+
+    <section class="customer-auth-card" id="customer-auth-card">
+      <div class="customer-auth-intro">
+        <span class="customer-eyebrow">MINHA CONTA</span>
+        <h2 id="auth-title">Entre na sua conta</h2>
+        <p id="auth-description">Use seu e-mail e senha para acessar seus pedidos e informações.</p>
+      </div>
+      <div class="customer-auth-tabs" role="tablist" aria-label="Acesso à conta">
+        <button class="is-active" type="button" data-auth-tab="login" role="tab" aria-selected="true">Entrar</button>
+        <button type="button" data-auth-tab="signup" role="tab" aria-selected="false">Criar conta</button>
+      </div>
+      <form id="customer-login-form" class="customer-form">
+        <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="voce@email.com"></label>
+        <label>Senha<input type="password" name="password" autocomplete="current-password" required minlength="8" placeholder="Sua senha"></label>
+        <button class="customer-primary-button" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Entrar</button>
+        <button class="customer-text-button" type="button" id="forgot-password">Esqueci minha senha</button>
+      </form>
+      <form id="customer-signup-form" class="customer-form" hidden>
+        <label>Nome completo<input type="text" name="full_name" autocomplete="name" required minlength="2" maxlength="120" placeholder="Seu nome"></label>
+        <label>Telefone<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required minlength="10" maxlength="16" placeholder="(00) 00000-0000"></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" required maxlength="254" placeholder="voce@email.com"></label>
+        <label>Senha<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo de 8 caracteres"></label>
+        <button class="customer-primary-button" type="submit"><i class="fa-solid fa-user-plus"></i> Criar minha conta</button>
+        <p class="customer-form-hint">Você receberá um e-mail para confirmar seu cadastro antes de acessar a área do cliente.</p>
+      </form>
+      <form id="customer-recovery-form" class="customer-form" hidden>
+        <label>Nova senha<input type="password" name="password" autocomplete="new-password" required minlength="8" placeholder="Mínimo de 8 caracteres"></label>
+        <label>Confirmar nova senha<input type="password" name="password_confirm" autocomplete="new-password" required minlength="8" placeholder="Digite a senha novamente"></label>
+        <button class="customer-primary-button" type="submit"><i class="fa-solid fa-lock"></i> Atualizar senha</button>
+      </form>
+      <p class="customer-feedback" id="customer-auth-feedback" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="customer-dashboard" id="customer-dashboard" hidden>
+      <div class="customer-dashboard-heading">
+        <div>
+          <span class="customer-eyebrow">PAINEL DO CLIENTE</span>
+          <h2>Bem-vindo(a), <span id="customer-first-name">cliente</span>!</h2>
+          <p>Gerencie sua conta e acompanhe suas compras em um só lugar.</p>
+        </div>
+        <button class="customer-logout-button" type="button" id="customer-logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
+      </div>
+
+      <nav class="customer-tabs" aria-label="Seções da conta">
+        <button class="is-active" type="button" data-section="orders"><i class="fa-solid fa-box-open"></i> Pedidos</button>
+        <button type="button" data-section="profile"><i class="fa-solid fa-user"></i> Meu perfil</button>
+        <button type="button" data-section="addresses"><i class="fa-solid fa-location-dot"></i> Endereços</button>
+        <button type="button" data-section="favorites"><i class="fa-solid fa-heart"></i> Favoritos</button>
+      </nav>
+
+      <section class="customer-panel is-active" data-panel="orders">
+        <div class="customer-panel-heading"><div><h3>Histórico de pedidos</h3><p>Acompanhe o andamento e consulte suas compras anteriores.</p></div><span class="customer-count" id="orders-count">0 pedidos</span></div>
+        <div class="customer-order-list" id="customer-orders"><div class="customer-loading">Carregando seus pedidos...</div></div>
+      </section>
+
+      <section class="customer-panel" data-panel="profile" hidden>
+        <div class="customer-panel-heading"><div><h3>Meus dados</h3><p>Mantenha suas informações de contato atualizadas.</p></div></div>
+        <form id="customer-profile-form" class="customer-form customer-profile-form">
+          <label>Nome completo<input type="text" name="full_name" required minlength="2" maxlength="120"></label>
+          <label>E-mail<input type="email" name="email" readonly disabled></label>
+          <label>Telefone<input type="tel" name="phone" inputmode="tel" maxlength="16" placeholder="(00) 00000-0000"></label>
+          <button class="customer-primary-button" type="submit"><i class="fa-solid fa-floppy-disk"></i> Salvar alterações</button>
+        </form>
+        <p class="customer-feedback" id="profile-feedback" role="status"></p>
+      </section>
+
+      <section class="customer-panel" data-panel="addresses" hidden>
+        <div class="customer-panel-heading"><div><h3>Meus endereços</h3><p>Salve endereços para facilitar suas próximas compras.</p></div></div>
+        <form id="customer-address-form" class="customer-form customer-address-form">
+          <label>Identificação<input name="label" maxlength="40" placeholder="Casa, trabalho..."></label>
+          <label>Nome de quem recebe<input name="recipient" required maxlength="120"></label>
+          <label>CEP<input name="postal_code" inputmode="numeric" maxlength="9" placeholder="00000-000"></label>
+          <label>Rua / avenida<input name="street" required maxlength="160"></label>
+          <label>Número<input name="number" required maxlength="20"></label>
+          <label>Complemento<input name="complement" maxlength="100"></label>
+          <label>Bairro<input name="neighborhood" required maxlength="100"></label>
+          <label>Cidade<input name="city" required maxlength="100"></label>
+          <label>Estado<input name="state" maxlength="2" placeholder="SP"></label>
+          <label class="customer-check-label"><input type="checkbox" name="is_default"> Definir como endereço principal</label>
+          <button class="customer-primary-button" type="submit"><i class="fa-solid fa-plus"></i> Adicionar endereço</button>
+        </form>
+        <div class="customer-address-list" id="customer-addresses"></div>
+        <p class="customer-feedback" id="address-feedback" role="status"></p>
+      </section>
+
+      <section class="customer-panel" data-panel="favorites" hidden>
+        <div class="customer-panel-heading"><div><h3>Produtos favoritos</h3><p>Seus produtos salvos para encontrar mais rápido na próxima compra.</p></div></div>
+        <div class="customer-favorite-list" id="customer-favorites"><div class="customer-empty">Você ainda não salvou produtos favoritos. Use o coração nos produtos da loja.</div></div>
+        <p class="customer-feedback" id="favorites-feedback" role="status"></p>
+      </section>
+    </section>
+
+    <div class="customer-security-note"><i class="fa-solid fa-shield-halved"></i><span>Seus pedidos, endereços e favoritos são privados e ficam disponíveis somente na sua conta.</span></div>
+  </main>
+
+  <footer class="customer-footer"><a href="./index.html">Mercado Jesi</a> <span>·</span> Qualidade, economia e praticidade.</footer>
+  <script src="./assets/js/phone-mask.js" defer></script>
+  <script src="./assets/js/cep-mask.js" defer></script>
+  <script type="module" src="./assets/js/customer-account.js"></script>
+</body>
+</html>
