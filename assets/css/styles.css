@@ -464,10 +464,11 @@ body {
     gap: 8px;
 }
 
-.site-footer .brand {
-    justify-content: center;
-    color: #fff;
-    margin-bottom: 5px;
+.site-footer .brand img {
+    width: 90px;
+    max-width: 90px;
+    height: auto;
+    object-fit: contain;
 }
 
 .site-footer .brand small {
