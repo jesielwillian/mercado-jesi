@@ -19,7 +19,8 @@
 </head>
 
 <body>
-  <div class="top-strip">Frete grátis acima de R$ 100,00 <span aria-hidden="true">•</span> Ofertas especiais todos os dias!</div>
+  <div class="top-strip">Frete grátis acima de R$ 100,00 <span aria-hidden="true">•</span> Ofertas especiais todos os
+    dias!</div>
   <!-- Seção: cabeçalho e navegação -->
   <header class="site-header">
     <a class="brand" href="./index.html" aria-label="Mercado Jesi - início">
@@ -33,7 +34,8 @@
       <a href="#categorias">Categorias</a>
       <a href="#produtos">Produtos</a>
       <a href="#contato">Contato</a>
-      <a class="tracking-header-link" href="./rastreamento.html"><i class="fa-solid fa-box" aria-hidden="true"></i><span>Meus pedidos</span></a>
+      <a class="tracking-header-link" href="./rastreamento.html"><i class="fa-solid fa-box"
+          aria-hidden="true"></i><span>Meus pedidos</span></a>
       <button class="cart-button" id="cart-button">Sacola <span id="cart-count">0</span></button>
     </nav>
   </header>
@@ -42,7 +44,9 @@
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow">MERCADO JESI • ECONOMIA PERTO DE VOCÊ</span>
-        <h1 class="hero-typewriter"><span class="hero-typewriter-text" aria-label="Sua compra do dia a dia, muito mais fácil."></span><span class="typewriter-caret" aria-hidden="true"></span></h1>
+        <h1 class="hero-typewriter"><span class="hero-typewriter-text"
+            aria-label="Sua compra do dia a dia, muito mais fácil."></span><span class="typewriter-caret"
+            aria-hidden="true"></span></h1>
         <p>Encontre seus produtos favoritos com praticidade, qualidade e aquele atendimento de mercado de bairro.</p>
         <a class="primary-button" href="#produtos">Ver produtos <span><i class="fa-solid fa-arrow-right"
               aria-hidden="true"></i></span></a>
@@ -86,14 +90,16 @@
         <div class="products-heading-actions">
           <span class="result-count" id="result-count">Carregando catálogo...</span>
           <div class="products-carousel-nav" aria-label="Navegação dos produtos">
-            <button type="button" id="products-prev" class="products-nav-button" aria-label="Produtos anteriores" disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-            <button type="button" id="products-next" class="products-nav-button" aria-label="Próximos produtos" disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            <button type="button" id="products-prev" class="products-nav-button" aria-label="Produtos anteriores"
+              disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" id="products-next" class="products-nav-button" aria-label="Próximos produtos"
+              disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
           </div>
         </div>
       </div>
       <div class="product-carousel" id="product-carousel">
         <div class="product-grid" id="product-grid">
-        <div class="loading">Carregando produtos...</div>
+          <div class="loading">Carregando produtos...</div>
         </div>
       </div>
     </section>
@@ -143,9 +149,15 @@
   </button>
 
   <footer class="site-footer">
-    <p>Qualidade, economia e praticidade no seu dia a dia.</p><small>© <span id="year"></span> Mercado Jesi. Todos os
-      direitos reservados.</small>
+    <img src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi" class="footer-logo">
+
+    <p>Qualidade, economia e praticidade no seu dia a dia.</p>
+
+    <small>
+      © <span id="year"></span> Mercado Jesi. Todos os direitos reservados.
+    </small>
   </footer>
+
   <!-- Seção: sacola de compras e resumo do pedido -->
   <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
     <div class="cart-head">
@@ -174,7 +186,7 @@
   <script type="module" src="./assets/js/labels-inert.js"></script>
   <script type="module" src="./assets/js/contact.js"></script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("PWA indisponível:", error)));</script>
-<script type="module" src="./assets/js/date-calendar-icons.js"></script>
+  <script type="module" src="./assets/js/date-calendar-icons.js"></script>
 </body>
 
 </html>
