@@ -19,8 +19,6 @@ const grid = document.querySelector("#product-grid"),
   cartItems = document.querySelector("#cart-items"),
   CART_STORAGE_KEY = "mercado-jesi:cart:v1";
 let products = [],
-  productsLoaded = false,
-  currentSearchQuery = "",
   currentProductItems = [],
   currentProductPage = 0,
   cart = restoreCart(),
@@ -239,25 +237,6 @@ function renderCart() {
     cart.reduce((sum, item) => sum + item.qty * item.price, 0),
   );
 }
-function normalizeProductSearch(value) {
-  return String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\\u0300-\\u036f]/g, "")
-    .toLocaleLowerCase("pt-BR")
-    .trim();
-}
-function getFilteredProducts() {
-  if (!currentSearchQuery) return products;
-  return products.filter((product) =>
-    normalizeProductSearch(
-      `${product.name || ""} ${product.category_name || ""}`,
-    ).includes(currentSearchQuery),
-  );
-}
-function renderFilteredProducts() {
-  currentProductPage = 0;
-  renderProducts(getFilteredProducts());
-}
 function renderProducts(items) {
   currentProductItems = Array.isArray(items) ? items : [];
   const pageSize = 8;
@@ -270,17 +249,7 @@ function renderProducts(items) {
     : "0 produto(s)";
 
   if (!currentProductItems.length) {
-    if (currentSearchQuery) {
-      grid.innerHTML = `<div class="product-search-empty" role="status" aria-live="polite">
-        <span class="product-search-empty-icon"><i class="fa-solid fa-box-open" aria-hidden="true"></i></span>
-        <h3>Produto não encontrado</h3>
-        <p>Não encontramos nenhum produto para <strong>“${escapeHtml(searchInput.value.trim())}”</strong>.</p>
-        <small>Confira a escrita ou tente pesquisar por outro nome.</small>
-      </div>`;
-      count.textContent = "0 resultados";
-    } else {
-      grid.innerHTML = '<div class="loading">Nenhum produto encontrado nesta categoria.</div>';
-    }
+    grid.innerHTML = '<div class="loading">Nenhum produto encontrado.</div>';
     updateProductsNavigation();
     return;
   }
@@ -329,8 +298,7 @@ async function loadProducts() {
             category_name: product.category_name || "Mercado",
           })),
       );
-      productsLoaded = true;
-      renderFilteredProducts();
+      renderProducts(products);
       if (!products.length) {
         grid.innerHTML =
           '<div class="loading">Os produtos cadastrados no painel aparecerão aqui. Acesse o painel administrativo para adicionar o primeiro produto.</div>';
@@ -343,38 +311,28 @@ async function loadProducts() {
     }
     return;
   }
-  try {
-    const { data, error } = await supabase
-      .from("storefront_products")
-      .select("id,name,price,unit,image_path,category_name,available")
-      .order("name");
-
-    if (error) throw error;
-
-    products = await Promise.all(
-      (data || []).map(async (product) => {
-        const sourceUrl = product.image_path
-          ? supabase.storage
-              .from("product-images")
-              .getPublicUrl(product.image_path).data.publicUrl + "?v=3"
-          : "";
-        return { ...product, image_url: await cleanRemoteImageUrl(sourceUrl) };
-      }),
-    );
-
-    productsLoaded = true;
-    renderFilteredProducts();
-    if (!products.length) {
-      grid.innerHTML =
-        '<div class="loading">Nenhum produto ativo foi encontrado. Confira se os produtos estão ativos no painel administrativo.</div>';
-      count.textContent = "Catálogo vazio";
-    }
-  } catch (error) {
-    console.error("[Mercado Jesi] Erro ao carregar catálogo:", error);
-    const detail = String(error?.message || error?.details || error?.hint || "Falha de conexão com o catálogo").slice(0, 220);
-    grid.innerHTML = `<div class="loading">Não foi possível carregar os produtos.<br><small>Detalhe: ${escapeHtml(detail)}</small><br><small>Confira a conexão com o Supabase e se as migrations do catálogo foram aplicadas.</small></div>`;
+  const { data, error } = await supabase
+    .from("storefront_products")
+    .select("id,name,price,unit,image_path,category_name,available")
+    .order("name");
+  if (error) {
+    grid.innerHTML =
+      '<div class="loading">Falha ao carregar catálogo. Verifique a migration e as políticas RLS.</div>';
     count.textContent = "Erro ao carregar";
+    console.error(error);
+    return;
   }
+  products = await Promise.all(
+    (data || []).map(async (product) => {
+      const sourceUrl = product.image_path
+        ? supabase.storage
+            .from("product-images")
+            .getPublicUrl(product.image_path).data.publicUrl + "?v=2"
+        : "";
+      return { ...product, image_url: await cleanRemoteImageUrl(sourceUrl) };
+    }),
+  );
+  renderProducts(products);
 }
 grid.addEventListener("click", (event) => {
   const button = event.target.closest("[data-add]");
@@ -392,19 +350,17 @@ grid.addEventListener("click", (event) => {
   renderCart();
   notify(`${p.name} adicionado à sacola.`);
 });
-searchForm.addEventListener("submit", (event) => event.preventDefault());
-searchInput.addEventListener("input", () => {
-  currentSearchQuery = normalizeProductSearch(searchInput.value);
-  document
-    .querySelectorAll(".category-card")
-    .forEach((el) => el.classList.remove("active"));
-
-  // A pesquisa é aplicada automaticamente enquanto o usuário digita.
-  if (!productsLoaded) {
-    count.textContent = "Carregando catálogo...";
-    return;
-  }
-  renderFilteredProducts();
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  currentProductPage = 0;
+  const q = searchInput.value.trim().toLocaleLowerCase("pt-BR");
+  renderProducts(
+    products.filter((p) =>
+      `${p.name} ${p.category_name || ""}`
+        .toLocaleLowerCase("pt-BR")
+        .includes(q),
+    ),
+  );
 });
 productsPrev.addEventListener("click", () => moveProducts(-1));
 productsNext.addEventListener("click", () => moveProducts(1));
@@ -412,8 +368,6 @@ document.querySelector("#category-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;
   currentProductPage = 0;
-  currentSearchQuery = "";
-  searchInput.value = "";
   document
     .querySelectorAll(".category-card")
     .forEach((el) => el.classList.toggle("active", el === button));

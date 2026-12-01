@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#176b43">
   <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/webp" href="./assets/imagens/favicon.png">
-  <link rel="apple-touch-icon" href="./assets/imagens/favicon.png">
+  <link rel="icon" type="image/webp" href="./assets/imagens/favicon.webp">
+  <link rel="apple-touch-icon" href="./assets/imagens/favicon.webp">
   <meta name="description" content="Mercado Jesi: qualidade, economia e praticidade pertinho de você.">
   <title>Mercado Jesi | Tudo pertinho de você</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,7 +15,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
     crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261130-2">
+  <link rel="stylesheet" href="./assets/css/styles.css?v=20261130-1">
 </head>
 
 <body>
@@ -27,6 +27,7 @@
     </a>
     <form class="search" id="search-form" role="search">
       <input id="search-input" type="search" placeholder="O que você está procurando?" aria-label="Buscar produtos">
+      <button aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
     </form>
     <nav class="header-actions" aria-label="Ações">
       <a href="#categorias">Categorias</a>
@@ -41,14 +42,14 @@
     <section class="hero">
       <div class="hero-copy">
         <span class="eyebrow">MERCADO JESI • ECONOMIA PERTO DE VOCÊ</span>
-        <h1 class="hero-typewriter" aria-label="Sua compra do dia a dia, muito mais fácil."><span class="hero-typewriter-text">Sua compra do dia a dia, <em>muito mais fácil.</em></span><span class="hero-typewriter-cursor" aria-hidden="true"></span></h1>
+        <h1>Sua compra do dia a dia, <em>muito mais fácil.</em></h1>
         <p>Encontre seus produtos favoritos com praticidade, qualidade e aquele atendimento de mercado de bairro.</p>
         <a class="primary-button" href="#produtos">Ver produtos <span><i class="fa-solid fa-arrow-right"
               aria-hidden="true"></i></span></a>
         <div class="trust-row"><span>✓ Produtos selecionados</span><span>✓ Atendimento próximo</span></div>
       </div>
       <div class="hero-art">
-        <img src="assets/imagens/imagem-hero.webp" alt="Carrinho cheio de produtos do Mercado Jesi">
+        <img src="assets/imagens/imagem-home.webp" alt="Carrinho cheio de produtos do Mercado Jesi">
       </div>
     </section>
 
@@ -168,9 +169,7 @@
   <script type="module" src="./assets/js/phone-mask.js"></script>
   <script type="module" src="./assets/js/currency-mask.js"></script>
   <script type="module" src="./assets/js/home-selects.js"></script>
-  <script src="./assets/js/header-scroll.js?v=20261130-1" defer></script>
-  <script type="module" src="./assets/js/app.js?v=20261130-2"></script>
-  <script src="./assets/js/hero-typewriter.js" defer></script>
+  <script type="module" src="./assets/js/app.js"></script>
   <script type="module" src="./assets/js/labels-inert.js"></script>
   <script type="module" src="./assets/js/contact.js"></script>
   <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("PWA indisponível:", error)));</script>
