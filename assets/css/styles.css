@@ -472,9 +472,9 @@ body {
 }
 
 .site-footer .brand img {
-    width: 70px;
-    height: 70px;
-    max-width: 70px;
+    width: 70px !important;
+    height: 70px !important;
+    max-width: 70px !important;
     object-fit: contain;
     display: block;
 }
