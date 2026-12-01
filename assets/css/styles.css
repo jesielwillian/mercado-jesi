@@ -2384,7 +2384,8 @@ html body #back-to-top.back-to-top {
     }
 
     .product-grid {
-        grid-template-columns: minmax(1fr);
+        display: grid;
+        grid-template-columns: 1fr;
     }
 
     .product-card,
