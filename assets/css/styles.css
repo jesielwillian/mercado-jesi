@@ -157,7 +157,7 @@ body {
 }
 
 .hero {
-    margin: 28px auto 0;
+    margin: 60px auto 0;
     width: min(1180px, 90%);
     min-height: 390px;
     border-radius: 28px;
@@ -165,7 +165,7 @@ body {
     display: grid;
     grid-template-columns: 1.1fr .9fr;
     overflow: hidden;
-    padding: 58px 7%;
+    padding: 58px 5%;
     position: relative
 }
 
@@ -247,18 +247,6 @@ body {
     border-radius: 0;
     animation: float 5s ease-in-out infinite;
     will-change: transform;
-}
-
-@keyframes float {
-
-    0%,
-    100% {
-        transform: translateY(0);
-    }
-
-    50% {
-        transform: translateY(-8px);
-    }
 }
 
 .sun {
@@ -2216,7 +2204,7 @@ html body #back-to-top.back-to-top {
         width: 100%;
         max-width: none;
         margin: 16px 0 0;
-        padding: 28px 22px 24px;
+        padding: 28px 22px 35px;
         grid-template-columns: minmax(0, 1fr);
         gap: 12px;
         border-radius: 28px;
@@ -3033,11 +3021,6 @@ button.primary:hover,
 .hero-typewriter-text {
   display: inline;
 }
-
-/* Mantém a quebra manual após o primeiro 'dia'; destaque inline. */
-.hero-typewriter-text em {
-  display: inline;
-}
 .hero-typewriter-cursor {
   display: inline-block;
   width: 2px;
@@ -3050,4 +3033,10 @@ button.primary:hover,
 @keyframes hero-cursor-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .hero-typewriter-cursor { animation: none; }
+}
+
+/* Mantém o destaque original de "muito mais fácil." no efeito typewriter */
+.hero-typewriter-text em {
+  color: var(--green);
+  font-style: normal;
 }
