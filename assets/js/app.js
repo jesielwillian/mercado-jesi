@@ -212,7 +212,7 @@ function renderProducts(items) {
     }
     grid.classList.remove("products-slide-next", "products-slide-prev");
     grid.innerHTML = visibleItems
-        .map((p) => `<article class="product-card"><div class="product-image">${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">` : '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>'}</div><div class="product-info"><span class="product-category">${escapeHtml(p.category_name || "Mercado")}</span><h3>${escapeHtml(p.name)}</h3><div class="product-bottom"><span class="price">${money(p.price)} <small class="unit">/${escapeHtml(displayUnit(p.unit))}</small></span><button class="add-button" data-add="${escapeHtml(p.id)}" ${p.available === false ? "disabled" : ""}>Adicionar <span class="add-button-plus" aria-hidden="true">+</span></button></div></div></article>`)
+        .map((p) => `<article class="product-card"><div class="product-image">${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">` : '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>'}<button class="product-favorite-button" type="button" data-favorite="${escapeHtml(p.id)}" aria-label="Salvar ${escapeHtml(p.name)} nos favoritos" title="Salvar nos favoritos"><i class="fa-regular fa-heart" aria-hidden="true"></i></button></div><div class="product-info"><span class="product-category">${escapeHtml(p.category_name || "Mercado")}</span><h3>${escapeHtml(p.name)}</h3><div class="product-bottom"><span class="price">${money(p.price)} <small class="unit">/${escapeHtml(displayUnit(p.unit))}</small></span><button class="add-button" data-add="${escapeHtml(p.id)}" ${p.available === false ? "disabled" : ""}>Adicionar <span class="add-button-plus" aria-hidden="true">+</span></button></div></div></article>`)
         .join("");
     updateProductsNavigation();
 }
@@ -284,7 +284,41 @@ async function loadProducts() {
     }));
     renderProducts(products);
 }
-grid.addEventListener("click", (event) => {
+grid.addEventListener("click", async (event) => {
+    const favoriteButton = event.target.closest("[data-favorite]");
+    if (favoriteButton) {
+        if (!isSupabaseConfigured || !supabase) {
+            notify("Favoritos indisponíveis no momento.");
+            return;
+        }
+        const { data: authData, error: authError } = await supabase.auth.getUser();
+        if (authError || !authData.user) {
+            notify("Entre na sua conta para salvar favoritos.");
+            window.location.href = "./cliente.html";
+            return;
+        }
+        favoriteButton.disabled = true;
+        try {
+            const { error: linkError } = await supabase.rpc("link_my_customer_account");
+            if (linkError) throw linkError;
+            const { data: customer, error: customerError } = await supabase
+                .from("customers").select("id").eq("profile_id", authData.user.id).single();
+            if (customerError) throw customerError;
+            const { error: favoriteError } = await supabase.from("customer_favorites").insert({
+                customer_id: customer.id,
+                product_id: favoriteButton.dataset.favorite,
+            });
+            if (favoriteError && favoriteError.code !== "23505") throw favoriteError;
+            favoriteButton.classList.add("is-favorite");
+            favoriteButton.innerHTML = '<i class="fa-solid fa-heart" aria-hidden="true"></i>';
+            notify(favoriteError ? "Este produto já está nos seus favoritos." : "Produto salvo nos favoritos.");
+        } catch (error) {
+            notify(error.message || "Não foi possível salvar o favorito.");
+        } finally {
+            favoriteButton.disabled = false;
+        }
+        return;
+    }
     const button = event.target.closest("[data-add]");
     if (!button)
         return;

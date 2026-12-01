@@ -192,17 +192,6 @@ Os estilos estão separados por contexto:
 
 As regras responsivas seguem intervalos complementares para desktop, tablet e mobile. Os seletores permanecem em ordem de cascata para preservar a especificidade e o comportamento existente; as propriedades de cada bloco CSS estão organizadas alfabeticamente. Regras com responsabilidades diferentes não devem ser fundidas apenas por compartilharem um breakpoint, pois isso pode alterar a cascata.
 
-## Área do cliente
-
-A loja inclui a página `cliente.html`, com cadastro, login, recuperação de senha e histórico privado de pedidos. O acesso usa Supabase Auth; o vínculo com compras anteriores ocorre somente após confirmação do e-mail cadastrado no pedido. O checkout continua disponível sem exigir login.
-
-Antes de publicar a área do cliente:
-
-1. Aplique a migration `supabase/migrations/0038_customer_account_area.sql` no Supabase.
-2. Em Authentication → URL Configuration, inclua a URL pública de `cliente.html` nas Redirect URLs para confirmação e recuperação de senha.
-3. Mantenha a confirmação de e-mail habilitada para impedir vínculo de pedidos por endereço não verificado.
-4. Faça um teste com uma conta de cliente e confirme que ela só visualiza pedidos vinculados ao próprio usuário.
-
 ## Implantação
 
 O arquivo `vercel.json` contém as configurações de rotas e cabeçalhos da aplicação. Para publicar:
@@ -228,3 +217,18 @@ O arquivo `vercel.json` contém as configurações de rotas e cabeçalhos da apl
 ---
 
 **Mercado Jesi** — uma base integrada para a experiência de compra e a gestão diária da loja.
+
+
+### Área do cliente
+
+A página `cliente.html` oferece cadastro e login por e-mail, recuperação de senha, perfil, endereços, favoritos e histórico de pedidos. O acesso aos dados é protegido pelas políticas RLS e pelas funções SQL da área do cliente.
+
+Antes de publicar a funcionalidade:
+
+1. Aplique, em ordem, `supabase/migrations/0038_customer_account_area.sql` e `supabase/migrations/0039_customer_profile_favorites.sql`, caso ainda estejam pendentes.
+2. Em Supabase → Authentication → URL Configuration, adicione a URL pública de `cliente.html` às Redirect URLs.
+3. Mantenha a confirmação de e-mail habilitada. A conta só pode vincular pedidos depois que o e-mail for confirmado.
+4. Teste cadastro, confirmação de e-mail, login, recuperação de senha, edição do perfil, endereços, favoritos e histórico de pedidos.
+5. Confirme que cada conta visualiza somente os próprios pedidos, endereços e favoritos. O checkout da loja continua disponível sem exigir login.
+
+A loja inclui um atalho “Minha conta” no cabeçalho e um botão de coração nos cards de produto para salvar favoritos. A opção “Comprar novamente” recupera os itens ainda disponíveis para a sacola.

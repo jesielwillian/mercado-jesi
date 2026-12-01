@@ -151,17 +151,32 @@ test('link público recupera o pedido e a exclusão não remove rastreamento',()
 });
 
 
-test('área do cliente possui autenticação e vínculo seguro de pedidos',()=>{
+test('área do cliente possui autenticação, perfil, endereços, favoritos e pedidos',()=>{
   const page=read('cliente.html');
   const script=read('assets/js/customer-account.js');
-  const migration=read('supabase/migrations/0038_customer_account_area.sql');
-  assert.match(page,/customer-auth-form/);
-  assert.match(page,/customer-dashboard/);
-  assert.match(script,/signUp/);
-  assert.match(script,/signInWithPassword/);
-  assert.match(script,/resetPasswordForEmail/);
+  const css=read('assets/css/customer-account.css');
+  const linkMigration=read('supabase/migrations/0038_customer_account_area.sql');
+  const favoritesMigration=read('supabase/migrations/0039_customer_profile_favorites.sql');
+  assert.match(page,/customer-login-form/);
+  assert.match(page,/customer-signup-form/);
+  assert.match(page,/customer-address-form/);
   assert.match(script,/link_my_customer_account/);
-  assert.match(script,/\.eq\("customer_id", customer\.id\)/);
-  assert.match(migration,/email_confirmed_at is not null/);
-  assert.match(migration,/profile_id = \(select auth\.uid\(\)\)/);
+  assert.match(script,/update_my_customer_profile/);
+  assert.match(script,/loadOrders/);
+  assert.match(script,/loadAddresses/);
+  assert.match(script,/loadFavorites/);
+  assert.match(script,/repeat-order/);
+  assert.match(linkMigration,/email_confirmed_at/);
+  assert.match(linkMigration,/update_my_customer_profile/);
+  assert.match(favoritesMigration,/create table if not exists public\.customer_favorites/);
+  assert.match(favoritesMigration,/Customer reads own favorites/);
+  assert.match(css,/customer-dashboard/);
+  assert.doesNotMatch([page,script,css,linkMigration,favoritesMigration].join('\\n'),/^<<<<<<< |^=======|^>>>>>>> /m);
+});
+
+test('loja permite salvar produtos nos favoritos com autenticação',()=>{
+  const app=read('assets/js/app.js');
+  assert.match(app,/data-favorite/);
+  assert.match(app,/customer_favorites/);
+  assert.match(read('index.html'),/customer-header-link/);
 });

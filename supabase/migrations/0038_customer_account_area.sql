@@ -1,25 +1,5 @@
--- Área do cliente: vínculo por e-mail confirmado e leitura restrita ao titular.
-create or replace function public.handle_new_user()
-returns trigger
-language plpgsql
-security definer
-set search_path = ''
-as $$
-begin
-  insert into public.profiles (id, full_name, phone, role)
-  values (
-    new.id,
-    coalesce(new.raw_user_meta_data ->> 'full_name', ''),
-    nullif(new.raw_user_meta_data ->> 'phone', ''),
-    'customer'
-  )
-  on conflict (id) do update
-    set full_name = excluded.full_name,
-        phone = coalesce(excluded.phone, public.profiles.phone);
-  return new;
-end;
-$$;
-
+-- Mercado Jesi | Área do cliente
+-- Vincula contas autenticadas somente após confirmação do e-mail.
 create or replace function public.link_my_customer_account()
 returns jsonb
 language plpgsql
@@ -30,6 +10,8 @@ declare
   v_user_id uuid := auth.uid();
   v_email text;
   v_confirmed_at timestamptz;
+  v_name text;
+  v_phone text;
   v_matches integer;
   v_customer_id uuid;
 begin
@@ -39,11 +21,19 @@ begin
 
   select lower(trim(u.email)), u.email_confirmed_at
     into v_email, v_confirmed_at
-    from auth.users u where u.id = v_user_id;
+    from auth.users u
+   where u.id = v_user_id;
 
   if v_email is null or v_confirmed_at is null then
-    raise exception 'Confirme seu e-mail para acessar sua conta.' using errcode = '42501';
+    raise exception 'Confirme seu e-mail antes de acessar sua conta.' using errcode = '42501';
   end if;
+
+  select coalesce(nullif(trim(p.full_name), ''), split_part(v_email, '@', 1)),
+         coalesce(p.phone, nullif(regexp_replace(coalesce(u.raw_user_meta_data ->> 'phone', ''), '[^0-9]', '', 'g'), ''))
+    into v_name, v_phone
+    from public.profiles p
+    join auth.users u on u.id = p.id
+   where p.id = v_user_id;
 
   select count(*), min(c.id::text)::uuid
     into v_matches, v_customer_id
@@ -52,78 +42,75 @@ begin
      and (c.profile_id is null or c.profile_id = v_user_id);
 
   if v_matches > 1 then
-    raise exception 'Encontramos cadastros duplicados com este e-mail. Entre em contato com o Mercado Jesi.';
-  end if;
-
-  if v_matches = 1 then
+    raise exception 'Encontramos mais de um cadastro com este e-mail. Entre em contato com o Mercado Jesi para conferir seu cadastro.';
+  elsif v_matches = 0 then
+    insert into public.customers(profile_id, full_name, email, phone)
+    values(v_user_id, v_name, v_email, v_phone)
+    returning id into v_customer_id;
+  else
     update public.customers
        set profile_id = v_user_id
      where id = v_customer_id
        and (profile_id is null or profile_id = v_user_id);
-    return jsonb_build_object('linked', true);
   end if;
 
-  return jsonb_build_object('linked', false);
+  return jsonb_build_object('linked', true, 'customer_id', v_customer_id);
 end;
 $$;
 
 revoke all on function public.link_my_customer_account() from public, anon;
 grant execute on function public.link_my_customer_account() to authenticated;
 
-create or replace function public.link_customer_to_verified_auth_email()
-returns trigger
+-- Atualização restrita ao próprio perfil; o navegador não escolhe o profile_id.
+create or replace function public.update_my_customer_profile(
+  p_full_name text,
+  p_phone text
+)
+returns jsonb
 language plpgsql
 security definer
 set search_path = ''
 as $$
 declare
-  v_profile_id uuid;
+  v_user_id uuid := auth.uid();
+  v_name text := trim(coalesce(p_full_name, ''));
+  v_phone text := regexp_replace(coalesce(p_phone, ''), '[^0-9]', '', 'g');
+  v_customer_id uuid;
 begin
-  if new.profile_id is not null then
-    return new;
+  if v_user_id is null then
+    raise exception 'Faça login para continuar.' using errcode = '28000';
+  end if;
+  if length(v_name) < 2 then
+    raise exception 'Informe seu nome completo.' using errcode = '22023';
+  end if;
+  if v_phone <> '' and length(v_phone) not between 10 and 13 then
+    raise exception 'Informe um telefone válido com DDD.' using errcode = '22023';
   end if;
 
-  if nullif(lower(trim(coalesce(new.email, ''))), '') is not null then
-    select u.id into v_profile_id
-      from auth.users u
-     where lower(trim(u.email)) = lower(trim(new.email))
-       and u.email_confirmed_at is not null
-     order by u.created_at
-     limit 1;
+  update public.profiles
+     set full_name = v_name,
+         phone = nullif(v_phone, ''),
+         updated_at = now()
+   where id = v_user_id
+     and role = 'customer';
 
-    if v_profile_id is not null then
-      new.profile_id := v_profile_id;
-    end if;
+  if not found then
+    raise exception 'Perfil de cliente não encontrado.' using errcode = '42501';
   end if;
-  return new;
+
+  update public.customers
+     set full_name = v_name,
+         phone = nullif(v_phone, '')
+   where profile_id = v_user_id
+   returning id into v_customer_id;
+
+  if v_customer_id is null then
+    raise exception 'Cadastro de cliente não vinculado. Saia e entre novamente.' using errcode = 'P0002';
+  end if;
+
+  return jsonb_build_object('customer_id', v_customer_id);
 end;
 $$;
 
-revoke all on function public.link_customer_to_verified_auth_email() from public, anon, authenticated;
-drop trigger if exists customers_link_verified_email on public.customers;
-create trigger customers_link_verified_email
-before insert or update of email on public.customers
-for each row execute function public.link_customer_to_verified_auth_email();
-
--- Reforça que somente o próprio cliente autenticado consulte seus dados.
-drop policy if exists "Customer reads own customer record" on public.customers;
-create policy "Customer reads own customer record" on public.customers
-for select to authenticated
-using (profile_id = (select auth.uid()));
-
-drop policy if exists "Customer reads own orders" on public.orders;
-create policy "Customer reads own orders" on public.orders
-for select to authenticated
-using (exists (
-  select 1 from public.customers c
-   where c.id = customer_id and c.profile_id = (select auth.uid())
-));
-
-drop policy if exists "Customer reads own order items" on public.order_items;
-create policy "Customer reads own order items" on public.order_items
-for select to authenticated
-using (exists (
-  select 1 from public.orders o
-  join public.customers c on c.id = o.customer_id
-  where o.id = order_id and c.profile_id = (select auth.uid())
-));
+revoke all on function public.update_my_customer_profile(text, text) from public, anon;
+grant execute on function public.update_my_customer_profile(text, text) to authenticated;
