@@ -681,8 +681,7 @@ body {
     }
 
     .result-count {
-        flex-wrap: nowrap;
-        max-width: 110px;
+        white-space: nowrap;
         text-align: right;
     }
 }
@@ -2417,7 +2416,7 @@ html body #back-to-top.back-to-top {
     }
 
     .result-count {
-        flex-wrap: nowrap;
+        white-space: nowrap;
     }
 
     .site-footer {
