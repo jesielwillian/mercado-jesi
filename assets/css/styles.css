@@ -674,7 +674,8 @@ body {
 
     .result-count {
         max-width: 110px;
-        text-align: right
+        text-align: right;
+        white-space: nowrap;
     }
 }
 
