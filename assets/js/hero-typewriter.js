@@ -2,19 +2,53 @@
   const heading = document.querySelector('.hero-typewriter');
   const textElement = heading?.querySelector('.hero-typewriter-text');
   if (!heading || !textElement) return;
+
   const fullText = 'Sua compra do dia a dia, muito mais fácil.';
+  const emphasizedText = 'muito mais fácil.';
+  const emphasizedStart = fullText.indexOf(emphasizedText);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reducedMotion) return;
+
+  if (reducedMotion) {
+    textElement.innerHTML = 'Sua compra do dia a dia, <em>muito mais fácil.</em>';
+    return;
+  }
+
   let index = 0;
-  textElement.textContent = '';
-  const type = () => {
-    if (index >= fullText.length) {
-      // Mantém a frase completa após a digitação.
-      return;
+  let deleting = false;
+
+  const render = (value) => {
+    const regular = value.slice(0, Math.min(value.length, emphasizedStart));
+    const emphasized = value.slice(emphasizedStart);
+    textElement.textContent = regular;
+    if (emphasized) {
+      const em = document.createElement('em');
+      em.textContent = emphasized;
+      textElement.appendChild(em);
     }
-    const char = fullText[index++];
-    textElement.textContent += char;
-    window.setTimeout(type, char === ',' ? 220 : char === ' ' ? 45 : 65);
   };
-  type();
+
+  const tick = () => {
+    if (!deleting) {
+      index++;
+      render(fullText.slice(0, index));
+      if (index >= fullText.length) {
+        deleting = true;
+        window.setTimeout(tick, 1800);
+        return;
+      }
+      window.setTimeout(tick, fullText[index - 1] === ',' ? 220 : fullText[index - 1] === ' ' ? 45 : 65);
+    } else {
+      index--;
+      render(fullText.slice(0, index));
+      if (index <= 0) {
+        deleting = false;
+        window.setTimeout(tick, 500);
+        return;
+      }
+      window.setTimeout(tick, 32);
+    }
+  };
+
+  textElement.textContent = '';
+  tick();
 })();
