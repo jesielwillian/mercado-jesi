@@ -233,11 +233,10 @@ body {
 
 .hero-art {
     border-radius: 0;
-    overflow: visible;
     display: flex;
     align-items: center;
     justify-content: center;
-    overflow: hidden;
+    overflow: visible;
 }
 
 .hero-art img {
@@ -246,6 +245,20 @@ body {
     height: 100%;
     object-fit: contain;
     border-radius: 0;
+    animation: float 5s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 .sun {
@@ -2685,7 +2698,7 @@ button.primary:hover,
 .dialog,
 .cart-drawer,
 .checkout-modal {
-  border-radius: 22px 0 0 20px !important;
+    border-radius: 22px 0 0 20px !important;
 }
 
 /* Carrossel de produtos da página inicial */
@@ -2776,16 +2789,31 @@ button.primary:hover,
 }
 
 @keyframes productsSlideNext {
-    from { opacity: .35; transform: translateX(22px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: .35;
+        transform: translateX(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @keyframes productsSlidePrev {
-    from { opacity: .35; transform: translateX(-22px); }
-    to { opacity: 1; transform: translateX(0); }
+    from {
+        opacity: .35;
+        transform: translateX(-22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .product-grid.products-slide-next,
     .product-grid.products-slide-prev {
         animation: none;
@@ -2796,37 +2824,37 @@ button.primary:hover,
    CONTATO — TABLET RETRATO EM UMA ÚNICA COLUNA
    ========================================================= */
 @media (min-width: 768px) and (max-width: 1023px) and (orientation: portrait) {
-  .contact-fields {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 14px;
-    margin-top: 23px;
-  }
+    .contact-fields {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 14px;
+        margin-top: 23px;
+    }
 
-  .contact-field-wide {
-    grid-column: auto;
-  }
+    .contact-field-wide {
+        grid-column: auto;
+    }
 }
 
 /* =========================================================
    TABLET RETRATO — CAMPOS DE CONTATO EMPILHADOS
    ========================================================= */
 @media (min-width: 761px) and (max-width: 1100px) and (orientation: portrait) {
-  .contact-fields {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-auto-flow: row !important;
-    gap: 14px !important;
-    margin-top: 23px !important;
-    width: 100% !important;
-  }
+    .contact-fields {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-auto-flow: row !important;
+        gap: 14px !important;
+        margin-top: 23px !important;
+        width: 100% !important;
+    }
 
-  .contact-fields > .contact-field,
-  .contact-fields > .contact-field-wide {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
+    .contact-fields>.contact-field,
+    .contact-fields>.contact-field-wide {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
 }
 
 /* =========================================================
@@ -2834,41 +2862,41 @@ button.primary:hover,
    Inclui iPad mini e demais larguras de tablet em portrait.
    ========================================================= */
 @media (min-width: 600px) and (max-width: 1199px) and (orientation: portrait) {
-  .contact-fields {
-    display: grid !important;
-    grid-template-columns: minmax(0, 1fr) !important;
-    grid-template-rows: auto !important;
-    grid-auto-flow: row !important;
-    gap: 14px !important;
-    width: 100% !important;
-  }
+    .contact-fields {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto !important;
+        grid-auto-flow: row !important;
+        gap: 14px !important;
+        width: 100% !important;
+    }
 
-  .contact-fields > * {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
+    .contact-fields>* {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
 }
 
 /* =========================================================
    TABLET 1024 × 768 — CAMPOS EMPILHADOS
    ========================================================= */
 @media (width: 1024px) and (height: 768px) {
-  .contact-fields {
-    display: grid !important;
-    grid-template-columns: 1fr !important;
-    grid-auto-flow: row !important;
-    gap: 14px !important;
-    margin-top: 23px !important;
-    width: 100% !important;
-  }
+    .contact-fields {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        grid-auto-flow: row !important;
+        gap: 14px !important;
+        margin-top: 23px !important;
+        width: 100% !important;
+    }
 
-  .contact-fields > .contact-field,
-  .contact-fields > .contact-field-wide {
-    grid-column: 1 / -1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
+    .contact-fields>.contact-field,
+    .contact-fields>.contact-field-wide {
+        grid-column: 1 / -1 !important;
+        width: 100% !important;
+        min-width: 0 !important;
+    }
 }
 
 /* Estado vazio da pesquisa de produtos */
@@ -2887,6 +2915,7 @@ button.primary:hover,
     color: var(--text, #26382c);
     text-align: center;
 }
+
 .product-search-empty-icon {
     width: 54px;
     height: 54px;
@@ -2897,9 +2926,23 @@ button.primary:hover,
     color: var(--green, #176b43);
     font-size: 23px;
 }
-.product-search-empty h3 { margin: 3px 0 0; font-size: 17px; }
-.product-search-empty p { margin: 0; color: var(--muted, #778078); font-size: 13px; }
-.product-search-empty small { color: var(--muted, #778078); font-size: 12px; }
+
+.product-search-empty h3 {
+    margin: 3px 0 0;
+    font-size: 17px;
+}
+
+.product-search-empty p {
+    margin: 0;
+    color: var(--muted, #778078);
+    font-size: 13px;
+}
+
+.product-search-empty small {
+    color: var(--muted, #778078);
+    font-size: 12px;
+}
+
 .product-search-clear {
     min-height: 38px;
     margin-top: 7px;
@@ -2913,7 +2956,10 @@ button.primary:hover,
     font-weight: 800;
     cursor: pointer;
 }
-.product-search-clear:hover { background: #edf5ef; }
+
+.product-search-clear:hover {
+    background: #edf5ef;
+}
 
 
 /* Cabeçalho dinâmico: compacta ao descer e expande ao subir */
@@ -2973,8 +3019,30 @@ button.primary:hover,
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     .site-header,
     .site-header .brand-logo {
         transition: none !important;
     }
+}
+
+/* HERO — efeito máquina de escrever */
+.hero-typewriter {
+  min-height: 2.08em;
+}
+.hero-typewriter-text {
+  display: inline;
+}
+.hero-typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: .9em;
+  margin-left: 3px;
+  vertical-align: -.06em;
+  background: var(--green, #2e684c);
+  animation: hero-cursor-blink .8s steps(1, end) infinite;
+}
+@keyframes hero-cursor-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .hero-typewriter-cursor { animation: none; }
 }
