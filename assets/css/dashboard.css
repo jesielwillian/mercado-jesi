@@ -5194,3 +5194,119 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
 .pos-cart #pos-checkout-form .pos-totals {
     margin-top: 18px;
 }
+
+/* ==========================================================
+   LAYOUT HORIZONTAL DO PAINEL — DESKTOP E TELAS INTERMEDIÁRIAS
+   Mantém a navegação lateral no desktop e evita colunas espremidas.
+   ========================================================== */
+@media (min-width: 901px) {
+    .sidebar {
+        transform: none !important;
+        transition: none;
+        width: 218px;
+    }
+
+    .main-area {
+        margin-left: 218px !important;
+        width: calc(100% - 218px);
+        min-width: 0;
+    }
+
+    .mobile-menu,
+    .sidebar-backdrop {
+        display: none !important;
+    }
+
+    .page-content {
+        width: 100%;
+        max-width: 1600px;
+        padding: 26px clamp(18px, 2.2vw, 34px) 42px;
+    }
+
+    .metric-grid,
+    .dashboard-grid,
+    .panel,
+    .panel-body,
+    .chart-container {
+        min-width: 0;
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1.45fr) minmax(260px, 1fr);
+        gap: 14px;
+        align-items: start;
+    }
+
+    .metric-card {
+        min-width: 0;
+        padding: 14px;
+    }
+
+    .topbar {
+        padding-inline: clamp(18px, 2.2vw, 34px);
+    }
+
+    .page-content > *,
+    .dashboard-grid > *,
+    .metric-grid > * {
+        min-width: 0;
+    }
+}
+
+@media (min-width: 1200px) {
+    .sidebar {
+        width: 238px;
+    }
+
+    .main-area {
+        margin-left: 238px !important;
+        width: calc(100% - 238px);
+    }
+
+    .metric-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+        gap: 16px;
+    }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-content {
+        width: 100%;
+        padding: 22px 18px 36px;
+    }
+}
+
+@media (max-width: 760px) {
+    .metric-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .dashboard-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-content,
+    .main-area {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
