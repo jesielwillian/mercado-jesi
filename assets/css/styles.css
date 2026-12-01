@@ -13,10 +13,18 @@
     --shadow: 0 14px 40px rgba(23, 65, 40, .08);
     --surface: #fff;
     --yellow: #f4d64e;
+    --control-shadow: 0 8px 24px rgba(16, 77, 49, .08);
+    --font-ui: "Nunito", sans-serif;
+    --soft-green: #6aa98b;
+    --soft-green-border: #cfe5d8;
+    --soft-green-dark: #4f896f;
+    --soft-green-light: #edf7f1;
 }
 
 * {
     box-sizing: border-box;
+    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-width: thin;
 }
 
 html {
@@ -1039,11 +1047,6 @@ body {
 
 /* ===== Refinamento visual Mercado Jesi ===== */
 
-:root {
-    --control-shadow: 0 8px 24px rgba(16, 77, 49, .08);
-    --font-ui: "Nunito", sans-serif;
-}
-
 body {
     font-family: var(--font-ui);
 }
@@ -1173,11 +1176,6 @@ html {
 
 ::-webkit-scrollbar-corner {
     background: #edf3ee;
-}
-
-* {
-    scrollbar-color: #9ab0a4 #edf3ee;
-    scrollbar-width: thin;
 }
 
 @media (max-width:760px) {
@@ -2396,7 +2394,6 @@ html body #back-to-top.back-to-top {
     }
 
     .site-footer {
-        padding: 20px 0 0 0;
         padding-inline: 16px;
     }
 }
@@ -2663,13 +2660,6 @@ body {
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
-
-:root {
-    --soft-green: #6aa98b;
-    --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
-    --soft-green-light: #edf7f1;
-}
 
 button.btn-primary,
 .btn-primary,

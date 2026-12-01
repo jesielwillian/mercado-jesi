@@ -8,10 +8,16 @@
     --line: #e5ebe5;
     --muted: #718077;
     --yellow: #f4d64e;
+    --soft-green: #6aa98b;
+    --soft-green-border: #cfe5d8;
+    --soft-green-dark: #4f896f;
+    --soft-green-light: #edf7f1;
 }
 
 * {
     box-sizing: border-box;
+    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-width: thin;
 }
 
 body {
@@ -223,11 +229,6 @@ html {
     background: #edf3ee;
 }
 
-* {
-    scrollbar-color: #9ab0a4 #edf3ee;
-    scrollbar-width: thin;
-}
-
 /* Labels informativos: não apresentam affordance de clique. */
 
 label {
@@ -326,13 +327,6 @@ label {
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
-
-:root {
-    --soft-green: #6aa98b;
-    --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
-    --soft-green-light: #edf7f1;
-}
 
 button.btn-primary,
 .btn-primary,

@@ -12,10 +12,42 @@
     --shadow: 0 8px 28px #173f2a0a;
     --white: #fff;
     --yellow: #f4d64e;
+    --accent: var(--green);
+    --accent-soft: var(--green-soft);
+    --border: #e5ebe6;
+    --font-ui: "Nunito", sans-serif;
+    --input-bg: #fbfdfb;
+    --panel: #fff;
+    --text: var(--ink);
+    --font-ui: "Nunito", sans-serif;
+    --green: #487961;
+    --green-dark: #3a6550;
+    --green-soft: #edf5ef;
+    --ink: #344239;
+    --line: #e5ece6;
+    --muted: #718078;
+    --action-danger: #d85b5b;
+    --action-danger-dark: #b94343;
+    --action-edit: #6d5bd0;
+    --action-edit-dark: #5847bb;
+    --action-neutral: #68766e;
+    --action-neutral-dark: #5a635e;
+    --action-save: #398262;
+    --action-save-dark: #2c684b;
+    --action-update: #2f7fc4;
+    --action-update-dark: #2468a5;
+    --action-warning: #c88a1a;
+    --action-warning-dark: #a96f0d;
+    --soft-green: #6aa98b;
+    --soft-green-border: #cfe5d8;
+    --soft-green-dark: #4f896f;
+    --soft-green-light: #edf7f1;
 }
 
 * {
     box-sizing: border-box;
+    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-width: thin;
 }
 
 body {
@@ -1600,16 +1632,6 @@ td {
 
 /* ===== Mercado Jesi • acabamento premium suave ===== */
 
-:root {
-    --accent: var(--green);
-    --accent-soft: var(--green-soft);
-    --border: #e5ebe6;
-    --font-ui: "Nunito", sans-serif;
-    --input-bg: #fbfdfb;
-    --panel: #fff;
-    --text: var(--ink);
-}
-
 body.dashboard-body {
     background: #f5f8f5;
     color: var(--ink);
@@ -2392,16 +2414,6 @@ option {
 
 /* Refinamento visual global — painel Mercado Jesi */
 
-:root {
-    --font-ui: "Nunito", sans-serif;
-    --green: #487961;
-    --green-dark: #3a6550;
-    --green-soft: #edf5ef;
-    --ink: #344239;
-    --line: #e5ece6;
-    --muted: #718078;
-}
-
 .dashboard-body {
     font-family: var(--font-ui);
 }
@@ -3070,11 +3082,6 @@ html {
 
 ::-webkit-scrollbar-corner {
     background: #edf3ee;
-}
-
-* {
-    scrollbar-color: #9ab0a4 #edf3ee;
-    scrollbar-width: thin;
 }
 
 /* Menus de mensagens abrem acima; demais selects abrem abaixo com espaçamento compacto */
@@ -4002,21 +4009,6 @@ body>.admin-select-menu>.admin-select-option {
  * Cada ação tem uma identidade visual própria.
  */
 
-:root {
-    --action-danger: #d85b5b;
-    --action-danger-dark: #b94343;
-    --action-edit: #6d5bd0;
-    --action-edit-dark: #5847bb;
-    --action-neutral: #68766e;
-    --action-neutral-dark: #5a635e;
-    --action-save: #398262;
-    --action-save-dark: #2c684b;
-    --action-update: #2f7fc4;
-    --action-update-dark: #2468a5;
-    --action-warning: #c88a1a;
-    --action-warning-dark: #a96f0d;
-}
-
 .dashboard-body .ba-btn,
 .dashboard-body .cash-button,
 .dashboard-body .category-btn,
@@ -4751,13 +4743,6 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
-
-:root {
-    --soft-green: #6aa98b;
-    --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
-    --soft-green-light: #edf7f1;
-}
 
 button.btn-primary,
 .btn-primary,
