@@ -2396,6 +2396,7 @@ html body #back-to-top.back-to-top {
     }
 
     .site-footer {
+        padding-top: 20px;
         padding-inline: 16px;
     }
 }
