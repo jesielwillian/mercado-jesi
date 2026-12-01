@@ -106,3 +106,38 @@
   .customer-auth-card { display:block; }
   .customer-auth-intro { margin-bottom:18px; }
 }
+
+/* Correção do layout horizontal da autenticação: formulários ocultos não ocupam o grid. */
+.customer-auth-card [hidden] { display: none !important; }
+@media (min-width: 761px) {
+  .customer-auth-card {
+    display: grid;
+    grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: clamp(28px, 4vw, 54px);
+    row-gap: 18px;
+    max-width: 900px;
+    padding: 34px 38px;
+  }
+  .customer-auth-intro { grid-column: 1; grid-row: 1 / span 2; min-width: 0; }
+  .customer-auth-tabs { grid-column: 2; grid-row: 1; min-width: 0; margin: 0; }
+  .customer-auth-card > .customer-form:not([hidden]) {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    width: 100%;
+  }
+  .customer-auth-card > #customer-signup-form:not([hidden]) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+  #customer-signup-form .customer-primary-button,
+  #customer-signup-form .customer-form-hint { grid-column: 1 / -1; }
+  .customer-auth-card > #customer-recovery-form:not([hidden]) { grid-template-columns: 1fr; }
+  .customer-auth-card > .customer-feedback { grid-column: 1 / -1; margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .customer-auth-card { display: block; }
+  .customer-auth-card > .customer-form:not([hidden]) { display: grid; }
+}
