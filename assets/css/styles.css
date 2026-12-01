@@ -1948,7 +1948,7 @@ body {
     }
 
     .product-category {
-        align-self: flex-start;
+        align-self: center;
         padding: 5px 9px;
         border: 1px solid rgba(33, 134, 83, .10);
         border-radius: 999px;
@@ -2027,6 +2027,7 @@ body {
         .product-info h3 {
             font-size: 12px;
             margin: 8px 0 12px;
+            text-align: center;
         }
 
         .price {
