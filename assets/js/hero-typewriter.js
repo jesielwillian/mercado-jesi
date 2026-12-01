@@ -3,13 +3,13 @@
   const textElement = heading?.querySelector('.hero-typewriter-text');
   if (!heading || !textElement) return;
 
-  const fullText = 'Sua compra do dia a dia, muito mais fácil.';
+  const fullText = 'Sua compra do dia\na dia, muito mais fácil.';
   const emphasizedText = 'muito mais fácil.';
   const emphasizedStart = fullText.indexOf(emphasizedText);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   if (reducedMotion) {
-    textElement.innerHTML = 'Sua compra do dia a dia, <em>muito mais fácil.</em>';
+    textElement.innerHTML = 'Sua compra do dia<br>a dia, <em>muito mais fácil.</em>'; 
     return;
   }
 
@@ -17,9 +17,14 @@
   let deleting = false;
 
   const render = (value) => {
+    textElement.replaceChildren();
     const regular = value.slice(0, Math.min(value.length, emphasizedStart));
     const emphasized = value.slice(emphasizedStart);
-    textElement.textContent = regular;
+    const lines = regular.split('\n');
+    lines.forEach((line, i) => {
+      if (i > 0) textElement.appendChild(document.createElement('br'));
+      textElement.appendChild(document.createTextNode(line));
+    });
     if (emphasized) {
       const em = document.createElement('em');
       em.textContent = emphasized;

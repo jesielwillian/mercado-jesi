@@ -3033,6 +3033,11 @@ button.primary:hover,
 .hero-typewriter-text {
   display: inline;
 }
+
+/* Mantém a quebra manual após o primeiro 'dia'; destaque inline. */
+.hero-typewriter-text em {
+  display: inline;
+}
 .hero-typewriter-cursor {
   display: inline-block;
   width: 2px;
