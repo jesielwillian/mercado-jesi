@@ -2315,8 +2315,7 @@ html body #back-to-top.back-to-top {
         gap: 10px;
     }
 
-    .category-grid,
-    .product-grid {
+    .category-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: clamp(10px, 2vw, 18px);
     }
