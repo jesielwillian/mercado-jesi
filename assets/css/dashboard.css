@@ -5173,3 +5173,184 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
         grid-template-columns: minmax(0, 1fr);
     }
 }
+
+
+/* =====================================================================
+   MERCADO JESI — CAMADA VISUAL PREMIUM
+   Superfícies mais limpas, verde sálvia e hierarquia visual refinada.
+   ===================================================================== */
+.dashboard-body {
+  --green: #718f7d;
+  --green-dark: #526f5e;
+  --green-soft: #edf2ee;
+  --ink: #34423a;
+  --line: #e5eae5;
+  --muted: #7b877f;
+  background: #f4f6f3;
+  color: #34423a;
+}
+.dashboard-body .sidebar {
+  background: rgba(255,255,255,.97);
+  border-right-color: #e8ece8;
+  box-shadow: 8px 0 28px rgba(39, 58, 44, .025);
+}
+.dashboard-body .sidebar-brand { color: #526f5e; }
+.dashboard-body .brand-icon {
+  background: #edf2ee;
+  color: #668572;
+}
+.dashboard-body .store-status {
+  background: #f1f5f1;
+  border: 1px solid #e7eee8;
+  border-radius: 12px;
+  color: #607d69;
+}
+.dashboard-body .store-status i { background: #8aa895; }
+.dashboard-body .nav-item {
+  border-radius: 11px;
+  color: #68756c;
+  transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.dashboard-body .nav-item:hover {
+  background: #f3f6f3;
+  color: #526f5e;
+}
+.dashboard-body .nav-item.active {
+  background: #eaf1eb;
+  color: #587663;
+  box-shadow: inset 3px 0 0 #8aa391;
+}
+.dashboard-body .topbar {
+  background: rgba(255,255,255,.92);
+  border-bottom: 1px solid #e8ece8;
+  box-shadow: 0 4px 18px rgba(39, 58, 44, .025);
+  backdrop-filter: blur(12px);
+}
+.dashboard-body .topbar h1,
+.dashboard-body .welcome-row h2 {
+  color: #34443a;
+  letter-spacing: -.025em;
+}
+.dashboard-body .breadcrumb { color: #8a958d; }
+.dashboard-body .store-link {
+  background: #f0f4f0;
+  border: 1px solid #e4ebe5;
+  border-radius: 10px;
+  color: #5d7966;
+}
+.dashboard-body .top-avatar,
+.dashboard-body .user-avatar {
+  background: #eaf1eb;
+  color: #668572;
+}
+.dashboard-body .page-content { background: transparent; }
+.dashboard-body .metric-card,
+.dashboard-body .panel,
+.dashboard-body .dashboard-card,
+.dashboard-body .content-card {
+  background: #fff;
+  border: 1px solid #e7ece7;
+  border-radius: 17px;
+  box-shadow: 0 7px 24px rgba(42, 61, 47, .045);
+}
+.dashboard-body .metric-card {
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.dashboard-body .metric-card:hover {
+  box-shadow: 0 12px 28px rgba(42, 61, 47, .075);
+  transform: translateY(-2px);
+}
+.dashboard-body .panel-heading {
+  border-bottom-color: #edf0ed;
+}
+.dashboard-body .panel-heading h3,
+.dashboard-body .page-content h3 { color: #3d4c42; }
+.dashboard-body input:not([type=checkbox]):not([type=radio]),
+.dashboard-body textarea,
+.dashboard-body select {
+  background: #fbfcfa;
+  border-color: #e1e7e1;
+  border-radius: 10px;
+  color: #3f4d43;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.dashboard-body input:not([type=checkbox]):not([type=radio]):focus,
+.dashboard-body textarea:focus,
+.dashboard-body select:focus {
+  background: #fff;
+  border-color: #9bb2a2;
+  box-shadow: 0 0 0 4px rgba(120, 151, 134, .11);
+  outline: none;
+}
+.dashboard-body table th {
+  color: #7b877f;
+  font-weight: 800;
+}
+.dashboard-body table td,
+.dashboard-body table th {
+  border-bottom-color: #edf0ed;
+}
+.dashboard-body .date-chip {
+  background: #fff;
+  border: 1px solid #e6ebe6;
+  border-radius: 11px;
+  color: #718078;
+  box-shadow: 0 3px 10px rgba(42, 61, 47, .03);
+}
+.dashboard-body button:not(.nav-item):not(.notification-button):not(.notification-close):not(.sidebar-bottom button):not(.mobile-menu) {
+  border-radius: 10px;
+}
+.dashboard-body .primary-button,
+.dashboard-body .inventory-primary,
+.dashboard-body .inventory-refresh,
+.dashboard-body .cash-button:not(.secondary):not(.archive),
+.dashboard-body .pos-primary,
+.dashboard-body .ba-btn:not(.secondary):not(.danger),
+.dashboard-body .customers-btn:not(.secondary):not(.danger),
+.dashboard-body .suppliers-btn:not(.secondary):not(.danger),
+.dashboard-body .category-btn-primary {
+  background: linear-gradient(135deg, #829e8d, #6b8877) !important;
+  border-color: #6b8877 !important;
+  box-shadow: 0 5px 14px rgba(91, 121, 102, .13) !important;
+  color: #fff !important;
+}
+.dashboard-body .primary-button:hover,
+.dashboard-body .inventory-primary:hover,
+.dashboard-body .inventory-refresh:hover,
+.dashboard-body .cash-button:not(.secondary):not(.archive):hover,
+.dashboard-body .pos-primary:hover,
+.dashboard-body .ba-btn:not(.secondary):not(.danger):hover,
+.dashboard-body .customers-btn:not(.secondary):not(.danger):hover,
+.dashboard-body .suppliers-btn:not(.secondary):not(.danger):hover,
+.dashboard-body .category-btn-primary:hover {
+  background: linear-gradient(135deg, #8ca997, #789482) !important;
+  border-color: #789482 !important;
+}
+.dashboard-body .secondary-button,
+.dashboard-body .inventory-secondary,
+.dashboard-body .cash-button.secondary,
+.dashboard-body .pos-secondary,
+.dashboard-body .suppliers-btn.secondary,
+.dashboard-body .customers-btn.secondary,
+.dashboard-body .ba-btn.secondary {
+  background: #eef1ee !important;
+  border: 1px solid #dfe5df !important;
+  box-shadow: none !important;
+  color: #637168 !important;
+}
+.dashboard-body .secondary-button:hover,
+.dashboard-body .inventory-secondary:hover,
+.dashboard-body .cash-button.secondary:hover,
+.dashboard-body .pos-secondary:hover,
+.dashboard-body .suppliers-btn.secondary:hover,
+.dashboard-body .customers-btn.secondary:hover,
+.dashboard-body .ba-btn.secondary:hover {
+  background: #e5ebe6 !important;
+  border-color: #d4ded5 !important;
+  color: #52675a !important;
+}
+@media (max-width: 760px) {
+  .dashboard-body .topbar { box-shadow: 0 3px 14px rgba(39, 58, 44, .035); }
+  .dashboard-body .metric-card,
+  .dashboard-body .panel { border-radius: 14px; }
+}
