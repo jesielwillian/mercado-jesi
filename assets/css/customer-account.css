@@ -266,7 +266,7 @@
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
-  font: 700 12px Nunito;
+  font: 600 12px Nunito;
   gap: 8px;
   padding: 11px 15px
 }
@@ -903,4 +903,5 @@
 
 .customer-page .customer-primary-button:hover {
   background: #557E64;
+  color: #f0f2f1;
 }
