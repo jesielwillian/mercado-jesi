@@ -1,78 +1,58 @@
-/* Mercado Jesi | Sistema visual premium dos botões */
+/* Mercado Jesi | Tema global dos botões */
 :root {
-  --mj-sage: #789786;
-  --mj-sage-deep: #627f70;
-  --mj-sage-hover: #86a392;
-  --mj-sage-soft: #edf2ee;
-  --mj-stone: #e9ece9;
-  --mj-stone-border: #dce2dd;
-  --mj-ink: #34423a;
-  --mj-button-shadow: 0 5px 14px rgba(72, 96, 81, .10);
+    --mj-button-green: #438765;
+    --mj-button-green-dark: #347354;
+    --mj-button-green-hover: #559a78;
+    --mj-button-shadow: 0 4px 12px rgba(52, 115, 84, .14);
 }
 
-/* Botões principais: verde sálvia suave, sem o verde saturado anterior. */
-.mj-btn-theme {
-  background-color: var(--mj-sage) !important;
-  background-image: linear-gradient(135deg, #829e8d, var(--mj-sage-deep)) !important;
-  border: 1px solid var(--mj-sage-deep) !important;
-  border-radius: 11px !important;
-  box-shadow: var(--mj-button-shadow) !important;
-  color: #fff !important;
-  font-weight: 800 !important;
-  letter-spacing: .01em;
-  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease,
-              color .2s ease, filter .2s ease, transform .2s ease !important;
+.mj-btn-theme,
+.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user],
+.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active],
+.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user] {
+    background-color: var(--mj-button-green) !important;
+    background-image: linear-gradient(110deg, transparent 0%, transparent 38%, rgba(255, 255, 255, .32) 50%, transparent 62%), linear-gradient(135deg, var(--mj-button-green), var(--mj-button-green-dark)) !important;
+    background-position: -180% 0, 0 0 !important;
+    background-repeat: no-repeat !important;
+    background-size: 220% 100%, 100% 100% !important;
+    border-color: var(--mj-button-green-dark) !important;
+    box-shadow: var(--mj-button-shadow) !important;
+    color: #fff !important;
+    transition: background-position .65s ease, border-color .2s ease, box-shadow .2s ease, filter .2s ease, transform .2s ease !important;
 }
 
-.mj-btn-theme:hover:not(:disabled):not([aria-disabled="true"]) {
-  background-color: var(--mj-sage-hover) !important;
-  background-image: linear-gradient(135deg, #8eaa99, #6f8d7c) !important;
-  border-color: #6f8d7c !important;
-  box-shadow: 0 8px 18px rgba(72, 96, 81, .15) !important;
-  filter: none !important;
-  transform: translateY(-1px) !important;
+.mj-btn-theme:hover:not(:disabled) {
+    background-color: var(--mj-button-green-hover) !important;
+    background-position: 180% 0, 0 0 !important;
+    border-color: var(--mj-button-green) !important;
+    box-shadow: 0 6px 16px rgba(52, 115, 84, .2) !important;
+    filter: brightness(1.03) !important;
+    transform: translateY(-1px) !important;
 }
 
 .mj-btn-theme:active:not(:disabled) {
-  box-shadow: 0 2px 7px rgba(72, 96, 81, .12) !important;
-  transform: translateY(0) !important;
+    box-shadow: 0 2px 7px rgba(52, 115, 84, .16) !important;
+    transform: translateY(0) !important;
 }
 
 .mj-btn-theme:focus-visible {
-  outline: 3px solid rgba(120, 151, 134, .25) !important;
-  outline-offset: 3px !important;
+    outline: 3px solid rgba(85, 154, 120, .28) !important;
+    outline-offset: 3px !important;
 }
 
 .mj-btn-theme:disabled,
 .mj-btn-theme[aria-disabled="true"] {
-  box-shadow: none !important;
-  cursor: not-allowed !important;
-  filter: grayscale(.12) !important;
-  opacity: .55 !important;
-  transform: none !important;
-}
-
-/* Ações secundárias e destrutivas mantêm significado próprio. */
-.dashboard-body .mj-btn-theme.secondary,
-.dashboard-body .mj-btn-theme:not(.primary):is([data-action="edit"], [data-edit]) {
-  background: #f0f1ef !important;
-  background-image: none !important;
-  border-color: #dfe3df !important;
-  box-shadow: 0 3px 10px rgba(52, 66, 58, .05) !important;
-  color: #5e6b62 !important;
-}
-.dashboard-body .mj-btn-theme.danger,
-.dashboard-body .mj-btn-theme:is([data-action="delete"], [data-delete]) {
-  background: #fbefee !important;
-  background-image: none !important;
-  border-color: #efd9d7 !important;
-  box-shadow: none !important;
-  color: #ad6260 !important;
+    box-shadow: none !important;
+    cursor: not-allowed !important;
+    filter: grayscale(.12) !important;
+    opacity: .55 !important;
+    transform: none !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mj-btn-theme { transition: none !important; }
+    .mj-btn-theme { transition: none !important; }
 }
+
 @media (max-width: 600px) {
-  .mj-btn-theme { min-height: 38px; }
+    .mj-btn-theme { min-height: 36px; }
 }
