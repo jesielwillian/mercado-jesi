@@ -3,7 +3,7 @@
     "use strict";
 
     const BUTTON_SELECTOR = [
-        "button:not(.category-card)",
+        "button:not(.category-card):not(.product-favorite-button):not(.customer-favorite-button)",
         'a.primary-button',
         'a[class*="button"]',
         'a[role="button"]'

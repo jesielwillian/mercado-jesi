@@ -254,7 +254,8 @@
   gap: 7px;
   margin-bottom: 20px;
   overflow-x: auto;
-  padding-bottom: 12px
+  padding-bottom: 12px;
+  padding-top: 6px
 }
 
 .customer-tabs button {
