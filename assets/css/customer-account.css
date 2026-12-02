@@ -25,7 +25,7 @@
   font-size: 13px;
   font-weight: 800;
   gap: 8px;
-  text-decoration: none !important
+  text-decoration: none
 }
 
 .customer-main {
@@ -426,8 +426,8 @@
 
 .customer-check-label input {
   accent-color: #648E73;
-  min-height: 12px;
-  width: 12px
+  min-height: 16px;
+  width: 16px
 }
 
 .customer-address-list {
