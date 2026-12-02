@@ -3131,48 +3131,16 @@ button.primary:hover,
 .header-actions .customer-header-link:hover{background:linear-gradient(135deg,#ffece5,#ffdfd3);box-shadow:0 8px 18px rgba(125,75,57,.12);transform:translateY(-2px)}
 .header-actions .customer-header-link:focus-visible{outline:3px solid rgba(239,128,109,.28);outline-offset:3px}
 .product-image{position:relative}
+.product-favorite-button{align-items:center;background:rgba(255,255,255,.94);border:1px solid #e8eee9;border-radius:50%;box-shadow:0 4px 12px rgba(20,50,30,.10);color:#a85d53;cursor:pointer;display:grid;height:36px;place-items:center;position:absolute;right:10px;top:10px;transition:transform .2s,background .2s;width:36px;z-index:2}
+.product-favorite-button:hover{background:#fff0ed;transform:scale(1.08)}
+.product-favorite-button.is-favorite{background:#fff0ed;color:#d45d56}
+.product-favorite-button:disabled{cursor:wait;opacity:.65}
+@media(max-width:560px){.header-actions .customer-header-link{flex:1;font-size:11px;min-height:40px;padding:0 10px}.header-actions .tracking-header-link{flex:1}}
+
+
 /* Favoritar produtos — coração interativo */
-.product-favorite-button {
-    align-items: center;
-    background: #fff7f7;
-    border: 1px solid #f3d5d9;
-    border-radius: 50%;
-    box-shadow: 0 4px 12px rgba(150, 65, 82, .1);
-    color: #e28a98;
-    cursor: pointer;
-    display: grid;
-    height: 39px;
-    justify-content: center;
-    place-items: center;
-    position: absolute;
-    right: 12px;
-    top: 12px;
-    transition: background .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
-    width: 39px;
-    z-index: 2;
-}
-
-.product-favorite-button:hover {
-    background: #ffedf0;
-    border-color: #efb9c3;
-    color: #d95f75;
-    transform: scale(1.07);
-}
-
-.product-favorite-button.is-favorite {
-    background: #fbdde3;
-    border-color: #e99aaa;
-    color: #cf405e;
-}
-
-.product-favorite-button.is-favorite:hover {
-    background: #f8cbd5;
-    color: #bd304f;
-}
-
-.product-favorite-button:disabled {
-    cursor: wait;
-    opacity: .6;
-}
-
 .product-image { position: relative; }
+.product-favorite-button { align-items:center; background:rgba(255,255,255,.96); border:1px solid #e5ece6; border-radius:50%; box-shadow:0 4px 14px rgba(24,65,40,.12); color:#718078; cursor:pointer; display:grid; height:39px; justify-content:center; position:absolute; right:12px; top:12px; transition:transform .18s ease, color .18s ease, background .18s ease, border-color .18s ease; width:39px; z-index:2; }
+.product-favorite-button:hover { border-color:#efc5ca; color:#df4654; transform:scale(1.07); }
+.product-favorite-button.is-favorite { background:#fff0f1; border-color:#f2c5cb; color:#df4654; }
+.product-favorite-button:disabled { cursor:wait; opacity:.6; }
