@@ -60,6 +60,19 @@ body {
     position: sticky;
     top: 0;
     z-index: 5;
+    transition: height .28s ease, padding .28s ease, box-shadow .28s ease;
+}
+
+.site-header.is-compact {
+    height: 64px;
+    padding-top: 0;
+    padding-bottom: 0;
+    box-shadow: 0 6px 18px rgba(23, 107, 69, .08);
+}
+
+.site-header.is-compact .brand-logo {
+    max-height: 48px;
+    width: clamp(120px, 11vw, 155px);
 }
 
 .brand {
@@ -79,6 +92,7 @@ body {
     object-fit: contain;
     object-position: left center;
     width: clamp(145px, 14vw, 190px);
+    transition: width .28s ease, max-height .28s ease, transform .28s ease;
 }
 
 .brand-mark {
@@ -508,6 +522,17 @@ body {
 .toast.show {
     opacity: 1;
     transform: translate(-50%, 0);
+}
+
+@media (max-width: 760px) {
+    .site-header.is-compact {
+        height: 60px;
+    }
+
+    .site-header.is-compact .brand-logo {
+        max-height: 42px;
+        width: clamp(112px, 28vw, 145px);
+    }
 }
 
 @media (max-width:850px) {

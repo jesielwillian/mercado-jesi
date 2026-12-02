@@ -1,4 +1,5 @@
 /* Mercado Jesi | categories-admin.js | Lógica e comportamento */
+import { translateErrorMessage } from "./error-translations.js";
 import { supabase } from "./supabase.js";
 let categories = [];
 let editing = null;
@@ -294,7 +295,7 @@ async function loadCategories() {
         Não foi possível carregar as categorias. Verifique sua conexão e permissões.
       </div>
     `;
-    notify("Erro ao carregar categorias: " + error.message);
+    notify("Erro ao carregar categorias: " + translateErrorMessage(error.message));
     return;
   }
   categories = data || [];
@@ -342,10 +343,10 @@ async function handleSubmit(event) {
           ? "Já existe uma categoria com esse nome ou slug."
           : result.error.code === "42501" ||
               /row-level security|permission denied/i.test(
-                result.error.message || "",
+                result.translateErrorMessage(error.message) || "",
               )
             ? "O Supabase bloqueou o cadastro por falta de permissão. Confira as políticas RLS e seu perfil."
-            : `Falha ao salvar categoria: ${result.error.message || "erro desconhecido"} (código ${result.error.code || "sem código"}).`;
+            : `Falha ao salvar categoria: ${result.translateErrorMessage(error.message) || "erro desconhecido"} (código ${result.error.code || "sem código"}).`;
       notify(message);
       return;
     }
@@ -355,7 +356,7 @@ async function handleSubmit(event) {
     await loadCategories();
   } catch (error) {
     console.error("Erro inesperado ao salvar categoria:", error);
-    notify("Erro inesperado: " + (error.message || "verifique o console."));
+    notify("Erro inesperado: " + (translateErrorMessage(error.message) || "verifique o console."));
   } finally {
     submitButton.disabled = false;
   }
@@ -387,7 +388,7 @@ async function handleAction(event) {
       .eq("id", category.id);
     if (error) {
       console.error("Erro ao alterar status:", error);
-      notify("Não foi possível alterar o status: " + error.message);
+      notify("Não foi possível alterar o status: " + translateErrorMessage(error.message));
       button.disabled = false;
       return;
     }
@@ -407,7 +408,7 @@ async function handleAction(event) {
       .eq("id", category.id);
     if (error) {
       console.error("Erro ao excluir categoria:", error);
-      notify("Não foi possível excluir a categoria: " + error.message);
+      notify("Não foi possível excluir a categoria: " + translateErrorMessage(error.message));
       button.disabled = false;
       return;
     }

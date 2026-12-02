@@ -13,10 +13,21 @@ const ERROR_TRANSLATIONS = [
     "Você não tem permissão para realizar esta operação.",
   ],
   [
-    /invalid login credentials|invalid credentials/gi,
+    /invalid login credentials|invalid credentials|invalid email or password/gi,
     "E-mail ou senha incorretos.",
   ],
-  [/email not confirmed/gi, "Confirme seu e-mail antes de entrar."],
+  [
+    /email not confirmed|email.*not.*confirmed/gi,
+    "Confirme seu e-mail antes de entrar.",
+  ],
+  [
+    /user not found|user does not exist/gi,
+    "Não encontramos uma conta com esses dados.",
+  ],
+  [
+    /password.*required|email.*required/gi,
+    "Preencha seu e-mail e sua senha.",
+  ],
   [
     /user already registered|already registered/gi,
     "Já existe uma conta cadastrada com este e-mail.",
@@ -182,4 +193,31 @@ export function translateErrorMessage(
     return fallback;
   }
   return message;
+}
+
+// Proteção adicional: traduz mensagens técnicas que algum módulo possa inserir
+// diretamente no DOM, sem alterar mensagens técnicas do console.
+if (typeof document !== "undefined") {
+  const translateVisibleErrors = (root = document.body) => {
+    if (!root) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (const node of nodes) {
+      const value = String(node.nodeValue || "").trim();
+      if (!value) continue;
+      const translated = translateErrorMessage(value, value);
+      if (translated !== value) node.nodeValue = node.nodeValue.replace(value, translated);
+    }
+  };
+  const startVisibleErrorTranslation = () => {
+    translateVisibleErrors();
+    const observer = new MutationObserver(() => translateVisibleErrors());
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", startVisibleErrorTranslation, { once: true });
+  } else {
+    startVisibleErrorTranslation();
+  }
 }

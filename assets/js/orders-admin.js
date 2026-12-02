@@ -1,4 +1,5 @@
 /* Mercado Jesi | orders-admin.js | Lógica e comportamento */
+import { translateErrorMessage } from "./error-translations.js";
 import { supabase } from "./supabase.js";
 let orders = [],
   content,
@@ -637,7 +638,7 @@ async function handleModalClick(e) {
       body,
     });
     if (error || data?.error) {
-      notify(data?.error || error.message);
+      notify(translateErrorMessage(translateErrorMessage(data?.error || error.message)));
       save.disabled = false;
       return;
     }
@@ -659,7 +660,7 @@ async function handleModalClick(e) {
         body: { order_id: id, action: "mark_payment_received" },
       });
     if (error || data?.error) {
-      notify(data?.error || error.message);
+      notify(translateErrorMessage(translateErrorMessage(data?.error || error.message)));
       paid.disabled = false;
       return;
     }

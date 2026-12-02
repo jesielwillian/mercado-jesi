@@ -1,4 +1,5 @@
 /* Mercado Jesi | customer-orders-lookup.js | Lógica e comportamento */
+import { translateErrorMessage } from "./error-translations.js";
 import { supabase, isSupabaseConfigured } from "./supabase.js";
 const requestForm = document.querySelector("#phone-lookup-form");
 const verifyForm = document.querySelector("#phone-verify-form");
@@ -119,7 +120,7 @@ requestForm?.addEventListener("submit", async (event) => {
     document.querySelector("#phone-otp").focus();
   } catch (error) {
     showMessage(
-      error.message ||
+      translateErrorMessage(error.message) ||
         "Não foi possível enviar o código por e-mail. Tente novamente.",
       true,
     );
@@ -147,7 +148,7 @@ verifyForm?.addEventListener("submit", async (event) => {
     verifyForm.hidden = true;
   } catch (error) {
     showMessage(
-      error.message ||
+      translateErrorMessage(error.message) ||
         "Não foi possível confirmar o código. Confira o e-mail e tente novamente.",
       true,
     );
