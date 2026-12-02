@@ -318,7 +318,7 @@ async function loadFavorites() {
   }
   if (!data.length) {
     container.innerHTML =
-      '<div class="customer-empty">Você ainda não salvou produtos favoritos. Use o coração nos produtos da loja.</div>';
+      '<div class="customer-empty">Você ainda não tem favoritos. Adicione seus favoritos pela loja.</div>';
     return;
   }
   const ids = data.map((favorite) => favorite.product_id);
