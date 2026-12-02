@@ -900,7 +900,7 @@
 .customer-page .customer-small-button:not(.danger),
 .customer-page .customer-tabs button.is-active {
   background: var(--customer-green);
-  color: #f0f2f1;
+  color: #557E64;
   font-weight: 700
 }
 
