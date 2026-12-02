@@ -254,7 +254,8 @@
   gap: 7px;
   margin-bottom: 20px;
   overflow-x: auto;
-  padding-bottom: 12px
+  padding-bottom: 12px;
+  padding-top: 5px
 }
 
 .customer-tabs button {
@@ -274,7 +275,7 @@
 .customer-tabs button.is-active {
   background: #eaf5ed;
   border-color: #cce4d2;
-  color: #648E73
+  color: #648E73 !important
 }
 
 .customer-panel {
