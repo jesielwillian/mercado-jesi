@@ -998,10 +998,13 @@
 .customer-check-label input[type="checkbox"] {
   appearance: none !important;
   -webkit-appearance: none !important;
-  width: 12px !important;
-  height: 12px !important;
-  min-width: 12px !important;
-  min-height: 12px !important;
+  width: 10px !important;
+  height: 10px !important;
+  min-width: 10px !important;
+  min-height: 10px !important;
+  max-width: 10px !important;
+  max-height: 10px !important;
+  box-sizing: border-box !important;
   border: 1.5px solid #a9c0b1 !important;
   border-radius: 4px !important;
   background: #fff !important;
@@ -1023,5 +1026,5 @@
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3 6.5 11.5 12.9 4.8' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
-  background-size: 8px 8px !important;
+  background-size: 6px 6px !important;
 }
