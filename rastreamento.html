@@ -1307,6 +1307,52 @@
         .track-phone-orders[hidden] {
             display: none;
         }
+
+        /* Mesmo brilho dos botões da página inicial — Meus pedidos */
+        @keyframes track-button-shine {
+            0% { transform: translateX(-150%) skewX(-18deg); }
+            100% { transform: translateX(260%) skewX(-18deg); }
+        }
+        .track-page button,
+        .track-page a[ class*="button" ],
+        .track-page a[ class*="btn" ] {
+            -webkit-tap-highlight-color: transparent;
+            isolation: isolate;
+            overflow: hidden;
+            position: relative;
+            transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease,
+                background-color .24s ease, border-color .24s ease, color .24s ease;
+        }
+        .track-page button::after,
+        .track-page a[ class*="button" ]::after,
+        .track-page a[ class*="btn" ]::after {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+            content: "";
+            height: 180%;
+            left: 0;
+            pointer-events: none;
+            position: absolute;
+            top: -40%;
+            transform: translateX(-150%) skewX(-18deg);
+            width: 42%;
+            z-index: 1;
+        }
+        .track-page button:not(:disabled):hover,
+        .track-page a[ class*="button" ]:hover,
+        .track-page a[ class*="btn" ]:hover {
+            box-shadow: 0 12px 26px rgba(23,107,67,.18);
+            transform: translateY(-3px);
+        }
+        .track-page button:not(:disabled):hover::after,
+        .track-page a[ class*="button" ]:hover::after,
+        .track-page a[ class*="btn" ]:hover::after {
+            animation: track-button-shine .8s ease;
+        }
+        .track-page button:disabled:hover { box-shadow: none; transform: none; }
+        @media (prefers-reduced-motion: reduce) {
+            .track-page button, .track-page a[ class*="button" ], .track-page a[ class*="btn" ] { transition: none; }
+            .track-page button::after, .track-page a[ class*="button" ]::after, .track-page a[ class*="btn" ]::after { animation: none !important; }
+        }
     </style>
 </head>
 

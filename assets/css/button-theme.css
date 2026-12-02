@@ -5,7 +5,7 @@
 
 .mj-btn-theme {
     box-shadow: 0 5px 14px rgba(100, 142, 115, .08) !important;
-    transition: transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease !important;
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease, border-color .18s ease !important;
 }
 
 .mj-btn-theme:hover:not(:disabled) {
@@ -18,126 +18,127 @@
 }
 
 .mj-action-save {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     border-color: #648E73 !important;
     color: #fff !important;
 }
 
 .mj-action-edit {
-    background: linear-gradient(135deg,#7c5ce0,#5b3fc0) !important;
+    background: linear-gradient(135deg, #7c5ce0, #5b3fc0) !important;
     border-color: #5b3fc0 !important;
     color: #fff !important;
 }
 
 .mj-action-delete {
-    background: linear-gradient(135deg,#ef5b5b,#c93636) !important;
+    background: linear-gradient(135deg, #ef5b5b, #c93636) !important;
     border-color: #c93636 !important;
     color: #fff !important;
 }
 
 .mj-action-update {
-    background: linear-gradient(135deg,#3d8fe0,#2369b0) !important;
+    background: linear-gradient(135deg, #3d8fe0, #2369b0) !important;
     border-color: #2369b0 !important;
     color: #fff !important;
 }
 
 .mj-action-refresh {
-    background: linear-gradient(135deg,#21a7c4,#137c96) !important;
+    background: linear-gradient(135deg, #21a7c4, #137c96) !important;
     border-color: #137c96 !important;
     color: #fff !important;
 }
 
 .mj-action-move {
-    background: linear-gradient(135deg,#9a63d8,#7040ad) !important;
+    background: linear-gradient(135deg, #9a63d8, #7040ad) !important;
     border-color: #7040ad !important;
     color: #fff !important;
 }
 
 .mj-action-history {
-    background: linear-gradient(135deg,#16a6a0,#087b78) !important;
+    background: linear-gradient(135deg, #16a6a0, #087b78) !important;
     border-color: #087b78 !important;
     color: #fff !important;
 }
 
 .mj-action-disable {
-    background: linear-gradient(135deg,#f29a38,#d66a13) !important;
+    background: linear-gradient(135deg, #f29a38, #d66a13) !important;
     border-color: #d66a13 !important;
     color: #fff !important;
 }
 
 .mj-action-enable {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     border-color: #648E73 !important;
     color: #fff !important;
 }
 
 .mj-action-cancel {
-    background: linear-gradient(135deg,#7b8794,#5b6570) !important;
+    background: linear-gradient(135deg, #7b8794, #5b6570) !important;
     border-color: #5b6570 !important;
     color: #fff !important;
 }
 
 .mj-action-clear {
-    background: linear-gradient(135deg,#c88732,#a86618) !important;
+    background: linear-gradient(135deg, #c88732, #a86618) !important;
     border-color: #a86618 !important;
     color: #fff !important;
 }
 
 .mj-action-view {
-    background: linear-gradient(135deg,#3289b8,#24647f) !important;
+    background: linear-gradient(135deg, #3289b8, #24647f) !important;
     border-color: #24647f !important;
     color: #fff !important;
 }
 
 .mj-action-map {
-    background: linear-gradient(135deg,#18a9c5,#087f99) !important;
+    background: linear-gradient(135deg, #18a9c5, #087f99) !important;
     border-color: #087f99 !important;
     color: #fff !important;
 }
 
 .mj-action-filter {
-    background: linear-gradient(135deg,#d35cc7,#a33d99) !important;
+    background: linear-gradient(135deg, #d35cc7, #a33d99) !important;
     border-color: #a33d99 !important;
     color: #fff !important;
 }
 
 .mj-action-next {
-    background: linear-gradient(135deg,#4d82d9,#315fae) !important;
+    background: linear-gradient(135deg, #4d82d9, #315fae) !important;
     border-color: #315fae !important;
     color: #fff !important;
 }
 
 .mj-action-back {
-    background: linear-gradient(135deg,#68788b,#485767) !important;
+    background: linear-gradient(135deg, #68788b, #485767) !important;
     border-color: #485767 !important;
     color: #fff !important;
 }
 
 .mj-action-new {
-    background: linear-gradient(135deg,#e08a2e,#bd5f11) !important;
+    background: linear-gradient(135deg, #e08a2e, #bd5f11) !important;
     border-color: #bd5f11 !important;
     color: #fff !important;
 }
 
 .mj-action-login {
-    background: linear-gradient(135deg,#285fca,#183f91) !important;
+    background: linear-gradient(135deg, #285fca, #183f91) !important;
     border-color: #183f91 !important;
     color: #fff !important;
 }
 
 .mj-action-generic {
-    background: linear-gradient(135deg,#52677e,#35485d) !important;
+    background: linear-gradient(135deg, #52677e, #35485d) !important;
     border-color: #35485d !important;
     color: #fff !important;
 }
 
 .mj-action-toggle {
-    background: linear-gradient(135deg,#e69b35,#bd6812) !important;
+    background: linear-gradient(135deg, #e69b35, #bd6812) !important;
     border-color: #bd6812 !important;
     color: #fff !important;
 }
 
-.mj-action-disabled,.mj-btn-theme:disabled {
+.mj-action-disabled,
+.mj-btn-theme:disabled {
     box-shadow: none !important;
     cursor: not-allowed !important;
     filter: grayscale(.15) !important;
@@ -163,7 +164,7 @@
 .dashboard-body .suppliers-actions [data-action="edit"] {
     background: #f1edff !important;
     border: 1px solid #ddd5f4 !important;
-    box-shadow: 0 4px 12px rgba(101,87,168,.07) !important;
+    box-shadow: 0 4px 12px rgba(101, 87, 168, .07) !important;
     color: #6557a8 !important;
 }
 
@@ -186,7 +187,7 @@
 .dashboard-body .category-toggle.is-disable {
     background: #fff6e8 !important;
     border: 1px solid #ecd9b9 !important;
-    box-shadow: 0 4px 12px rgba(154,107,47,.06) !important;
+    box-shadow: 0 4px 12px rgba(154, 107, 47, .06) !important;
     color: #9a6b2f !important;
 }
 
@@ -221,7 +222,7 @@
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary,
 .dashboard-body .category-btn-primary {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     border-color: #648E73 !important;
     box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
 }
@@ -229,7 +230,7 @@
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary:hover,
 .dashboard-body .category-btn-primary:hover {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     border-color: #648E73 !important;
 }
 
@@ -255,7 +256,7 @@ button.btn-primary,
 .btn-primary,
 button.primary,
 .primary-button {
-    background: linear-gradient(135deg,var(--soft-green),var(--soft-green-dark)) !important;
+    background: linear-gradient(135deg, var(--soft-green), var(--soft-green-dark)) !important;
     border-color: var(--soft-green-dark) !important;
 }
 
@@ -263,7 +264,7 @@ button.btn-primary:hover,
 .btn-primary:hover,
 button.primary:hover,
 .primary-button:hover {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
 }
 
 /* AJUSTE FINAL — ações suaves */
@@ -271,21 +272,21 @@ button.primary:hover,
 .mj-action-move {
     background: #f3effb !important;
     border-color: #e2d9ef !important;
-    box-shadow: 0 3px 9px rgba(118,95,155,.07) !important;
+    box-shadow: 0 3px 9px rgba(118, 95, 155, .07) !important;
     color: #765f9b !important;
 }
 
 .mj-action-history {
     background: #eef7f6 !important;
     border-color: #d4e8e5 !important;
-    box-shadow: 0 3px 9px rgba(77,127,123,.07) !important;
+    box-shadow: 0 3px 9px rgba(77, 127, 123, .07) !important;
     color: #4d7f7b !important;
 }
 
 .mj-action-delete {
     background: #fff3f3 !important;
     border-color: #f0d5d5 !important;
-    box-shadow: 0 3px 9px rgba(184,91,91,.06) !important;
+    box-shadow: 0 3px 9px rgba(184, 91, 91, .06) !important;
     color: #b85b5b !important;
 }
 
@@ -297,60 +298,60 @@ button.primary:hover,
 
 /* Equipe e permissões — ações discretas, com cores suaves e distintas */
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user].mj-action-edit {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user].mj-action-edit {
     background: #f2f0fa !important;
     border: 1px solid #e3def1 !important;
     box-shadow: 0 1px 4px rgba(117, 107, 156, .06) !important;
     color: #756b9c !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user]:hover:not(:disabled) {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user]:hover:not(:disabled) {
     background: #ebe7f6 !important;
     border-color: #d8d0ea !important;
     box-shadow: 0 2px 6px rgba(117, 107, 156, .08) !important;
     color: #625783 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active].mj-action-disable {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active].mj-action-disable {
     background: #faf4e9 !important;
     border: 1px solid #eee3d1 !important;
     box-shadow: 0 1px 4px rgba(150, 123, 82, .05) !important;
     color: #967b52 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active].mj-action-enable {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active].mj-action-enable {
     background: #edf5ef !important;
     border-color: #dce9df !important;
     color: #648E73 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active]:hover:not(:disabled) {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active]:hover:not(:disabled) {
     background: #f4ecdd !important;
     border-color: #e7d9c1 !important;
     box-shadow: 0 2px 6px rgba(150, 123, 82, .07) !important;
     color: #806844 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user].mj-action-delete {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user].mj-action-delete {
     background: #fbefee !important;
     border: 1px solid #f0dfdd !important;
     box-shadow: 0 1px 4px rgba(168, 117, 112, .05) !important;
     color: #a87570 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user]:hover:not(:disabled) {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user]:hover:not(:disabled) {
     background: #f6e7e5 !important;
     border-color: #e9d1ce !important;
     box-shadow: 0 2px 6px rgba(168, 117, 112, .07) !important;
     color: #95645f !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user] {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user] {
     border-radius: 8px !important;
     font-weight: 600 !important;
     min-height: 32px !important;
