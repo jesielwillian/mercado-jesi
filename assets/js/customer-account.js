@@ -1,4 +1,5 @@
 /* Mercado Jesi | Área do cliente */
+import { translateErrorMessage } from "./error-translations.js";
 import { supabase, isSupabaseConfigured } from "./supabase.js";
 
 const $ = (selector, scope = document) => scope.querySelector(selector);
@@ -337,7 +338,7 @@ $("#customer-login-form").addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback(
       feedback,
-      error.message || "Não foi possível entrar. Confira seus dados.",
+      translateErrorMessage(error.message) || "Não foi possível entrar. Confira seus dados.",
       true,
     );
   } finally {
@@ -382,7 +383,7 @@ $("#customer-signup-form").addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback(
       feedback,
-      error.message || "Não foi possível criar sua conta.",
+      translateErrorMessage(error.message) || "Não foi possível criar sua conta.",
       true,
     );
   } finally {
@@ -410,7 +411,7 @@ $("#forgot-password").addEventListener("click", async () => {
   setFeedback(
     feedback,
     error
-      ? error.message
+      ? translateErrorMessage(error.message)
       : "Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.",
   );
 });
@@ -429,7 +430,7 @@ $("#customer-recovery-form").addEventListener("submit", async (event) => {
   if (error)
     return setFeedback(
       feedback,
-      error.message || "Não foi possível atualizar sua senha.",
+      translateErrorMessage(error.message) || "Não foi possível atualizar sua senha.",
       true,
     );
   form.reset();
@@ -449,7 +450,7 @@ $("#customer-profile-form").addEventListener("submit", async (event) => {
     p_full_name: String(values.get("full_name")).trim(),
     p_phone: String(values.get("phone")).replace(/\D/g, ""),
   });
-  if (error) setFeedback(target, error.message, true);
+  if (error) setFeedback(target, translateErrorMessage(error.message), true);
   else {
     currentCustomer.full_name = String(values.get("full_name")).trim();
     currentCustomer.phone = String(values.get("phone")).replace(/\D/g, "");
@@ -498,7 +499,7 @@ $("#customer-address-form").addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback(
       target,
-      error.message || "Não foi possível salvar o endereço.",
+      translateErrorMessage(error.message) || "Não foi possível salvar o endereço.",
       true,
     );
   } finally {
@@ -518,7 +519,7 @@ $("#customer-addresses").addEventListener("click", async (event) => {
       .eq("customer_id", currentCustomer.id);
     setFeedback(
       target,
-      error ? error.message : "Endereço excluído.",
+      error ? translateErrorMessage(error.message) : "Endereço excluído.",
       Boolean(error),
     );
     if (!error) await loadAddresses();
@@ -537,7 +538,7 @@ $("#customer-addresses").addEventListener("click", async (event) => {
       .eq("customer_id", currentCustomer.id);
     setFeedback(
       target,
-      error ? error.message : "Endereço principal atualizado.",
+      error ? translateErrorMessage(error.message) : "Endereço principal atualizado.",
       Boolean(error),
     );
     if (!error) await loadAddresses();
@@ -554,7 +555,7 @@ $("#customer-favorites").addEventListener("click", async (event) => {
     .eq("customer_id", currentCustomer.id);
   setFeedback(
     $("#favorites-feedback"),
-    error ? error.message : "Produto removido dos favoritos.",
+    error ? translateErrorMessage(error.message) : "Produto removido dos favoritos.",
     Boolean(error),
   );
   if (!error) await loadFavorites();
@@ -613,7 +614,7 @@ $("#customer-orders").addEventListener("click", async (event) => {
   } catch (error) {
     setFeedback(
       feedback,
-      error.message || "Não foi possível repetir este pedido.",
+      translateErrorMessage(error.message) || "Não foi possível repetir este pedido.",
       true,
     );
     button.disabled = false;
@@ -623,7 +624,7 @@ $("#customer-orders").addEventListener("click", async (event) => {
 
 $("#customer-logout").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
-  if (error) return setFeedback(feedback, error.message, true);
+  if (error) return setFeedback(feedback, translateErrorMessage(error.message), true);
   currentUser = null;
   currentCustomer = null;
   showAuth("Você saiu da sua conta.");
@@ -656,13 +657,13 @@ if (!isSupabaseConfigured || !supabase) {
     ) {
       queueMicrotask(() =>
         loadAccount(session.user).catch((error) =>
-          showAuth(error.message, true),
+          showAuth(translateErrorMessage(error.message), true),
         ),
       );
     }
   });
   supabase.auth.getSession().then(({ data, error }) => {
-    if (error) return showAuth(error.message, true);
+    if (error) return showAuth(translateErrorMessage(error.message), true);
     if (data.session?.user)
       loadAccount(data.session.user).catch((loadError) =>
         showAuth(loadError.message, true),
