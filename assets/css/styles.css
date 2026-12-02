@@ -3174,3 +3174,46 @@ button.primary:hover,
 .header-actions .tracking-header-link {
     border-color: #e6ece6;
 }
+
+/* ACABAMENTO GLOBAL — BOTÕES MAIS SUAVES, SEM COLORIR FUNDOS DE SEÇÕES */
+button,
+[role="button"],
+input[type="button"],
+input[type="submit"],
+input[type="reset"] {
+    transition: background-color .2s ease, background-image .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, transform .18s ease;
+}
+button:focus-visible,
+[role="button"]:focus-visible,
+input[type="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="reset"]:focus-visible {
+    outline: 3px solid rgba(106, 169, 139, .28);
+    outline-offset: 2px;
+}
+button:active:not(:disabled),
+[role="button"]:active,
+input[type="button"]:active:not(:disabled),
+input[type="submit"]:active:not(:disabled),
+input[type="reset"]:active:not(:disabled) {
+    transform: translateY(1px);
+}
+/* Tons verdes suavizados somente nos botões principais */
+button.btn-primary,
+.btn-primary,
+button.primary,
+.primary-button,
+.search button,
+.cart-head button,
+.add-button {
+    box-shadow: 0 3px 10px rgba(69, 125, 91, .12) !important;
+}
+button.btn-primary:hover,
+.btn-primary:hover,
+button.primary:hover,
+.primary-button:hover,
+.search button:hover,
+.cart-head button:hover,
+.add-button:hover {
+    filter: brightness(1.045);
+}
