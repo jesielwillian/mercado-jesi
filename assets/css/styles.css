@@ -3144,3 +3144,33 @@ button.primary:hover,
 .product-favorite-button:hover { border-color:#efc5ca; color:#df4654; transform:scale(1.07); }
 .product-favorite-button.is-favorite { background:#fff0f1; border-color:#f2c5cb; color:#df4654; }
 .product-favorite-button:disabled { cursor:wait; opacity:.6; }
+
+/* Ajuste solicitado: retirar fundos verdes de elementos que não são botões */
+.category-card span,
+.category-card:hover span,
+.category-card.active span,
+.product-category,
+.header-actions .tracking-header-link,
+.header-actions .tracking-header-link:hover,
+.product-not-found-icon {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+.category-card span {
+    border: 1px solid #e6ece6;
+}
+
+.category-card:hover span,
+.category-card.active span {
+    color: var(--green-dark);
+}
+
+.product-category {
+    border-color: #e6ece6;
+    color: var(--muted);
+}
+
+.header-actions .tracking-header-link {
+    border-color: #e6ece6;
+}
