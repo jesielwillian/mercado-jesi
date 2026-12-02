@@ -823,6 +823,7 @@
     display: grid;
   }
 }
+
 /* AJUSTE VISUAL — ABAS E BOTÕES DA ÁREA DO CLIENTE */
 .customer-auth-tabs {
   background: transparent !important;
@@ -831,6 +832,7 @@
   gap: 7px !important;
   padding: 0 !important;
 }
+
 .customer-auth-tabs button,
 .customer-auth-tabs button:hover {
   border: 1px solid #e1e5e2 !important;
@@ -841,6 +843,7 @@
   min-height: 44px;
   transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
 }
+
 .customer-auth-tabs button.is-active,
 .customer-auth-tabs button.is-active:hover {
   background: #dcebe1 !important;
@@ -848,21 +851,25 @@
   box-shadow: 0 2px 7px rgba(100, 142, 115, .08) !important;
   color: #648E73 !important;
 }
+
 .customer-auth-tabs button:active,
 .customer-primary-button:active,
 .customer-text-button:active {
   transform: translateY(1px);
 }
+
 .customer-primary-button {
   background: linear-gradient(135deg, #648E73, #648E73) !important;
   border: 1px solid #648E73 !important;
   box-shadow: 0 3px 9px rgba(100, 142, 115, .12) !important;
   transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
 }
+
 .customer-primary-button:hover {
   background: linear-gradient(135deg, #648E73, #648E73) !important;
   box-shadow: 0 5px 12px rgba(100, 142, 115, .16) !important;
 }
+
 .customer-text-button:hover {
   background: #f0f2f1 !important;
 }
@@ -874,14 +881,27 @@
 .customer-page.customer-authenticated .customer-security-note {
   display: none !important;
 }
+
 .customer-page.customer-authenticated .customer-dashboard {
   display: block;
 }
 
 /* Um único verde suave para toda a área do cliente. */
-.customer-page { --customer-green: #648E73; }
-.customer-page .customer-welcome { background: var(--customer-green); }
+.customer-page {
+  --customer-green: #648E73;
+}
+
+.customer-page .customer-welcome {
+  background: var(--customer-green);
+}
+
 .customer-page .customer-primary-button,
 .customer-page .customer-small-button:not(.danger),
-.customer-page .customer-tabs button.is-active { background: var(--customer-green); }
-.customer-page .customer-primary-button:hover { background: #557E64; }
+.customer-page .customer-tabs button.is-active {
+  background: var(--customer-green);
+  color: #f0f2f1
+}
+
+.customer-page .customer-primary-button:hover {
+  background: #557E64;
+}
