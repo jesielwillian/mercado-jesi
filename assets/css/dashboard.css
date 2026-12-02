@@ -2660,7 +2660,7 @@ option {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23347b59' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") !important;
     background-position: right 12px center !important;
     background-repeat: no-repeat !important;
-    background-size: 13px 13px !important;
+    background-size: 10px 10px !important;
     border: 1px solid #dce8de !important;
     border-radius: 10px !important;
     box-shadow: 0 1px 2px rgba(100, 142, 115, .035);
@@ -5179,14 +5179,14 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
 .dashboard-body input[type="checkbox"] {
     appearance: none !important;
     -webkit-appearance: none !important;
-    width: 18px !important;
-    height: 18px !important;
-    min-width: 18px !important;
-    min-height: 18px !important;
-    flex: 0 0 18px !important;
+    width: 14px !important;
+    height: 14px !important;
+    min-width: 14px !important;
+    min-height: 14px !important;
+    flex: 0 0 14px !important;
     margin: 0 2px 0 0 !important;
     border: 1.5px solid #a9c0b1 !important;
-    border-radius: 5px !important;
+    border-radius: 4px !important;
     background: #ffffff !important;
     box-shadow: 0 2px 6px rgba(35, 72, 52, .08) !important;
     cursor: pointer !important;
@@ -5198,12 +5198,12 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
 
 .dashboard-body input[type="checkbox"]:hover {
     border-color: #648E73 !important;
-    box-shadow: 0 0 0 3px rgba(100, 142, 115, .12) !important;
+    box-shadow: 0 0 0 2px rgba(100, 142, 115, .12) !important;
 }
 
 .dashboard-body input[type="checkbox"]:focus-visible {
     outline: none !important;
-    box-shadow: 0 0 0 3px rgba(100, 142, 115, .18) !important;
+    box-shadow: 0 0 0 2px rgba(100, 142, 115, .18) !important;
 }
 
 .dashboard-body input[type="checkbox"]:checked {

@@ -998,12 +998,12 @@
 .customer-check-label input[type="checkbox"] {
   appearance: none !important;
   -webkit-appearance: none !important;
-  width: 18px !important;
-  height: 18px !important;
-  min-width: 18px !important;
-  min-height: 18px !important;
+  width: 14px !important;
+  height: 14px !important;
+  min-width: 14px !important;
+  min-height: 14px !important;
   border: 1.5px solid #a9c0b1 !important;
-  border-radius: 5px !important;
+  border-radius: 4px !important;
   background: #fff !important;
   box-shadow: 0 2px 6px rgba(35,72,52,.08) !important;
   cursor: pointer !important;
@@ -1013,15 +1013,15 @@
 
 .customer-check-label input[type="checkbox"]:hover {
   border-color: #648E73 !important;
-  box-shadow: 0 0 0 3px rgba(100,142,115,.12) !important;
+  box-shadow: 0 0 0 2px rgba(100,142,115,.12) !important;
 }
 
 .customer-check-label input[type="checkbox"]:checked {
   border-color: #648E73 !important;
   background: #648E73 !important;
-  box-shadow: 0 3px 8px rgba(100,142,115,.22) !important;
+  box-shadow: 0 2px 6px rgba(100,142,115,.18) !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3 6.5 11.5 12.9 4.8' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
-  background-size: 13px 13px !important;
+  background-size: 10px 10px !important;
 }
