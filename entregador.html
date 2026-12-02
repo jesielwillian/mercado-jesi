@@ -12,17 +12,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="assets/css/driver.css">
-</head>
+  <link rel="stylesheet" href="./assets/css/button-theme.css?v=20261201-2">\n</head>
 <body class="driver-page">
   <div class="driver-layout">
     <header class="driver-topbar">
       <a class="driver-brand" href="index.html" aria-label="Mercado Jesi - início">
-        <span class="driver-brand-mark"><i class="fa-solid fa-basket-shopping"></i></span>
+        <span class="driver-brand-mark"><i class="fa-basket-shopping fa-solid"></i></span>
         <span><strong>Mercado Jesi</strong><small>OPERAÇÃO DE ENTREGAS</small></span>
       </a>
       <div class="driver-top-actions">
-        <span class="driver-secure"><i class="fa-solid fa-shield-halved"></i> Área segura</span>
-        <a class="driver-store-link" href="index.html"><i class="fa-solid fa-arrow-left"></i><span>Voltar à loja</span></a>
+        <span class="driver-secure"><i class="fa-shield-halved fa-solid"></i> Área segura</span>
+        <a class="driver-store-link" href="index.html"><i class="fa-arrow-left fa-solid"></i><span>Voltar à loja</span></a>
       </div>
     </header>
 
@@ -39,7 +39,7 @@
 </div>
       </section>
 
-      <section class="driver-card driver-auth-card" id="driver-auth-card">
+      <section class="driver-auth-card driver-card" id="driver-auth-card">
         <div class="driver-section-heading">
           <div class="driver-heading-icon"><i class="fa-solid fa-user-lock"></i></div>
           <div>
@@ -49,25 +49,25 @@
         </div>
         <form id="driver-login-form" class="driver-form">
           <label class="driver-field"><span>E-mail</span><div class="driver-input-wrap">
-<i class="fa-regular fa-envelope"></i><input id="driver-email" type="email" placeholder="seuemail@exemplo.com" autocomplete="username" required>
+<i class="fa-envelope fa-regular"></i><input id="driver-email" type="email" placeholder="seuemail@exemplo.com" autocomplete="username" required>
 </div></label>
           <label class="driver-field"><span>Senha</span><div class="driver-input-wrap">
-<i class="fa-solid fa-lock"></i><input id="driver-password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+<i class="fa-lock fa-solid"></i><input id="driver-password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
 </div></label>
-          <div class="driver-form-action"><button class="driver-btn primary" id="driver-login" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Entrar no painel</button></div>
+          <div class="driver-form-action"><button class="driver-btn primary" id="driver-login" type="submit"><i class="fa-right-to-bracket fa-solid"></i> Entrar no painel</button></div>
         </form>
         <p class="driver-message" id="driver-auth-message" role="status" hidden></p>
         <div class="driver-login-note">
-<i class="fa-solid fa-circle-info"></i> Sua localização só será compartilhada durante uma entrega ativa e após sua autorização.</div>
+<i class="fa-circle-info fa-solid"></i> Sua localização só será compartilhada durante uma entrega ativa e após sua autorização.</div>
       </section>
 
-      <section class="driver-panel driver-hidden" id="driver-panel">
+      <section class="driver-hidden driver-panel" id="driver-panel">
         <div class="driver-session-card">
           <div class="driver-session-avatar"><i class="fa-solid fa-user"></i></div>
           <div class="driver-session-copy">
-<span class="driver-eyebrow">SESSÃO ATIVA</span><strong id="driver-name">Entregador</strong><small><i class="fa-solid fa-circle-check"></i> Conta autenticada</small>
+<span class="driver-eyebrow">SESSÃO ATIVA</span><strong id="driver-name">Entregador</strong><small><i class="fa-circle-check fa-solid"></i> Conta autenticada</small>
 </div>
-          <button class="driver-btn outline" id="driver-logout" type="button"><i class="fa-solid fa-arrow-right-from-bracket"></i> Sair</button>
+          <button class="driver-btn outline" id="driver-logout" type="button"><i class="fa-arrow-right-from-bracket fa-solid"></i> Sair</button>
         </div>
 
         <div class="driver-section-title">
@@ -75,23 +75,23 @@
 <span class="driver-eyebrow">SUA OPERAÇÃO</span><h2>Minhas entregas</h2>
 <p>Pedidos vinculados à sua conta de entregador.</p>
 </div>
-<button class="driver-btn outline refresh-btn" id="driver-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar</button>
+<button class="driver-btn outline refresh-btn" id="driver-refresh" type="button"><i class="fa-rotate fa-solid"></i> Atualizar</button>
 </div>
         <div class="driver-info-strip">
-<span class="driver-info-icon"><i class="fa-solid fa-location-dot"></i></span><p>Para iniciar o rastreamento, o pedido precisa estar com status <strong>Pronto</strong>. O GPS será compartilhado enquanto a entrega estiver ativa.</p>
+<span class="driver-info-icon"><i class="fa-location-dot fa-solid"></i></span><p>Para iniciar o rastreamento, o pedido precisa estar com status <strong>Pronto</strong>. O GPS será compartilhado enquanto a entrega estiver ativa.</p>
 </div>
         <div id="driver-deliveries" class="driver-order-list"><div class="driver-empty">
-<span><i class="fa-solid fa-box-open"></i></span><strong>Carregando seus pedidos…</strong><small>Estamos consultando as entregas vinculadas à sua conta.</small>
+<span><i class="fa-box-open fa-solid"></i></span><strong>Carregando seus pedidos…</strong><small>Estamos consultando as entregas vinculadas à sua conta.</small>
 </div></div>
         <p class="driver-message" id="driver-message" role="status" hidden></p>
         <div class="driver-foot">
-<i class="fa-solid fa-mobile-screen-button"></i><span>Mantenha esta página aberta durante a entrega. O navegador pode limitar a localização em segundo plano. O compartilhamento utiliza a permissão de localização deste dispositivo.</span>
+<i class="fa-mobile-screen-button fa-solid"></i><span>Mantenha esta página aberta durante a entrega. O navegador pode limitar a localização em segundo plano. O compartilhamento utiliza a permissão de localização deste dispositivo.</span>
 </div>
       </section>
-      <footer class="driver-footer"><span>© Mercado Jesi</span><span><i class="fa-solid fa-leaf"></i> Entregas com cuidado e agilidade</span></footer>
+      <footer class="driver-footer"><span>© Mercado Jesi</span><span><i class="fa-leaf fa-solid"></i> Entregas com cuidado e agilidade</span></footer>
     </main>
   </div>
   <script type="module" src="assets/js/driver-tracking.js"></script>
 <script type="module" src="assets/js/date-calendar-icons.js"></script>
-</body>
+  <script src="./assets/js/button-theme.js?v=20261201-2" defer></script>\n</body>
 </html>
