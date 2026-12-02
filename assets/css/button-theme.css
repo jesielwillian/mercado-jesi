@@ -1,11 +1,9 @@
-/* Mercado Jesi | Tema global dos botões
-   Paleta alinhada ao botão principal da página inicial. */
-
+/* Mercado Jesi | Tema global dos botões */
 :root {
-    --mj-button-green: #2c684b;
-    --mj-button-green-dark: #214e39;
-    --mj-button-green-hover: #367e5a;
-    --mj-button-shadow: 0 5px 14px rgba(33, 78, 57, .16);
+    --mj-button-green: #438765;
+    --mj-button-green-dark: #347354;
+    --mj-button-green-hover: #559a78;
+    --mj-button-shadow: 0 4px 12px rgba(52, 115, 84, .14);
 }
 
 .mj-btn-theme,
@@ -13,7 +11,7 @@
 .dashboard-body .business-admin .ba-actions > button.ba-btn[data-active],
 .dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user] {
     background-color: var(--mj-button-green) !important;
-    background-image: linear-gradient(110deg, transparent 0%, transparent 38%, rgba(255, 255, 255, .34) 50%, transparent 62%), linear-gradient(135deg, var(--mj-button-green), var(--mj-button-green-dark)) !important;
+    background-image: linear-gradient(110deg, transparent 0%, transparent 38%, rgba(255, 255, 255, .32) 50%, transparent 62%), linear-gradient(135deg, var(--mj-button-green), var(--mj-button-green-dark)) !important;
     background-position: -180% 0, 0 0 !important;
     background-repeat: no-repeat !important;
     background-size: 220% 100%, 100% 100% !important;
@@ -27,18 +25,18 @@
     background-color: var(--mj-button-green-hover) !important;
     background-position: 180% 0, 0 0 !important;
     border-color: var(--mj-button-green) !important;
-    box-shadow: 0 8px 20px rgba(33, 78, 57, .24) !important;
-    filter: brightness(1.04) !important;
-    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 16px rgba(52, 115, 84, .2) !important;
+    filter: brightness(1.03) !important;
+    transform: translateY(-1px) !important;
 }
 
 .mj-btn-theme:active:not(:disabled) {
-    box-shadow: 0 3px 8px rgba(33, 78, 57, .18) !important;
+    box-shadow: 0 2px 7px rgba(52, 115, 84, .16) !important;
     transform: translateY(0) !important;
 }
 
 .mj-btn-theme:focus-visible {
-    outline: 3px solid rgba(54, 126, 90, .28) !important;
+    outline: 3px solid rgba(85, 154, 120, .28) !important;
     outline-offset: 3px !important;
 }
 
@@ -52,13 +50,9 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .mj-btn-theme {
-        transition: none !important;
-    }
+    .mj-btn-theme { transition: none !important; }
 }
 
 @media (max-width: 600px) {
-    .mj-btn-theme {
-        min-height: 36px;
-    }
+    .mj-btn-theme { min-height: 36px; }
 }
