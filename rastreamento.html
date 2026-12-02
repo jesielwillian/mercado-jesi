@@ -1301,47 +1301,47 @@
         display: none;
     }
   </style>
-</head>
+  <link rel="stylesheet" href="./assets/css/button-theme.css?v=20261201-2">\n</head>
 
 <body>
   <main class="track-page">
     <div class="track-wrap">
       <header class="track-brandbar">
         <a href="./index.html" aria-label="Mercado Jesi - página inicial"><img src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi"></a>
-        <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Acompanhe seu pedido pelo código</span>
+        <span><i class="fa-shield-heart fa-solid" aria-hidden="true"></i> Acompanhe seu pedido pelo código</span>
       </header>
-      <a class="track-back" href="./index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar à loja</a>
+      <a class="track-back" href="./index.html"><i class="fa-arrow-left fa-solid" aria-hidden="true"></i> Voltar à loja</a>
       <section class="track-card" aria-labelledby="track-title">
         <div class="track-head">
-          <span class="track-welcome-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
+          <span class="track-welcome-icon"><i class="fa-bag-shopping fa-solid" aria-hidden="true"></i></span>
           <span class="eyebrow">MERCADO JESI · RASTREAMENTO DE PEDIDOS</span>
           <h1 id="track-title">Acompanhe seu pedido</h1>
           <p>Digite o código de rastreamento que recebeu ao finalizar sua compra. Você pode voltar aqui sempre que quiser para consultar as atualizações do pedido.</p>
           <div class="track-benefits">
-<span><i class="fa-solid fa-key"></i> Sem cadastro ou senha</span><span><i class="fa-solid fa-rotate"></i> Atualização automática</span>
+<span><i class="fa-key fa-solid"></i> Sem cadastro ou senha</span><span><i class="fa-rotate fa-solid"></i> Atualização automática</span>
 </div>
         </div>
         <div id="track-saved-code" class="track-saved-code" hidden>
           <div class="track-saved-code-heading">
-<span><i class="fa-solid fa-bookmark" aria-hidden="true"></i> SEUS PEDIDOS SALVOS NESTE DISPOSITIVO</span><button type="button" id="track-clear-saved-codes" class="track-clear-saved-codes"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Limpar lista</button>
+<span><i class="fa-bookmark fa-solid" aria-hidden="true"></i> SEUS PEDIDOS SALVOS NESTE DISPOSITIVO</span><button type="button" id="track-clear-saved-codes" class="track-clear-saved-codes"><i class="fa-solid fa-trash-can" aria-hidden="true"></i> Limpar lista</button>
 </div>
           <div id="track-saved-code-list" class="track-saved-code-list"></div>
           <p id="track-saved-code-feedback" class="track-saved-code-feedback" role="status" aria-live="polite"></p>
         </div>
         <section class="track-phone-lookup" aria-labelledby="phone-lookup-title">
           <div class="track-phone-lookup-head">
-            <strong id="phone-lookup-title"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Esqueceu o código?</strong>
+            <strong id="phone-lookup-title"><i class="fa-mobile-screen-button fa-solid" aria-hidden="true"></i> Esqueceu o código?</strong>
             <p>Consulte seus pedidos antigos e recentes usando o telefone informado na compra. Enviaremos um código de confirmação para o e-mail cadastrado na compra.</p>
           </div>
           <form id="phone-lookup-form" class="track-form">
             <label class="wide" for="lookup-phone">Telefone usado na compra</label>
             <input class="wide" id="lookup-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="(00) 00000-0000">
-            <button class="track-btn wide" type="submit" id="send-phone-code"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Enviar código por e-mail</button>
+            <button class="track-btn wide" type="submit" id="send-phone-code"><i class="fa-envelope fa-solid" aria-hidden="true"></i> Enviar código por e-mail</button>
           </form>
           <form id="phone-verify-form" class="track-form" hidden>
             <label class="wide" for="phone-otp">Código recebido por e-mail</label>
             <input class="wide" id="phone-otp" name="token" type="text" inputmode="numeric" autocomplete="one-time-code" required minlength="6" maxlength="8" placeholder="Digite o código de confirmação">
-            <button class="track-btn wide" type="submit"><i class="fa-solid fa-lock-open" aria-hidden="true"></i> Confirmar e ver meus pedidos</button>
+            <button class="track-btn wide" type="submit"><i class="fa-lock-open fa-solid" aria-hidden="true"></i> Confirmar e ver meus pedidos</button>
           </form>
           <p id="phone-lookup-message" class="track-phone-message" role="status" aria-live="polite"></p>
           <div id="phone-orders-list" class="track-phone-orders" hidden></div>
@@ -1349,10 +1349,10 @@
         <form id="track-form" class="track-form">
           <label class="wide" for="tracking_code">Código de rastreamento</label>
           <input class="wide" id="tracking_code" name="tracking_code" type="text" required minlength="24" maxlength="128" autocomplete="off" spellcheck="false" placeholder="Cole aqui seu código de rastreamento">
-          <button class="track-btn wide" type="submit"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> Acompanhar pedido</button>
+          <button class="track-btn wide" type="submit"><i class="fa-magnifying-glass fa-solid" aria-hidden="true"></i> Acompanhar pedido</button>
         </form>
-        <p class="track-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Você também pode recuperar seus pedidos pelo telefone verificado acima, sem precisar guardar o código.</span></p>
-        <div id="track-result" class="track-result hidden" aria-live="polite"></div>
+        <p class="track-note"><i class="fa-circle-info fa-solid" aria-hidden="true"></i><span>Você também pode recuperar seus pedidos pelo telefone verificado acima, sem precisar guardar o código.</span></p>
+        <div id="track-result" class="hidden track-result" aria-live="polite"></div>
       </section>
     </div>
   </main>
@@ -1360,6 +1360,6 @@
 <script type="module" src="assets/js/customer-orders-lookup.js"></script>
 <script type="module" src="assets/js/phone-mask.js"></script>
 <script type="module" src="assets/js/date-calendar-icons.js"></script>
-</body>
+  <script src="./assets/js/button-theme.js?v=20261201-2" defer></script>\n</body>
 
 </html>

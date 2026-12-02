@@ -72,6 +72,7 @@ function setBusy(form, busy, label = "Processando...") {
   }
 }
 function showAuth(message = "", isError = false) {
+  document.body.classList.remove("is-authenticated");
   authCard.hidden = false;
   dashboard.hidden = true;
   $(".customer-auth-tabs").hidden = false;
@@ -79,6 +80,7 @@ function showAuth(message = "", isError = false) {
   setFeedback(feedback, message, isError);
 }
 function showDashboard() {
+  document.body.classList.add("is-authenticated");
   authCard.hidden = true;
   dashboard.hidden = false;
   setFeedback(feedback, "");
@@ -100,6 +102,7 @@ function switchAuthTab(tab) {
   setFeedback(feedback, "");
 }
 function showRecovery() {
+  document.body.classList.remove("is-authenticated");
   authCard.hidden = false;
   dashboard.hidden = true;
   $(".customer-auth-tabs").hidden = true;

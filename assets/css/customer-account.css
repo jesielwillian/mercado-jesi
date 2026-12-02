@@ -823,3 +823,17 @@
     display: grid;
   }
 }
+
+/* Estado autenticado: manter a área principal dedicada ao painel do cliente. */
+.customer-page.is-authenticated .customer-welcome,
+.customer-page.is-authenticated .customer-security-note {
+  display: none !important;
+}
+
+.customer-page.is-authenticated .customer-main {
+  padding-top: 28px;
+}
+
+.customer-page.is-authenticated .customer-dashboard {
+  margin-top: 0;
+}
