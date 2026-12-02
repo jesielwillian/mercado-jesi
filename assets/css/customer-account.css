@@ -4,7 +4,7 @@
   min-height: 100vh
 }
 
-.customer-page [hidden] {
+\n.customer-page [hidden] {
   display: none !important
 }
 
@@ -680,7 +680,6 @@
   }
 }
 
-/* Abas de autenticação: cores alternadas conforme a opção selecionada. */
 .customer-auth-tabs {
   background: #edf4ee;
   border: 1px solid #e1ebe2;
@@ -690,37 +689,21 @@
 }
 
 .customer-auth-tabs button {
-  background: #f4df83;
-  border: 1px solid #ead477;
+  border: 1px solid transparent;
   border-radius: 10px;
-  color: #5e4c16;
   min-height: 43px;
-  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, transform .2s ease;
+  transition: .2s ease;
 }
 
 .customer-auth-tabs button:hover {
-  background: #f8e9aa;
-  border-color: #dfc65e;
-  color: #4e4018;
-  transform: translateY(-1px);
+  color: #176b43;
+  background: #ffffffa8;
 }
 
 .customer-auth-tabs button.is-active {
   background: #176b43;
-  border-color: #176b43;
   box-shadow: 0 5px 13px #176b4328;
   color: #fff;
-}
-
-.customer-auth-tabs button.is-active:hover {
-  background: #125936;
-  border-color: #125936;
-  color: #fff;
-}
-
-/* O atributo hidden precisa prevalecer sobre qualquer display definido nos cards. */
-.customer-page [hidden] {
-  display: none !important;
 }
 
 .customer-primary-button {
@@ -840,17 +823,46 @@
     display: grid;
   }
 }
-
-/* Estado autenticado: manter a área principal dedicada ao painel do cliente. */
-.customer-page.is-authenticated .customer-welcome,
-.customer-page.is-authenticated .customer-security-note {
-  display: none !important;
+/* AJUSTE VISUAL — ABAS E BOTÕES DA ÁREA DO CLIENTE */
+.customer-auth-tabs {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 7px !important;
+  padding: 0 !important;
 }
-
-.customer-page.is-authenticated .customer-main {
-  padding-top: 28px;
+.customer-auth-tabs button,
+.customer-auth-tabs button:hover {
+  border: 1px solid #e1e5e2 !important;
+  border-radius: 11px !important;
+  background: #eef0ef !important;
+  box-shadow: none !important;
+  color: #59645d !important;
+  min-height: 44px;
+  transition: background .2s ease, color .2s ease, border-color .2s ease, transform .2s ease;
 }
-
-.customer-page.is-authenticated .customer-dashboard {
-  margin-top: 0;
+.customer-auth-tabs button.is-active,
+.customer-auth-tabs button.is-active:hover {
+  background: #dcebe1 !important;
+  border-color: #c9dfd0 !important;
+  box-shadow: 0 2px 7px rgba(48, 91, 65, .08) !important;
+  color: #315f45 !important;
+}
+.customer-auth-tabs button:active,
+.customer-primary-button:active,
+.customer-text-button:active {
+  transform: translateY(1px);
+}
+.customer-primary-button {
+  background: linear-gradient(135deg, #6fa889, #5b9475) !important;
+  border: 1px solid #5b9475 !important;
+  box-shadow: 0 3px 9px rgba(69, 125, 91, .12) !important;
+  transition: background .2s ease, box-shadow .2s ease, transform .2s ease;
+}
+.customer-primary-button:hover {
+  background: linear-gradient(135deg, #79b293, #659d7f) !important;
+  box-shadow: 0 5px 12px rgba(69, 125, 91, .16) !important;
+}
+.customer-text-button:hover {
+  background: #f0f2f1 !important;
 }
