@@ -2,21 +2,21 @@
 
 
 :root {
-    --green: #2c684b;
-    --green-dark: #214e39;
-    --ink: #2b3831;
+    --green: #648E73;
+    --green-dark: #648E73;
+    --ink: #648E73;
     --line: #e5ebe5;
     --muted: #718077;
     --yellow: #f4d64e;
-    --soft-green: #6aa98b;
+    --soft-green: #648E73;
     --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
+    --soft-green-dark: #648E73;
     --soft-green-light: #edf7f1;
 }
 
 * {
     box-sizing: border-box;
-    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-color: #648E73 #edf3ee;
     scrollbar-width: thin;
 }
 
@@ -177,7 +177,7 @@ body {
 }
 
 .admin-button {
-    background: #487961;
+    background: #648E73;
     border-radius: 9px;
     color: #fff;
     font-size: 12px;
@@ -187,7 +187,7 @@ body {
 }
 
 .admin-button:hover {
-    background: #3a6550;
+    background: #648E73;
 }
 
 .login-card h1 {
@@ -215,14 +215,14 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #9ab0a4;
+    background: #648E73;
     border: 3px solid #edf3ee;
     border-radius: 999px;
     min-height: 42px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #2c684b;
+    background: #648E73;
 }
 
 ::-webkit-scrollbar-corner {
@@ -290,14 +290,14 @@ label {
 .dashboard-body [data-action="toggle"].is-enable {
     background: #edf7f1 !important;
     border-color: #cfe5d8 !important;
-    color: #4d8065 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .category-toggle.is-enable:hover,
 .dashboard-body [data-action="toggle"].is-enable:hover {
     background: #e2f2e9 !important;
-    border-color: #bddac9 !important;
-    color: #3f6e56 !important;
+    border-color: #EEF2EF !important;
+    color: #648E73 !important;
 }
 
 /* Botões verdes principais: menos saturados e mais elegantes */
@@ -305,16 +305,16 @@ label {
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary,
 .dashboard-body .category-btn-primary {
-    background: linear-gradient(135deg,#6aa98b,#4f896f) !important;
-    border-color: #4f896f !important;
-    box-shadow: 0 7px 18px rgba(79,137,111,.14) !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border-color: #648E73 !important;
+    box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
 }
 
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary:hover,
 .dashboard-body .category-btn-primary:hover {
-    background: linear-gradient(135deg,#78b497,#5d987c) !important;
-    border-color: #5d987c !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border-color: #648E73 !important;
 }
 
 /* Estado ativo / sucesso em verde suave */
@@ -323,7 +323,7 @@ label {
 .dashboard-body .is-active,
 .dashboard-body .active,
 .dashboard-body [data-status="active"] {
-    color: #4d8065 !important;
+    color: #648E73 !important;
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
@@ -340,7 +340,7 @@ button.btn-primary:hover,
 .btn-primary:hover,
 button.primary:hover,
 .primary-button:hover {
-    background: linear-gradient(135deg,#78b497,#5d987c) !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
 }
 
 /* Fornecedores — ações suaves */

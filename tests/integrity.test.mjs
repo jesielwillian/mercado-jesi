@@ -34,7 +34,7 @@ test('processador WhatsApp não expõe token no frontend',()=>{
 test('service worker não intercepta o painel administrativo',()=>{
   const sw=read('sw.js');
   assert.match(sw,/url\.pathname\.startsWith\('\/admin\/'\)/);
-  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v10'/);
+  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v12'/);
   assert.match(sw,/fetch\(request, \{ cache: 'no-store' \}\)/);
 });
 
@@ -190,4 +190,14 @@ test('painel mantém layout horizontal em tablets e gaveta somente no celular',(
   assert.match(css,/\.main-area\s*\{[\s\S]*?margin-left:\s*208px/);
   assert.match(css,/\.mobile-menu,\s*\.sidebar-backdrop\s*\{[\s\S]*?display:\s*none/);
   assert.match(read('admin/dashboard.html'),/aria-controls="sidebar"/);
+});
+
+
+test('área do cliente separa autenticação do painel após login e usa verde suave único',()=>{
+  const account=read('assets/js/customer-account.js');
+  const css=read('assets/css/customer-account.css');
+  assert.match(account,/document\.body\.classList\.add\("customer-authenticated"\)/);
+  assert.match(account,/document\.body\.classList\.remove\("customer-authenticated"\)/);
+  assert.match(css,/customer-page\.customer-authenticated \.customer-auth-card/);
+  assert.match(css,/--customer-green: #648E73/);
 });

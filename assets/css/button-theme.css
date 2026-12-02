@@ -4,7 +4,7 @@
 /* Mercado Jesi — identidade individual para cada ação */
 
 .mj-btn-theme {
-    box-shadow: 0 5px 14px rgba(20,35,30,.08) !important;
+    box-shadow: 0 5px 14px rgba(100, 142, 115, .08) !important;
     transition: transform .18s ease,box-shadow .18s ease,background .18s ease,color .18s ease,border-color .18s ease !important;
 }
 
@@ -18,8 +18,8 @@
 }
 
 .mj-action-save {
-    background: linear-gradient(135deg,#36986f,#227251) !important;
-    border-color: #227251 !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border-color: #648E73 !important;
     color: #fff !important;
 }
 
@@ -66,8 +66,8 @@
 }
 
 .mj-action-enable {
-    background: linear-gradient(135deg,#62a98a,#3e8464) !important;
-    border-color: #3e8464 !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border-color: #648E73 !important;
     color: #fff !important;
 }
 
@@ -206,14 +206,14 @@
 .dashboard-body [data-action="toggle"].is-enable {
     background: #edf7f1 !important;
     border-color: #cfe5d8 !important;
-    color: #4d8065 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .category-toggle.is-enable:hover,
 .dashboard-body [data-action="toggle"].is-enable:hover {
     background: #e2f2e9 !important;
-    border-color: #bddac9 !important;
-    color: #3f6e56 !important;
+    border-color: #EEF2EF !important;
+    color: #648E73 !important;
 }
 
 /* Botões verdes principais: menos saturados e mais elegantes */
@@ -221,16 +221,16 @@
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary,
 .dashboard-body .category-btn-primary {
-    background: linear-gradient(135deg,#6aa98b,#4f896f) !important;
-    border-color: #4f896f !important;
-    box-shadow: 0 7px 18px rgba(79,137,111,.14) !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border-color: #648E73 !important;
+    box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
 }
 
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary:hover,
 .dashboard-body .category-btn-primary:hover {
-    background: linear-gradient(135deg,#78b497,#5d987c) !important;
-    border-color: #5d987c !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border-color: #648E73 !important;
 }
 
 /* Estado ativo / sucesso em verde suave */
@@ -239,15 +239,15 @@
 .dashboard-body .is-active,
 .dashboard-body .active,
 .dashboard-body [data-status="active"] {
-    color: #4d8065 !important;
+    color: #648E73 !important;
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
 
 :root {
-    --soft-green: #6aa98b;
+    --soft-green: #648E73;
     --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
+    --soft-green-dark: #648E73;
     --soft-green-light: #edf7f1;
 }
 
@@ -263,7 +263,7 @@ button.btn-primary:hover,
 .btn-primary:hover,
 button.primary:hover,
 .primary-button:hover {
-    background: linear-gradient(135deg,#78b497,#5d987c) !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
 }
 
 /* AJUSTE FINAL — ações suaves */
@@ -323,7 +323,7 @@ button.primary:hover,
 .dashboard-body .business-admin .ba-actions > button.ba-btn[data-active].mj-action-enable {
     background: #edf5ef !important;
     border-color: #dce9df !important;
-    color: #64836d !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .business-admin .ba-actions > button.ba-btn[data-active]:hover:not(:disabled) {

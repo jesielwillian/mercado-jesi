@@ -13,10 +13,10 @@
     --panel: #fff;
     --text: var(--ink);
     --font-ui: "Nunito", sans-serif;
-    --green: #487961;
-    --green-dark: #3a6550;
+    --green: #648E73;
+    --green-dark: #648E73;
     --green-soft: #edf5ef;
-    --ink: #344239;
+    --ink: #648E73;
     --line: #e5ece6;
     --muted: #718078;
     --action-danger: #d85b5b;
@@ -25,21 +25,21 @@
     --action-edit-dark: #5847bb;
     --action-neutral: #68766e;
     --action-neutral-dark: #5a635e;
-    --action-save: #398262;
-    --action-save-dark: #2c684b;
+    --action-save: #648E73;
+    --action-save-dark: #648E73;
     --action-update: #2f7fc4;
     --action-update-dark: #2468a5;
     --action-warning: #c88a1a;
     --action-warning-dark: #a96f0d;
-    --soft-green: #6aa98b;
+    --soft-green: #648E73;
     --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
+    --soft-green-dark: #648E73;
     --soft-green-light: #edf7f1;
 }
 
 * {
     box-sizing: border-box;
-    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-color: #648E73 #edf3ee;
     scrollbar-width: thin;
 }
 
@@ -113,7 +113,7 @@ select {
 }
 
 .store-status i {
-    background: #489b72;
+    background: #648E73;
     border-radius: 50%;
     display: inline-block;
     height: 7px;
@@ -380,7 +380,7 @@ select {
 
 .metric-icon.green {
     background: #e8f5ec;
-    color: #327955;
+    color: #648E73;
 }
 
 .metric-icon.yellow {
@@ -420,7 +420,7 @@ select {
 }
 
 .positive {
-    color: #3c8b64;
+    color: #648E73;
 }
 
 .neutral {
@@ -499,7 +499,7 @@ select {
 }
 
 .chart-bars i {
-    background: linear-gradient(180deg, #6fa084, #2c684b);
+    background: linear-gradient(180deg, #648E73, #648E73);
     border-radius: 6px 6px 2px 2px;
     max-width: 37px;
     width: 8%;
@@ -629,7 +629,7 @@ td {
 
 .status.done {
     background: #e8f5ec;
-    color: #327955;
+    color: #648E73;
 }
 
 .mobile-menu {
@@ -637,7 +637,7 @@ td {
 }
 
 .dashboard-toast {
-    background: #254334;
+    background: #648E73;
     border-radius: 10px;
     bottom: 20px;
     color: #fff;
@@ -930,7 +930,7 @@ td {
 }
 
 .product-cell b {
-    color: #404e44;
+    color: #648E73;
     font-size: 10px;
 }
 
@@ -955,7 +955,7 @@ td {
 
 .product-status.is-active {
     background: #e8f5ec;
-    color: #327955;
+    color: #648E73;
 }
 
 .product-status.is-inactive {
@@ -1086,7 +1086,7 @@ td {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-    border-color: #7fa18c;
+    border-color: #648E73;
     box-shadow: 0 0 0 3px #176b4312;
 }
 
@@ -1128,11 +1128,11 @@ td {
 
 .image-upload:hover {
     background: #f6fbf7;
-    border-color: #7fa18c;
+    border-color: #648E73;
 }
 
 .image-upload:focus-within {
-    border-color: #7fa18c;
+    border-color: #648E73;
     box-shadow: 0 0 0 3px #176b4312;
 }
 
@@ -1363,7 +1363,7 @@ td {
 }
 
 .message-card-top h3 {
-    color: #3c4d43;
+    color: #648E73;
     font-size: 14px;
     margin: 9px 0 5px;
 }
@@ -1405,7 +1405,7 @@ td {
 
 .status-replied {
     background: #e8f5ec;
-    color: #327955;
+    color: #648E73;
 }
 
 .status-archived {
@@ -1474,7 +1474,7 @@ td {
 }
 
 .messages-empty b {
-    color: #4c5b52;
+    color: #648E73;
     display: block;
     font-size: 13px;
 }
@@ -1551,7 +1551,7 @@ td {
 }
 
 .empty-state strong {
-    color: #404e45;
+    color: #648E73;
     font-size: 14px;
 }
 
@@ -1602,7 +1602,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-    outline: 3px solid rgba(23, 107, 67, .14);
+    outline: 3px solid rgba(100, 142, 115, .14);
     outline-offset: 2px;
 }
 
@@ -1611,7 +1611,7 @@ textarea:focus-visible {
 /* navegação e status */
 
 .sidebar {
-    box-shadow: 4px 0 22px rgba(23, 65, 40, .035);
+    box-shadow: 4px 0 22px rgba(100, 142, 115, .035);
 }
 
 .store-status {
@@ -1623,8 +1623,8 @@ textarea:focus-visible {
 
 .store-status i {
     animation: storePulse 2.8s ease-out infinite;
-    background: #489b72;
-    box-shadow: 0 0 0 0 rgba(43, 166, 106, .22);
+    background: #648E73;
+    box-shadow: 0 0 0 0 rgba(100, 142, 115, .22);
     height: 7px;
     position: relative;
     width: 7px;
@@ -1632,7 +1632,7 @@ textarea:focus-visible {
 
 .store-status i::after {
     animation: storeWave 2.8s ease-out infinite;
-    border: 1px solid rgba(43, 166, 106, .28);
+    border: 1px solid rgba(100, 142, 115, .28);
     border-radius: 50%;
     content: "";
     inset: -7px;
@@ -1643,11 +1643,11 @@ textarea:focus-visible {
     0%,
   70%,
   100% {
-        box-shadow: 0 0 0 0 rgba(43, 166, 106, .20);
+        box-shadow: 0 0 0 0 rgba(100, 142, 115, .20);
     }
 
     35% {
-        box-shadow: 0 0 0 4px rgba(43, 166, 106, .07);
+        box-shadow: 0 0 0 4px rgba(100, 142, 115, .07);
     }
 }
 
@@ -1736,7 +1736,7 @@ textarea:focus-visible {
     background: #fff;
     border: 1px solid #e4ebe6;
     border-radius: 11px;
-    box-shadow: 0 5px 16px rgba(23, 65, 40, .05);
+    box-shadow: 0 5px 16px rgba(100, 142, 115, .05);
     cursor: pointer;
     display: grid;
     height: 38px;
@@ -1763,7 +1763,7 @@ textarea:focus-visible {
 
 .top-avatar {
     border: 1px solid #e5cf63;
-    box-shadow: 0 5px 16px rgba(23, 65, 40, .08);
+    box-shadow: 0 5px 16px rgba(100, 142, 115, .08);
     flex: 0 0 38px;
     height: 38px;
     min-width: 38px;
@@ -1776,7 +1776,7 @@ textarea:focus-visible {
     background: #fff;
     border: 1px solid var(--line);
     border-radius: 16px;
-    box-shadow: 0 18px 50px rgba(23, 65, 40, .14);
+    box-shadow: 0 18px 50px rgba(100, 142, 115, .14);
     overflow: hidden;
     position: absolute;
     right: 0;
@@ -1961,8 +1961,8 @@ textarea:focus-visible {
 .inventory-refresh,
 .cash-button,
 .pos-primary {
-    background: linear-gradient(135deg, #337152, #2c684b);
-    border: 1px solid #2c684b;
+    background: linear-gradient(135deg, #648E73, #648E73);
+    border: 1px solid #648E73;
     color: #fff;
 }
 
@@ -1971,8 +1971,8 @@ textarea:focus-visible {
 .inventory-refresh:hover,
 .cash-button:hover,
 .pos-primary:hover {
-    background: linear-gradient(135deg, #3b7c5d, #306c4f);
-    box-shadow: 0 8px 18px rgba(23, 107, 67, .14);
+    background: linear-gradient(135deg, #648E73, #648E73);
+    box-shadow: 0 8px 18px rgba(100, 142, 115, .14);
     transform: translateY(-1px);
 }
 
@@ -1980,7 +1980,7 @@ textarea:focus-visible {
 .inventory-secondary {
     background: #f6f9f6;
     border: 1px solid #dfe8e1;
-    color: #5b6a61;
+    color: #648E73;
 }
 
 .secondary-button:hover,
@@ -2034,7 +2034,7 @@ select {
     background-size: 14px !important;
     border: 1px solid #dfe8e1 !important;
     border-radius: 10px !important;
-    color: #4b5b52 !important;
+    color: #648E73 !important;
     min-height: 38px;
     padding: 9px 38px 9px 12px !important;
 }
@@ -2044,13 +2044,13 @@ select:hover {
 }
 
 select:focus {
-    border-color: #849f8d !important;
-    box-shadow: 0 0 0 3px rgba(23, 107, 67, .08);
+    border-color: #648E73 !important;
+    box-shadow: 0 0 0 3px rgba(100, 142, 115, .08);
 }
 
 option {
     background: #fff !important;
-    color: #38483e !important;
+    color: #648E73 !important;
 }
 
 /* corrigir módulos que estavam herdando o visual dark */
@@ -2094,18 +2094,18 @@ option {
 
 .inventory-status.is-ok {
     background: #eaf5ed !important;
-    color: #327955 !important;
+    color: #648E73 !important;
 }
 
 .inventory-modal {
     background: #fff !important;
     border-color: #e0e8e1 !important;
-    box-shadow: 0 18px 50px rgba(23, 65, 40, .14);
+    box-shadow: 0 18px 50px rgba(100, 142, 115, .14);
     color: var(--ink) !important;
 }
 
 .inventory-modal-backdrop {
-    background: rgba(18, 45, 29, .26) !important;
+    background: rgba(100, 142, 115, .26) !important;
 }
 
 .inventory-modal input,
@@ -2117,7 +2117,7 @@ option {
 
 .inventory-primary,
 .inventory-refresh {
-    background: linear-gradient(135deg, #337152, #2c684b) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     color: #fff !important;
 }
 
@@ -2133,8 +2133,8 @@ option {
 
 .dashboard-body input:focus,
 .dashboard-body textarea:focus {
-    border-color: #86a390;
-    box-shadow: 0 0 0 3px rgba(23, 107, 67, .08);
+    border-color: #648E73;
+    box-shadow: 0 0 0 3px rgba(100, 142, 115, .08);
 }
 
 .panel,
@@ -2297,21 +2297,21 @@ option {
 }
 
 .ba-btn {
-    background: linear-gradient(135deg, #337152, #2c684b) !important;
-    border: 1px solid #2c684b !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border: 1px solid #648E73 !important;
     border-radius: 10px !important;
     color: #fff !important;
 }
 
 .ba-btn:hover {
-    box-shadow: 0 8px 18px rgba(23, 107, 67, .12);
+    box-shadow: 0 8px 18px rgba(100, 142, 115, .12);
     transform: translateY(-1px);
 }
 
 .ba-btn.secondary {
     background: #f4f8f5 !important;
     border-color: #dfe8e1 !important;
-    color: #5b6a61 !important;
+    color: #648E73 !important;
 }
 
 .ba-btn.danger {
@@ -2331,7 +2331,7 @@ option {
 
 .ba-status {
     background: #eaf5ed !important;
-    color: #327955 !important;
+    color: #648E73 !important;
 }
 
 .ba-status.off {
@@ -2347,7 +2347,7 @@ option {
 .customers-btn.secondary {
     background: #f4f8f5 !important;
     border: 1px solid #dfe8e1 !important;
-    color: #5b6a61 !important;
+    color: #648E73 !important;
 }
 
 .cash-button.danger,
@@ -2401,8 +2401,8 @@ option {
 .dashboard-body .ba-btn:not(.secondary):not(.danger),
 .dashboard-body .customers-btn:not(.secondary):not(.danger),
 .dashboard-body .suppliers-btn:not(.secondary):not(.danger) {
-    background: #487961 !important;
-    border: 1px solid #487961 !important;
+    background: #648E73 !important;
+    border: 1px solid #648E73 !important;
     color: #fff !important;
 }
 
@@ -2412,8 +2412,8 @@ option {
 .dashboard-body .cash-button:hover,
 .dashboard-body .pos-primary:hover,
 .dashboard-body .ba-btn:not(.secondary):not(.danger):hover {
-    background: #3a6550 !important;
-    border-color: #3a6550 !important;
+    background: #648E73 !important;
+    border-color: #648E73 !important;
     color: #fff !important;
 }
 
@@ -2426,7 +2426,7 @@ option {
 .dashboard-body .ba-btn.secondary {
     background: #f5f8f5 !important;
     border: 1px solid #dce7de !important;
-    color: #5e6d64 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .product-actions button,
@@ -2484,7 +2484,7 @@ option {
 
 .dashboard-body input[type=checkbox],
 .dashboard-body input[type=radio] {
-    accent-color: #487961;
+    accent-color: #648E73;
     appearance: auto;
     flex: 0 0 14px;
     height: 14px;
@@ -2564,7 +2564,7 @@ option {
 .dashboard-body select:focus-visible,
 .dashboard-body input:focus-visible,
 .dashboard-body a:focus-visible {
-    outline: 2px solid #8fa998;
+    outline: 2px solid #648E73;
     outline-offset: 2px;
 }
 
@@ -2613,12 +2613,12 @@ option {
 }
 
 .dashboard-body .categories-admin .category-btn-primary {
-    background: #487961;
+    background: #648E73;
     color: #fff;
 }
 
 .dashboard-body .cash-admin .cash-button {
-    background: #487961;
+    background: #648E73;
     color: #fff;
     font-size: 11px;
     min-height: 33px;
@@ -2634,7 +2634,7 @@ option {
 .dashboard-body .cash-admin .cash-button.secondary {
     background: #f5f8f5;
     border: 1px solid #dce7de;
-    color: #5e6d64;
+    color: #648E73;
 }
 
 .dashboard-body .cash-admin .cash-notice {
@@ -2662,8 +2662,8 @@ option {
     background-size: 13px 13px !important;
     border: 1px solid #dce8de !important;
     border-radius: 10px !important;
-    box-shadow: 0 1px 2px rgba(27, 67, 43, .035);
-    color: #4d5d54 !important;
+    box-shadow: 0 1px 2px rgba(100, 142, 115, .035);
+    color: #648E73 !important;
     color-scheme: light;
     cursor: pointer;
     font-family: var(--font-ui) !important;
@@ -2679,14 +2679,14 @@ option {
 }
 
 .dashboard-body select:focus {
-    border-color: #86a390 !important;
-    box-shadow: 0 0 0 3px rgba(52, 123, 89, .10) !important;
+    border-color: #648E73 !important;
+    box-shadow: 0 0 0 3px rgba(100, 142, 115, .10) !important;
     outline: 0 !important;
 }
 
 .dashboard-body option {
     background: #fff !important;
-    color: #4c5a51 !important;
+    color: #648E73 !important;
     font-family: var(--font-ui), sans-serif !important;
     font-size: 12px !important;
     font-weight: 500;
@@ -2695,13 +2695,13 @@ option {
 
 .dashboard-body option:checked {
     background: linear-gradient(#eaf4ed, #eaf4ed) !important;
-    color: #325c45 !important;
+    color: #648E73 !important;
     font-weight: 700 !important;
 }
 
 .dashboard-body option:hover {
     background: #f1f7f2 !important;
-    color: #325c45 !important;
+    color: #648E73 !important;
 }
 
 /* Os controles de quantidade ficam compactos e alinhados dentro do campo. */
@@ -2749,7 +2749,7 @@ option {
     border: 1px solid #e0ebe2 !important;
     border-radius: 5px !important;
     box-shadow: none !important;
-    color: #487961 !important;
+    color: #648E73 !important;
     cursor: pointer;
     display: grid !important;
     flex: none !important;
@@ -2769,7 +2769,7 @@ option {
 .dashboard-body .number-input-actions button:hover {
     background: #e3f0e6 !important;
     border-color: #c9dfcf !important;
-    color: #325c45 !important;
+    color: #648E73 !important;
     transform: none !important;
 }
 
@@ -2809,7 +2809,7 @@ option {
     background: #fff;
     border: 1px solid #dfe8e1;
     border-radius: 11px;
-    color: #4b5b52;
+    color: #648E73;
     cursor: pointer;
     display: flex;
     font: 600 11px/1.35 Nunito, sans-serif;
@@ -2824,7 +2824,7 @@ option {
 
 .dashboard-body .admin-select-trigger::after {
     border: 0;
-    color: #487961;
+    color: #648E73;
     content: "";
     flex: none;
     font-family: "Font Awesome 6 Free";
@@ -2843,8 +2843,8 @@ option {
 }
 
 .dashboard-body .admin-select-trigger:focus-visible {
-    border-color: #849f8d;
-    box-shadow: 0 0 0 3px rgba(23, 107, 67, .1);
+    border-color: #648E73;
+    box-shadow: 0 0 0 3px rgba(100, 142, 115, .1);
     outline: 0;
 }
 
@@ -2853,8 +2853,8 @@ option {
 }
 
 .dashboard-body .admin-select.is-open .admin-select-trigger {
-    border-color: #97b0a0;
-    box-shadow: 0 0 0 3px rgba(23, 107, 67, .08);
+    border-color: #648E73;
+    box-shadow: 0 0 0 3px rgba(100, 142, 115, .08);
 }
 
 .dashboard-body .admin-select.is-open .admin-select-trigger::after {
@@ -2872,7 +2872,7 @@ option {
     background: #fff;
     border: 1px solid #e1e9e2;
     border-radius: 12px;
-    box-shadow: 0 14px 35px rgba(28, 65, 42, .14);
+    box-shadow: 0 14px 35px rgba(100, 142, 115, .14);
     left: 0;
     max-height: 250px;
     outline: 0;
@@ -2888,7 +2888,7 @@ option {
     background: transparent;
     border: 0;
     border-radius: 8px;
-    color: #5f6d64;
+    color: #648E73;
     cursor: pointer;
     display: block;
     font: 600 11px/1.3 Nunito, sans-serif;
@@ -2901,13 +2901,13 @@ option {
 .dashboard-body .admin-select-option:hover,
 .dashboard-body .admin-select-option:focus-visible {
     background: #f0f6f1;
-    color: #2c684b;
+    color: #648E73;
     outline: 0;
 }
 
 .dashboard-body .admin-select-option.is-selected {
     background: #eaf4ed;
-    color: #2c684b;
+    color: #648E73;
     font-weight: 800;
 }
 
@@ -2943,7 +2943,7 @@ body>.admin-select-menu {
     background: #fff !important;
     border: 1px solid #e1e9e2 !important;
     border-radius: 12px !important;
-    box-shadow: 0 14px 35px rgba(28, 65, 42, .18) !important;
+    box-shadow: 0 14px 35px rgba(100, 142, 115, .18) !important;
     display: block !important;
     max-width: calc(100vw - 16px);
     min-width: 190px;
@@ -2958,7 +2958,7 @@ body>.admin-select-menu>.admin-select-option {
     background: transparent !important;
     border: 0 !important;
     border-radius: 8px !important;
-    color: #5f6d64 !important;
+    color: #648E73 !important;
     cursor: pointer;
     display: block !important;
     font: 600 12px/1.4 Nunito, sans-serif !important;
@@ -2971,13 +2971,13 @@ body>.admin-select-menu>.admin-select-option {
 body>.admin-select-menu>.admin-select-option:hover,
 body>.admin-select-menu>.admin-select-option:focus-visible {
     background: #f0f6f1 !important;
-    color: #2c684b !important;
+    color: #648E73 !important;
     outline: 0;
 }
 
 body>.admin-select-menu>.admin-select-option.is-selected {
     background: #eaf4ed !important;
-    color: #2c684b !important;
+    color: #648E73 !important;
     font-weight: 800 !important;
 }
 
@@ -3017,14 +3017,14 @@ html {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: #9ab0a4;
+    background: #648E73;
     border: 3px solid #edf3ee;
     border-radius: 999px;
     min-height: 42px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #2c684b;
+    background: #648E73;
 }
 
 ::-webkit-scrollbar-corner {
@@ -3130,7 +3130,7 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .chart-bar {
-    background: linear-gradient(180deg, #7aac8e, #2c684b);
+    background: linear-gradient(180deg, #648E73, #648E73);
     border-radius: 6px 6px 2px 2px;
     display: block;
     flex: 0 0 12px;
@@ -3232,7 +3232,7 @@ body>.admin-select-menu>.admin-select-option {
     background: #f5faf6;
     border: 1px solid #e2eee6;
     border-radius: 999px;
-    color: #62786b;
+    color: #648E73;
     display: inline-flex;
     font-size: 10px;
     gap: 6px;
@@ -3241,7 +3241,7 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .sales-chart-count i {
-    color: #408d65;
+    color: #648E73;
 }
 
 .chart-plot {
@@ -3300,9 +3300,9 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .chart-bar {
-    background: linear-gradient(180deg, #95c7a8 0%, #418b64 65%, #2c684b 100%);
+    background: linear-gradient(180deg, #648E73 0%, #648E73 65%, #648E73 100%);
     border-radius: 7px 7px 2px 2px;
-    box-shadow: 0 3px 9px rgba(23, 107, 67, .13);
+    box-shadow: 0 3px 9px rgba(100, 142, 115, .13);
     display: block;
     flex: 0 0 auto;
     max-width: 72%;
@@ -3316,7 +3316,7 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .chart-column:hover .chart-bar {
-    box-shadow: 0 4px 13px rgba(23, 107, 67, .25);
+    box-shadow: 0 4px 13px rgba(100, 142, 115, .25);
     filter: brightness(1.08);
 }
 
@@ -3338,7 +3338,7 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .chart-day-label small {
-    color: #4d6155;
+    color: #648E73;
     font-size: 9px;
     font-weight: 800;
 }
@@ -3378,7 +3378,7 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .sales-chart-footnote i {
-    color: #418b64;
+    color: #648E73;
     font-size: 7px;
 }
 
@@ -3393,7 +3393,7 @@ body>.admin-select-menu>.admin-select-option {
 
 .loading-dot {
     animation: salesPulse 1s infinite alternate;
-    background: #418b64;
+    background: #648E73;
     border-radius: 50%;
     box-shadow: 0 0 0 4px #e6f4eb;
     height: 8px;
@@ -3454,7 +3454,7 @@ body>.admin-select-menu>.admin-select-option {
 
 .drivers-admin-hero {
     align-items: center;
-    background: linear-gradient(115deg, #214e39, #2c684b 72%, #428061);
+    background: linear-gradient(115deg, #648E73, #648E73 72%, #648E73);
     border-radius: 15px;
     box-shadow: 0 12px 28px #176b4320;
     color: #fff;
@@ -3501,7 +3501,7 @@ body>.admin-select-menu>.admin-select-option {
 
 .drivers-admin-primary {
     background: #f4d64e;
-    color: #314d3c;
+    color: #648E73;
     padding: 12px 15px;
     white-space: nowrap;
 }
@@ -3540,7 +3540,7 @@ body>.admin-select-menu>.admin-select-option {
 
 .drivers-stat-icon.is-active {
     background: #e8f5ec;
-    color: #327955;
+    color: #648E73;
 }
 
 .drivers-admin-stats small,
@@ -3590,7 +3590,7 @@ body>.admin-select-menu>.admin-select-option {
 
 .drivers-admin-status.active {
     background: #e8f5ec;
-    color: #327955;
+    color: #648E73;
 }
 
 .drivers-admin-status.inactive {
@@ -3601,7 +3601,7 @@ body>.admin-select-menu>.admin-select-option {
 .drivers-admin-open,
 .gps-map-button {
     background: #eaf4ed;
-    color: #2c684b;
+    color: #648E73;
     padding: 8px 11px;
 }
 
@@ -3640,7 +3640,7 @@ body>.admin-select-menu>.admin-select-option {
 /* Menu administrativo em gaveta para tablets e celulares */
 
 .sidebar-backdrop {
-    background: rgba(17, 38, 25, .38);
+    background: rgba(100, 142, 115, .38);
     border: 0;
     inset: 0;
     opacity: 0;
@@ -3912,9 +3912,9 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .primary-button,
 .dashboard-body .orders-btn-primary,
 .dashboard-body .order-delivery-save {
-    background: linear-gradient(135deg, #3f8d6c, #2c684b) !important;
-    border: 1px solid #2c684b !important;
-    box-shadow: 0 7px 18px rgba(23, 107, 67, .14) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border: 1px solid #648E73 !important;
+    box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
     color: #fff !important;
 }
 
@@ -3927,8 +3927,8 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .primary-button:hover,
 .dashboard-body .orders-btn-primary:hover,
 .dashboard-body .order-delivery-save:hover {
-    background: linear-gradient(135deg, #489c79, #327157) !important;
-    box-shadow: 0 11px 24px rgba(23, 107, 67, .20) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    box-shadow: 0 11px 24px rgba(100, 142, 115, .20) !important;
     transform: translateY(-2px) !important;
 }
 
@@ -4045,7 +4045,7 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .customers-secondary:hover {
     background: #eaf0ec !important;
     border-color: #ccd8d0 !important;
-    box-shadow: 0 7px 16px rgba(49, 67, 57, .10) !important;
+    box-shadow: 0 7px 16px rgba(100, 142, 115, .10) !important;
     color: #4e5852 !important;
     transform: translateY(-2px) !important;
 }
@@ -4207,16 +4207,16 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .orders-restore-btn {
     background: #eaf8ef !important;
     border: 1px solid #c5ddcd !important;
-    color: #397a58 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body [data-action="restore"]:hover,
 .dashboard-body [data-restore]:hover,
 .dashboard-body .orders-restore-btn:hover {
     background: #ddf3e5 !important;
-    border-color: #bad4c3 !important;
-    box-shadow: 0 8px 18px rgba(33, 128, 78, .14) !important;
-    color: #2c6748 !important;
+    border-color: #EEF2EF !important;
+    box-shadow: 0 8px 18px rgba(100, 142, 115, .14) !important;
+    color: #648E73 !important;
     transform: translateY(-2px) !important;
 }
 
@@ -4273,13 +4273,13 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .category-toggle.is-enable {
     background: #eaf8ef !important;
     border-color: #c6dcce !important;
-    color: #397a58 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .category-toggle.is-enable:hover {
     background: #ddf3e5 !important;
-    border-color: #b9d3c2 !important;
-    color: #2c6748 !important;
+    border-color: #EEF2EF !important;
+    color: #648E73 !important;
 }
 
 /*
@@ -4295,13 +4295,13 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger) {
-    background: linear-gradient(135deg, #3f8d6c, #2c684b) !important;
-    border-color: #2c684b !important;
-    box-shadow: 0 7px 18px rgba(23, 107, 67, .14) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border-color: #648E73 !important;
+    box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
 }
 
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger) {
-    background: linear-gradient(135deg, #489c79, #327157) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
 }
 
 .dashboard-body .ba-btn:not(.secondary):not(.danger):hover {
@@ -4344,13 +4344,13 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .dashboard-body .ops-btn.primary {
-    background: linear-gradient(135deg, #3f8d6c, #2c684b) !important;
-    border-color: #2c684b !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border-color: #648E73 !important;
     color: #fff !important;
 }
 
 .dashboard-body .ops-btn.primary:hover {
-    background: linear-gradient(135deg, #489c79, #327157) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     color: #fff !important;
 }
 
@@ -4389,12 +4389,12 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body #ops-label-print {
     background: #eaf8ef !important;
     border-color: #c6dcce !important;
-    color: #397a58 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body #ops-label-print:hover {
     background: #dcf3e5 !important;
-    color: #2c6748 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body [data-remove-purchase-item] {
@@ -4411,12 +4411,12 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body [data-receive-purchase] {
     background: #eaf8ef !important;
     border-color: #c6dcce !important;
-    color: #397a58 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body [data-receive-purchase]:hover {
     background: #dcf3e5 !important;
-    color: #2c6748 !important;
+    color: #648E73 !important;
 }
 
 /* Abas de operações: cada grupo tem uma identidade visual */
@@ -4464,7 +4464,7 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .category-btn {
     align-items: center !important;
     border-radius: 10px !important;
-    box-shadow: 0 5px 14px rgba(35, 55, 45, .07) !important;
+    box-shadow: 0 5px 14px rgba(100, 142, 115, .07) !important;
     display: inline-flex !important;
     font-weight: 800 !important;
     gap: 7px !important;
@@ -4474,8 +4474,8 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .dashboard-body .categories-admin .category-btn-primary {
-    background: linear-gradient(135deg, #3f8d6c, #2c684b) !important;
-    border-color: #2c684b !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border-color: #648E73 !important;
     color: #fff !important;
 }
 
@@ -4492,7 +4492,7 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 .dashboard-body .categories-admin .category-btn:hover {
-    box-shadow: 0 9px 20px rgba(35, 55, 45, .12) !important;
+    box-shadow: 0 9px 20px rgba(100, 142, 115, .12) !important;
     transform: translateY(-2px) !important;
 }
 
@@ -4574,14 +4574,14 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body [data-action="toggle"].is-enable {
     background: #edf7f1 !important;
     border-color: #cfe5d8 !important;
-    color: #4d8065 !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .category-toggle.is-enable:hover,
 .dashboard-body [data-action="toggle"].is-enable:hover {
     background: #e2f2e9 !important;
-    border-color: #bddac9 !important;
-    color: #3f6e56 !important;
+    border-color: #EEF2EF !important;
+    color: #648E73 !important;
 }
 
 /* Botões verdes principais: menos saturados e mais elegantes */
@@ -4589,16 +4589,16 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary,
 .dashboard-body .category-btn-primary {
-    background: linear-gradient(135deg, #6aa98b, #4f896f) !important;
-    border-color: #4f896f !important;
-    box-shadow: 0 7px 18px rgba(79, 137, 111, .14) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border-color: #648E73 !important;
+    box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
 }
 
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary:hover,
 .dashboard-body .category-btn-primary:hover {
-    background: linear-gradient(135deg, #78b497, #5d987c) !important;
-    border-color: #5d987c !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
+    border-color: #648E73 !important;
 }
 
 /* Estado ativo / sucesso em verde suave */
@@ -4607,7 +4607,7 @@ body>.admin-select-menu>.admin-select-option {
 .dashboard-body .is-active,
 .dashboard-body .active,
 .dashboard-body [data-status="active"] {
-    color: #4d8065 !important;
+    color: #648E73 !important;
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
@@ -4624,7 +4624,7 @@ button.btn-primary:hover,
 .btn-primary:hover,
 button.primary:hover,
 .primary-button:hover {
-    background: linear-gradient(135deg, #78b497, #5d987c) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
 }
 
 /* AJUSTE FINAL — ações leves e suaves */
@@ -4772,15 +4772,15 @@ button.primary:hover,
 .dashboard-body [data-open-create].ba-btn.primary {
     background: #edf6f1 !important;
     border: 1px solid #d4e7dc !important;
-    box-shadow: 0 3px 9px rgba(79, 121, 101, .06) !important;
-    color: #4f7965 !important;
+    box-shadow: 0 3px 9px rgba(100, 142, 115, .06) !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body [data-open-create].ba-btn.primary:hover {
     background: #e4f1ea !important;
     border-color: #c5ddcf !important;
-    box-shadow: 0 5px 12px rgba(79, 121, 101, .08) !important;
-    color: #416652 !important;
+    box-shadow: 0 5px 12px rgba(100, 142, 115, .08) !important;
+    color: #648E73 !important;
 }
 
 /* Usuários e permissões — Desativar suave e diferente de Editar */
@@ -4836,8 +4836,8 @@ button.primary:hover,
 .dashboard-body .ba-actions button.ba-reopen,
 .dashboard-body .ba-actions button[data-pay] {
     background: #e8f5ed !important;
-    border: 1px solid #cce8d7 !important;
-    color: #28734b !important;
+    border: 1px solid #EEF2EF !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .ba-actions button.ba-reconcile,
@@ -4879,9 +4879,9 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-disable
 
 body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-enable {
     background: #e9f6ee !important;
-    border: 1px solid #c9e7d3 !important;
-    box-shadow: 0 2px 7px rgba(52, 118, 80, .08) !important;
-    color: #347650 !important;
+    border: 1px solid #EEF2EF !important;
+    box-shadow: 0 2px 7px rgba(100, 142, 115, .08) !important;
+    color: #648E73 !important;
 }
 
 body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger,
@@ -4970,13 +4970,13 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
     background: #edf5ef !important;
     border: 1px solid #dce9df !important;
     box-shadow: none !important;
-    color: #66836d !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .business-admin .ba-actions > button.ba-btn[data-active]:hover:not(:disabled) {
     background: #e4efe7 !important;
     border-color: #cfe0d3 !important;
-    color: #56735d !important;
+    color: #648E73 !important;
 }
 
 .dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user] {

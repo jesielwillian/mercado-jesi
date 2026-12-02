@@ -3,10 +3,10 @@
 
 :root {
     --bg: #f6f8f5;
-    --green: #2c684b;
-    --green-dark: #214e39;
+    --green: #648E73;
+    --green-dark: #648E73;
     --green-soft: #eaf4ed;
-    --ink: #2a372f;
+    --ink: #648E73;
     --line: #e8ede8;
     --muted: #7b8980;
     --radius: 14px;
@@ -118,7 +118,7 @@ body.driver-page {
 
 .driver-welcome {
     align-items: center;
-    background: linear-gradient(115deg,#214e39,#2c684b 70%,#428061);
+    background: linear-gradient(115deg,#648E73,#648E73 70%,#648E73);
     border-radius: 16px;
     color: #fff;
     display: flex;
@@ -143,7 +143,7 @@ body.driver-page {
 }
 
 .driver-eyebrow {
-    color: #819b8a;
+    color: #648E73;
     display: block;
     font-size: 9px;
     font-weight: 900;
@@ -261,7 +261,7 @@ body.driver-page {
 }
 
 .driver-input-wrap:focus-within {
-    border-color: #9ab4a3;
+    border-color: #648E73;
     box-shadow: 0 0 0 3px #176b4312;
 }
 
@@ -350,7 +350,7 @@ body.driver-page {
 .driver-message {
     background: #eef6ef;
     border-radius: 9px;
-    color: #405e4b;
+    color: #648E73;
     font-size: 10px;
     line-height: 1.5;
     margin: 15px 0 0;
@@ -365,7 +365,7 @@ body.driver-page {
 .driver-message.success {
     background: #eaf6ed;
     border: 1px solid #d4ead9;
-    color: #366347;
+    color: #648E73;
 }
 
 .driver-message[hidden] {
@@ -496,7 +496,7 @@ body.driver-page {
 .driver-status {
     background: #edf2ee;
     border-radius: 20px;
-    color: #5f6d64;
+    color: #648E73;
     font-size: 8px;
     font-weight: 900;
     letter-spacing: .04em;
@@ -505,7 +505,7 @@ body.driver-page {
 
 .driver-status.ready {
     background: #e5f5eb;
-    color: #2c684b;
+    color: #648E73;
 }
 
 .driver-status.out {
@@ -521,7 +521,7 @@ body.driver-page {
 }
 
 .driver-order p strong {
-    color: #405145;
+    color: #648E73;
 }
 
 .driver-actions {
@@ -606,13 +606,13 @@ body.driver-page ::-webkit-scrollbar-track {
 }
 
 body.driver-page ::-webkit-scrollbar-thumb {
-    background: #9ab0a4;
+    background: #648E73;
     border: 3px solid #edf3ee;
     border-radius: 99px;
 }
 
 body.driver-page {
-    scrollbar-color: #9ab0a4 #edf3ee;
+    scrollbar-color: #648E73 #edf3ee;
     scrollbar-width: thin;
 }
 
@@ -733,7 +733,7 @@ body.driver-page {
 /* Ações de GPS com hierarquia visual clara */
 
 .driver-actions .gps-action-start,.driver-actions .gps-action-resume {
-    background: linear-gradient(115deg,#2c684b,#3b7f5c);
+    background: linear-gradient(115deg,#648E73,#648E73);
     border-radius: 11px;
     box-shadow: 0 7px 17px #176b4326;
     color: #fff;
@@ -743,7 +743,7 @@ body.driver-page {
 }
 
 .driver-actions .gps-action-start:hover,.driver-actions .gps-action-resume:hover {
-    background: linear-gradient(115deg,#214e39,#2c684b);
+    background: linear-gradient(115deg,#648E73,#648E73);
     box-shadow: 0 9px 20px #176b4333;
     transform: translateY(-2px);
 }
@@ -821,15 +821,15 @@ body.driver-page {
 
 .driver-page .driver-btn.primary,
 .dashboard-body .gps-refresh-button {
-    background: #487961;
-    border: 1px solid #487961;
+    background: #648E73;
+    border: 1px solid #648E73;
     color: #fff;
 }
 
 .driver-page .driver-btn.primary:hover,
 .dashboard-body .gps-refresh-button:hover {
-    background: #3a6550;
-    border-color: #3a6550;
+    background: #648E73;
+    border-color: #648E73;
     box-shadow: none;
     transform: none;
 }
@@ -839,7 +839,7 @@ body.driver-page {
 .dashboard-body .gps-map-button {
     background: #f5f8f5;
     border: 1px solid #dce7de;
-    color: #5e6d64;
+    color: #648E73;
 }
 
 .driver-page .driver-btn.outline:hover,
@@ -847,7 +847,7 @@ body.driver-page {
 .dashboard-body .gps-map-button:hover {
     background: #eef5ef;
     border-color: #c9dccd;
-    color: #2c684b;
+    color: #648E73;
     transform: none;
 }
 
@@ -866,7 +866,7 @@ body.driver-page {
 .driver-page .driver-btn:focus-visible,
 .dashboard-body .gps-refresh-button:focus-visible,
 .dashboard-body .gps-map-button:focus-visible {
-    outline: 3px solid rgba(23,107,67,.14);
+    outline: 3px solid rgba(100, 142, 115, .14);
     outline-offset: 2px;
 }
 
@@ -884,15 +884,15 @@ body.driver-page {
 
 .driver-page .driver-actions .gps-action-start,
 .driver-page .driver-actions .gps-action-resume {
-    background: #487961;
-    border: 1px solid #487961;
+    background: #648E73;
+    border: 1px solid #648E73;
     color: #fff;
 }
 
 .driver-page .driver-actions .gps-action-start:hover,
 .driver-page .driver-actions .gps-action-resume:hover {
-    background: #3a6550;
-    border-color: #3a6550;
+    background: #648E73;
+    border-color: #648E73;
     box-shadow: none;
     transform: none;
 }
@@ -915,14 +915,14 @@ body.driver-page {
 }
 
 .dashboard-body .drivers-admin-primary {
-    background: #487961;
-    border: 1px solid #487961;
+    background: #648E73;
+    border: 1px solid #648E73;
     color: #fff;
 }
 
 .dashboard-body .drivers-admin-primary:hover {
-    background: #3a6550;
-    border-color: #3a6550;
+    background: #648E73;
+    border-color: #648E73;
     transform: none;
 }
 
@@ -933,7 +933,7 @@ body.driver-page {
     border: 1px solid #dfe8e1;
     border-radius: 10px;
     box-shadow: none;
-    color: #5b6a61;
+    color: #648E73;
     font: 700 11px/1.25 "Nunito",sans-serif;
     letter-spacing: -.01em;
     min-height: 32px;
@@ -945,12 +945,12 @@ body.driver-page {
     background: #eef5ef;
     border-color: #c9dccd;
     box-shadow: none;
-    color: #5b6a61;
+    color: #648E73;
     transform: translateY(-1px);
 }
 
 .dashboard-body .gps-refresh-button:focus-visible {
-    outline: 3px solid rgba(23,107,67,.14);
+    outline: 3px solid rgba(100, 142, 115, .14);
     outline-offset: 2px;
 }
 
@@ -1052,14 +1052,14 @@ body.driver-page {
 }
 
 .driver-btn.primary,.drivers-admin-primary {
-    background: linear-gradient(135deg,#3f8d6c,#2c684b) !important;
-    border: 1px solid #2c684b !important;
-    box-shadow: 0 8px 20px rgba(23,107,67,.15) !important;
+    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    border: 1px solid #648E73 !important;
+    box-shadow: 0 8px 20px rgba(100, 142, 115, .15) !important;
     color: #fff !important;
 }
 
 .driver-btn.primary:hover,.drivers-admin-primary:hover {
-    box-shadow: 0 12px 25px rgba(23,107,67,.22) !important;
+    box-shadow: 0 12px 25px rgba(100, 142, 115, .22) !important;
     transform: translateY(-2px) !important;
 }
 
