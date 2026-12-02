@@ -1012,6 +1012,8 @@
   cursor: pointer !important;
   margin: 0 !important;
   transition: all .18s ease !important;
+  transform: scale(.72) !important;
+  transform-origin: center center !important;
 }
 
 .customer-check-label input[type="checkbox"]:hover {

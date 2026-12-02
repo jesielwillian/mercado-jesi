@@ -2486,13 +2486,14 @@ option {
 .dashboard-body input[type=checkbox],
 .dashboard-body input[type=radio] {
     accent-color: #648E73;
-    appearance: auto;
-    flex: 0 0 14px;
-    height: 14px;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    flex: 0 0 11px !important;
+    height: 11px !important;
     margin: 0 2px 0 0;
-    min-height: 14px;
-    min-width: 14px;
-    width: 14px;
+    min-height: 11px !important;
+    min-width: 11px !important;
+    width: 11px !important;
 }
 
 .dashboard-body label:has(>input[type=checkbox]),
@@ -5197,6 +5198,8 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
     place-content: center !important;
     transition: all .18s ease !important;
     vertical-align: middle !important;
+    transform: scale(.72) !important;
+    transform-origin: center center !important;
 }
 
 .dashboard-body input[type="checkbox"]:hover {
