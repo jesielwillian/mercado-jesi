@@ -18,19 +18,37 @@ const grid = document.querySelector("#product-grid"),
   drawer = document.querySelector("#cart-drawer"),
   backdrop = document.querySelector("#drawer-backdrop"),
   cartItems = document.querySelector("#cart-items"),
-  CART_STORAGE_KEY = "mercado-jesi:cart:v1";
+  CART_STORAGE_KEY = "mercado-jesi:cart:v1",
+  PENDING_FAVORITES_KEY = "mercado-jesi:pending-favorites:v1";
 let products = [],
   currentProductItems = [],
   currentProductPage = 0,
   cart = restoreCart(),
   favoriteProductIds = new Set(),
   favoritesLoaded = false,
+  pendingFavoriteIds = restorePendingFavorites(),
   storeSettings = {
     delivery_fee: 0,
     free_delivery_minimum: 0,
     delivery_enabled: true,
     pickup_enabled: true,
   };
+
+function restorePendingFavorites() {
+  try {
+    const raw = localStorage.getItem(PENDING_FAVORITES_KEY);
+    const ids = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(ids) ? ids.map(String).filter(Boolean).slice(0, 200) : []);
+  } catch {
+    return new Set();
+  }
+}
+function persistPendingFavorites(ids) {
+  try {
+    localStorage.setItem(PENDING_FAVORITES_KEY, JSON.stringify([...ids].slice(0, 200)));
+  } catch {}
+}
+
 function restoreCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY),
@@ -242,7 +260,17 @@ async function syncFavoriteButtons() {
   favoritesLoaded = true;
   try {
     const { data: authData } = await supabase.auth.getUser();
-    if (!authData?.user) return;
+    if (!authData?.user) {
+      favoriteProductIds = new Set(pendingFavoriteIds);
+      document.querySelectorAll("[data-favorite]").forEach((button) => {
+        const active = favoriteProductIds.has(String(button.dataset.favorite));
+        button.classList.toggle("is-favorite", active);
+        button.setAttribute("aria-pressed", String(active));
+        button.setAttribute("title", active ? "Remover dos favoritos" : "Salvar nos favoritos");
+        button.innerHTML = `<i class="fa-${active ? "solid" : "regular"} fa-heart" aria-hidden="true"></i>`;
+      });
+      return;
+    }
     const { error: linkError } = await supabase.rpc("link_my_customer_account");
     if (linkError) return;
     const { data: customer } = await supabase
@@ -251,6 +279,19 @@ async function syncFavoriteButtons() {
       .eq("profile_id", authData.user.id)
       .single();
     if (!customer) return;
+    if (pendingFavoriteIds.size) {
+      const pendingRows = [...pendingFavoriteIds].map((product_id) => ({
+        customer_id: customer.id,
+        product_id,
+      }));
+      const { error: pendingError } = await supabase
+        .from("customer_favorites")
+        .upsert(pendingRows, { onConflict: "customer_id,product_id", ignoreDuplicates: true });
+      if (!pendingError) {
+        pendingFavoriteIds.clear();
+        persistPendingFavorites(pendingFavoriteIds);
+      }
+    }
     const { data } = await supabase
       .from("customer_favorites")
       .select("product_id")
@@ -387,8 +428,20 @@ grid.addEventListener("click", async (event) => {
     }
     const { data: authData, error: authError } = await supabase.auth.getUser();
     if (authError || !authData.user) {
-      notify("Entre na sua conta para salvar favoritos.");
-      window.location.href = "./cliente.html";
+      const productId = String(favoriteButton.dataset.favorite);
+      if (pendingFavoriteIds.has(productId)) {
+        pendingFavoriteIds.delete(productId);
+        notify("Produto removido dos favoritos.");
+      } else {
+        pendingFavoriteIds.add(productId);
+        notify("Produto adicionado aos favoritos.");
+      }
+      persistPendingFavorites(pendingFavoriteIds);
+      const active = pendingFavoriteIds.has(productId);
+      favoriteButton.classList.toggle("is-favorite", active);
+      favoriteButton.setAttribute("aria-pressed", String(active));
+      favoriteButton.setAttribute("title", active ? "Remover dos favoritos" : "Salvar nos favoritos");
+      favoriteButton.innerHTML = `<i class="fa-${active ? "solid" : "regular"} fa-heart" aria-hidden="true"></i>`;
       return;
     }
     favoriteButton.disabled = true;

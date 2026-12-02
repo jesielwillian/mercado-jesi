@@ -209,6 +209,7 @@ async function loadAccountData(user) {
   profileForm.elements.full_name.value = customer.full_name || "";
   profileForm.elements.email.value = user.email || customer.email || "";
   profileForm.elements.phone.value = formatCustomerPhone(customer.phone || "");
+  await syncPendingFavorites(customer.id);
   await Promise.all([loadOrders(), loadAddresses(), loadFavorites()]);
 }
 
@@ -282,6 +283,25 @@ async function loadAddresses() {
   </article>`,
     )
     .join("");
+}
+
+async function syncPendingFavorites(customerId) {
+  const key = "mercado-jesi:pending-favorites:v1";
+  try {
+    const raw = localStorage.getItem(key);
+    const ids = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(ids) || !ids.length) return;
+    const rows = ids.map((product_id) => ({
+      customer_id: customerId,
+      product_id: String(product_id),
+    }));
+    const { error } = await supabase
+      .from("customer_favorites")
+      .upsert(rows, { onConflict: "customer_id,product_id", ignoreDuplicates: true });
+    if (!error) localStorage.removeItem(key);
+  } catch (error) {
+    console.warn("Não foi possível sincronizar os favoritos salvos localmente:", error);
+  }
 }
 
 async function loadFavorites() {
