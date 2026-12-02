@@ -962,7 +962,7 @@
 .customer-page .customer-site-header .header-actions a:hover,
 .customer-page .customer-footer a:hover {
   color: #3f7652;
-  text-decoration: underline;
+  text-decoration: none;
   text-underline-offset: 3px;
 }
 
