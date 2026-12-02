@@ -3,10 +3,10 @@
 
 :root {
     --bg: #f7f9f5;
-    --green: #2c684b;
-    --green-dark: #214e39;
+    --green: #64866f;
+    --green-dark: #506f5b;
     --green-soft: #f5f4f4;
-    --ink: #28322c;
+    --ink: #405a49;
     --line: #e6ece6;
     --muted: #737d77;
     --radius: 20px;
@@ -15,9 +15,9 @@
     --yellow: #f4d64e;
     --control-shadow: 0 8px 24px rgba(16, 77, 49, .08);
     --font-ui: "Nunito", sans-serif;
-    --soft-green: #6aa98b;
+    --soft-green: #9dbba5;
     --soft-green-border: #cfe5d8;
-    --soft-green-dark: #4f896f;
+    --soft-green-dark: #789d83;
     --soft-green-light: #edf7f1;
 }
 
@@ -194,7 +194,7 @@ body {
 }
 
 .hero h1 {
-    color: #254032;
+    color: #506f5b;
     font-size: clamp(36px, 4.4vw, 58px);
     letter-spacing: -.055em;
     line-height: 1.04;
@@ -217,7 +217,7 @@ body {
     align-items: center;
     background: var(--green);
     border-radius: 12px;
-    box-shadow: 0 8px 18px #176b4330;
+    box-shadow: 0 8px 18px #789d8330;
     color: #fff;
     display: inline-flex;
     font-size: 13px;
@@ -736,7 +736,7 @@ body {
 
 .cart-head button {
     align-items: center;
-    background-color: #2c684b;
+    background-color: #64866f;
     border: none;
     border-radius: 50%;
     color: #fff;
@@ -959,7 +959,7 @@ body {
 .contact-field select:focus,
 .contact-field textarea:focus {
     border-color: #86a390;
-    box-shadow: 0 0 0 3px #176b4312;
+    box-shadow: 0 0 0 3px #789d8312;
 }
 
 .contact-field textarea {
@@ -1004,7 +1004,7 @@ body {
 }
 
 .contact-status.success {
-    color: #2f6f4f;
+    color: #64866f;
 }
 
 .contact-status.error {
@@ -1171,7 +1171,7 @@ html {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: #2c684b;
+    background: #64866f;
 }
 
 ::-webkit-scrollbar-corner {
@@ -1209,7 +1209,7 @@ html {
     background: #fff;
     border-radius: 20px;
     box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
-    color: #24392f;
+    color: #506f5b;
     max-height: 94vh;
     overflow: auto;
     padding: 24px;
@@ -1231,7 +1231,7 @@ html {
 
 .checkout-close {
     align-items: center;
-    background-color: #2c684b;
+    background-color: #64866f;
     border: none;
     border-radius: 50%;
     color: #fff;
@@ -1298,7 +1298,7 @@ html {
     background: #fbfdfb;
     border: 1px solid #dce6df;
     border-radius: 10px;
-    color: #24392f;
+    color: #506f5b;
     font: inherit;
     font-weight: 400;
     min-width: 0;
@@ -1334,7 +1334,7 @@ html {
 }
 
 .checkout-payment input {
-    accent-color: #2c684b;
+    accent-color: #64866f;
 }
 
 .checkout-shipping,
@@ -1356,7 +1356,7 @@ html {
 }
 
 .checkout-privacy i {
-    color: #2c684b;
+    color: #64866f;
     flex: 0 0 auto;
     font-size: 15px;
     margin-top: 2px;
@@ -1452,7 +1452,7 @@ html {
 
 .home-select-trigger::after {
     border: 0;
-    color: #487961;
+    color: #789d83;
     content: "";
     flex: none;
     font-family: "Font Awesome 6 Free";
@@ -1522,13 +1522,13 @@ body>.home-select-menu>.home-select-option {
 body>.home-select-menu>.home-select-option:hover,
 body>.home-select-menu>.home-select-option:focus-visible {
     background: #f0f6f1;
-    color: #2c684b;
+    color: #64866f;
     outline: 0;
 }
 
 body>.home-select-menu>.home-select-option.is-selected {
     background: #eaf4ed;
-    color: #2c684b;
+    color: #64866f;
     font-weight: 800;
 }
 
@@ -1713,7 +1713,7 @@ body>.home-select-menu>.home-select-option:disabled {
 }
 
 .primary-button {
-    background: linear-gradient(135deg, #3a7f5c 0%, #2c684b 55%, #214e39 100%);
+    background: linear-gradient(135deg, #789d83 0%, #64866f 55%, #506f5b 100%);
     border: 1px solid rgba(255, 255, 255, .16);
     box-shadow: 0 9px 22px rgba(23, 107, 67, .2), inset 0 1px 0 rgba(255, 255, 255, .18);
     cursor: pointer;
@@ -1736,7 +1736,7 @@ body>.home-select-menu>.home-select-option:disabled {
 }
 
 .primary-button:hover {
-    background: linear-gradient(135deg, #418d67, #2c684b 58%, #1c4532);
+    background: linear-gradient(135deg, #418d67, #64866f 58%, #1c4532);
     box-shadow: 0 14px 28px rgba(23, 107, 67, .27), inset 0 1px 0 rgba(255, 255, 255, .2);
 }
 
@@ -1779,7 +1779,7 @@ body>.home-select-menu>.home-select-option:disabled {
 }
 
 .add-button:hover {
-    background: linear-gradient(135deg, #3a7f5c, #2c684b);
+    background: linear-gradient(135deg, #789d83, #64866f);
     box-shadow: 0 9px 18px rgba(23, 107, 67, .2);
     color: #fff;
 }
@@ -1805,7 +1805,7 @@ body>.home-select-menu>.home-select-option:disabled {
 }
 
 .search button {
-    background: linear-gradient(135deg, #3a7f5c, #214e39);
+    background: linear-gradient(135deg, #789d83, #506f5b);
     border: 0;
     color: #fff;
     cursor: pointer;
@@ -1843,7 +1843,7 @@ body>.home-select-menu>.home-select-option:disabled {
 
 .category-card:hover span,
 .category-card.active span {
-    background: linear-gradient(145deg, #418d67, #214e39);
+    background: linear-gradient(145deg, #418d67, #506f5b);
     color: #fff;
     transform: translateY(-2px) rotate(-5deg) scale(1.06);
 }
@@ -1870,7 +1870,7 @@ body>.home-select-menu>.home-select-option:disabled {
 }
 
 .back-to-top:hover {
-    background: linear-gradient(135deg, #3a7f5c, #214e39);
+    background: linear-gradient(135deg, #789d83, #506f5b);
     box-shadow: 0 13px 28px rgba(15, 67, 43, .3);
 }
 
@@ -1984,7 +1984,7 @@ body>.home-select-menu>.home-select-option:disabled {
 }
 
 .price {
-    color: #2c684b;
+    color: #64866f;
     font-size: 19px;
     letter-spacing: -.035em;
     white-space: nowrap;
@@ -2522,8 +2522,8 @@ body {
 .primary-button,
 .add-button,
 .receipt-primary {
-    background: linear-gradient(135deg, #398262, #2c684b) !important;
-    border: 1px solid #2c684b !important;
+    background: linear-gradient(135deg, #398262, #64866f) !important;
+    border: 1px solid #64866f !important;
     box-shadow: 0 8px 20px rgba(23, 107, 67, .14) !important;
     color: #fff !important;
 }
@@ -2566,7 +2566,7 @@ body {
 .cart-button:hover span {
     background: #f4d64e !important;
     border: 0 !important;
-    color: #214e39 !important;
+    color: #506f5b !important;
 }
 
 .cart-button:hover {
@@ -2655,14 +2655,14 @@ body {
 .dashboard-body [data-action="toggle"].is-enable {
     background: #edf7f1 !important;
     border-color: #cfe5d8 !important;
-    color: #4d8065 !important;
+    color: #789d83 !important;
 }
 
 .dashboard-body .category-toggle.is-enable:hover,
 .dashboard-body [data-action="toggle"].is-enable:hover {
     background: #e2f2e9 !important;
     border-color: #bddac9 !important;
-    color: #3f6e56 !important;
+    color: #64866f !important;
 }
 
 /* Botões verdes principais: menos saturados e mais elegantes */
@@ -2670,16 +2670,16 @@ body {
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary,
 .dashboard-body .category-btn-primary {
-    background: linear-gradient(135deg, #6aa98b, #4f896f) !important;
-    border-color: #4f896f !important;
+    background: linear-gradient(135deg, #9dbba5, #789d83) !important;
+    border-color: #789d83 !important;
     box-shadow: 0 7px 18px rgba(79, 137, 111, .14) !important;
 }
 
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary:hover,
 .dashboard-body .category-btn-primary:hover {
-    background: linear-gradient(135deg, #78b497, #5d987c) !important;
-    border-color: #5d987c !important;
+    background: linear-gradient(135deg, #a9c5ae, #88aa92) !important;
+    border-color: #88aa92 !important;
 }
 
 /* Estado ativo / sucesso em verde suave */
@@ -2688,7 +2688,7 @@ body {
 .dashboard-body .is-active,
 .dashboard-body .active,
 .dashboard-body [data-status="active"] {
-    color: #4d8065 !important;
+    color: #789d83 !important;
 }
 
 /* PALETA SUAVE — SITE / BOTÕES GERAIS */
@@ -2705,7 +2705,7 @@ button.btn-primary:hover,
 .btn-primary:hover,
 button.primary:hover,
 .primary-button:hover {
-    background: linear-gradient(135deg, #78b497, #5d987c) !important;
+    background: linear-gradient(135deg, #a9c5ae, #88aa92) !important;
 }
 
 /* PADRÃO GLOBAL DE CANTOS — MODAIS E GAVETAS DO SITE */
@@ -2929,7 +2929,7 @@ button.primary:hover,
 
 .typewriter-caret {
     animation: typewriterBlink .8s steps(1) infinite;
-    background: var(--green, #2c684b);
+    background: var(--green, #64866f);
     display: inline-block;
     height: .9em;
     margin-left: 3px;
@@ -2981,7 +2981,7 @@ button.primary:hover,
 }
 
 .product-not-found-icon {
-    background: linear-gradient(145deg, #2c684b, #214e39);
+    background: linear-gradient(145deg, #64866f, #506f5b);
     border-radius: 24px;
     box-shadow: 0 12px 28px rgba(33, 78, 57, .22);
     color: #fff;
@@ -3003,7 +3003,7 @@ button.primary:hover,
 }
 
 .not-found-kicker {
-    color: #2c684b;
+    color: #64866f;
     display: block;
     font-size: 11px;
     font-weight: 900;
@@ -3012,7 +3012,7 @@ button.primary:hover,
 }
 
 .product-not-found h3 {
-    color: #28322c;
+    color: #405a49;
     font-size: clamp(21px, 3vw, 29px);
     font-weight: 800;
     letter-spacing: -.5px;
@@ -3029,7 +3029,7 @@ button.primary:hover,
 .product-not-found p strong {
     background: rgba(44, 104, 75, .08);
     border-radius: 8px;
-    color: #2c684b;
+    color: #64866f;
     display: inline-block;
     padding: 2px 8px;
 }

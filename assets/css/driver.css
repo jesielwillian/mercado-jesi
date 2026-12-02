@@ -3,10 +3,10 @@
 
 :root {
     --bg: #f6f8f5;
-    --green: #2c684b;
-    --green-dark: #214e39;
+    --green: #64866f;
+    --green-dark: #506f5b;
     --green-soft: #eaf4ed;
-    --ink: #2a372f;
+    --ink: #405a49;
     --line: #e8ede8;
     --muted: #7b8980;
     --radius: 14px;
@@ -118,7 +118,7 @@ body.driver-page {
 
 .driver-welcome {
     align-items: center;
-    background: linear-gradient(115deg,#214e39,#2c684b 70%,#428061);
+    background: linear-gradient(115deg,#506f5b,#64866f 70%,#428061);
     border-radius: 16px;
     color: #fff;
     display: flex;
@@ -262,7 +262,7 @@ body.driver-page {
 
 .driver-input-wrap:focus-within {
     border-color: #9ab4a3;
-    box-shadow: 0 0 0 3px #176b4312;
+    box-shadow: 0 0 0 3px #789d8312;
 }
 
 .driver-input-wrap input {
@@ -305,7 +305,7 @@ body.driver-page {
 
 .driver-btn.primary {
     background: var(--green);
-    box-shadow: 0 5px 14px #176b4320;
+    box-shadow: 0 5px 14px #789d8320;
     color: #fff;
 }
 
@@ -350,7 +350,7 @@ body.driver-page {
 .driver-message {
     background: #eef6ef;
     border-radius: 9px;
-    color: #405e4b;
+    color: #506f5b;
     font-size: 10px;
     line-height: 1.5;
     margin: 15px 0 0;
@@ -365,7 +365,7 @@ body.driver-page {
 .driver-message.success {
     background: #eaf6ed;
     border: 1px solid #d4ead9;
-    color: #366347;
+    color: #64866f;
 }
 
 .driver-message[hidden] {
@@ -505,7 +505,7 @@ body.driver-page {
 
 .driver-status.ready {
     background: #e5f5eb;
-    color: #2c684b;
+    color: #64866f;
 }
 
 .driver-status.out {
@@ -733,9 +733,9 @@ body.driver-page {
 /* Ações de GPS com hierarquia visual clara */
 
 .driver-actions .gps-action-start,.driver-actions .gps-action-resume {
-    background: linear-gradient(115deg,#2c684b,#3b7f5c);
+    background: linear-gradient(115deg,#64866f,#3b7f5c);
     border-radius: 11px;
-    box-shadow: 0 7px 17px #176b4326;
+    box-shadow: 0 7px 17px #789d8326;
     color: #fff;
     font-size: 11px;
     min-height: 43px;
@@ -743,8 +743,8 @@ body.driver-page {
 }
 
 .driver-actions .gps-action-start:hover,.driver-actions .gps-action-resume:hover {
-    background: linear-gradient(115deg,#214e39,#2c684b);
-    box-shadow: 0 9px 20px #176b4333;
+    background: linear-gradient(115deg,#506f5b,#64866f);
+    box-shadow: 0 9px 20px #789d8333;
     transform: translateY(-2px);
 }
 
@@ -821,15 +821,15 @@ body.driver-page {
 
 .driver-page .driver-btn.primary,
 .dashboard-body .gps-refresh-button {
-    background: #487961;
-    border: 1px solid #487961;
+    background: #789d83;
+    border: 1px solid #789d83;
     color: #fff;
 }
 
 .driver-page .driver-btn.primary:hover,
 .dashboard-body .gps-refresh-button:hover {
-    background: #3a6550;
-    border-color: #3a6550;
+    background: #64866f;
+    border-color: #64866f;
     box-shadow: none;
     transform: none;
 }
@@ -847,7 +847,7 @@ body.driver-page {
 .dashboard-body .gps-map-button:hover {
     background: #eef5ef;
     border-color: #c9dccd;
-    color: #2c684b;
+    color: #64866f;
     transform: none;
 }
 
@@ -884,15 +884,15 @@ body.driver-page {
 
 .driver-page .driver-actions .gps-action-start,
 .driver-page .driver-actions .gps-action-resume {
-    background: #487961;
-    border: 1px solid #487961;
+    background: #789d83;
+    border: 1px solid #789d83;
     color: #fff;
 }
 
 .driver-page .driver-actions .gps-action-start:hover,
 .driver-page .driver-actions .gps-action-resume:hover {
-    background: #3a6550;
-    border-color: #3a6550;
+    background: #64866f;
+    border-color: #64866f;
     box-shadow: none;
     transform: none;
 }
@@ -915,14 +915,14 @@ body.driver-page {
 }
 
 .dashboard-body .drivers-admin-primary {
-    background: #487961;
-    border: 1px solid #487961;
+    background: #789d83;
+    border: 1px solid #789d83;
     color: #fff;
 }
 
 .dashboard-body .drivers-admin-primary:hover {
-    background: #3a6550;
-    border-color: #3a6550;
+    background: #64866f;
+    border-color: #64866f;
     transform: none;
 }
 
@@ -1052,8 +1052,8 @@ body.driver-page {
 }
 
 .driver-btn.primary,.drivers-admin-primary {
-    background: linear-gradient(135deg,#3f8d6c,#2c684b) !important;
-    border: 1px solid #2c684b !important;
+    background: linear-gradient(135deg,#789d83,#64866f) !important;
+    border: 1px solid #64866f !important;
     box-shadow: 0 8px 20px rgba(23,107,67,.15) !important;
     color: #fff !important;
 }

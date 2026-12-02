@@ -56,3 +56,226 @@
 @media (max-width: 600px) {
     .mj-btn-theme { min-height: 36px; }
 }
+
+
+/* Mercado Jesi | acabamento premium e paleta sage */
+:root {
+    --mj-sage-50: #f5f8f5;
+    --mj-sage-100: #eaf1eb;
+    --mj-sage-200: #d8e5da;
+    --mj-sage-300: #bfd3c3;
+    --mj-sage-400: #9dbba5;
+    --mj-sage-500: #789d83;
+    --mj-sage-600: #64866f;
+    --mj-sage-700: #506f5b;
+    --mj-sage-800: #405a49;
+    --mj-sage-900: #304638;
+    --mj-button-green: #789d83;
+    --mj-button-green-dark: #64866f;
+    --mj-button-green-hover: #88aa92;
+    --mj-button-shadow: 0 5px 16px rgba(75, 111, 86, .13);
+    --green: #64866f;
+    --green-dark: #506f5b;
+    --green-soft: #f1f6f1;
+    --soft-green: #9dbba5;
+    --soft-green-dark: #789d83;
+    --soft-green-light: #f1f6f1;
+    --soft-green-border: #d8e5da;
+}
+
+/* Botões de ação: verde sálvia suave, brilho discreto e movimento elegante. */
+button:not(.customer-logout-button):not(.favorite-btn):not(.favorite-button):not(.wishlist-button):not(.danger):not(.btn-danger):not(.delete-btn):not([data-action="delete"]):not([aria-label*="Excluir"]):not([aria-label*="Remover"]),
+.btn:not(.btn-danger):not(.btn-delete),
+.button:not(.button-danger),
+[role="button"]:not(.danger):not(.btn-danger),
+input[type="submit"],
+input[type="button"] {
+    border-radius: 11px;
+    transition: background-color .22s ease, background-image .22s ease, border-color .22s ease, box-shadow .22s ease, color .22s ease, transform .22s ease;
+}
+
+button:not(.customer-logout-button):not(.favorite-btn):not(.favorite-button):not(.wishlist-button):not(.danger):not(.btn-danger):not(.delete-btn):not([data-action="delete"]):not([aria-label*="Excluir"]):not([aria-label*="Remover"]),
+.btn:not(.btn-danger):not(.btn-delete),
+.button:not(.button-danger),
+[role="button"]:not(.danger):not(.btn-danger),
+input[type="submit"],
+input[type="button"] {
+    background-color: var(--mj-sage-600);
+    border-color: var(--mj-sage-600);
+    box-shadow: 0 4px 12px rgba(75, 111, 86, .12);
+}
+
+button:not(.customer-logout-button):not(.favorite-btn):not(.favorite-button):not(.wishlist-button):not(.danger):not(.btn-danger):not(.delete-btn):not([data-action="delete"]):not([aria-label*="Excluir"]):not([aria-label*="Remover"]):hover:not(:disabled),
+.btn:not(.btn-danger):not(.btn-delete):hover,
+.button:not(.button-danger):hover,
+[role="button"]:not(.danger):not(.btn-danger):hover,
+input[type="submit"]:hover:not(:disabled),
+input[type="button"]:hover:not(:disabled) {
+    background-color: var(--mj-sage-700);
+    border-color: var(--mj-sage-700);
+    box-shadow: 0 8px 18px rgba(75, 111, 86, .18);
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+.btn:focus-visible,
+.button:focus-visible,
+[role="button"]:focus-visible,
+input[type="submit"]:focus-visible,
+input[type="button"]:focus-visible {
+    outline: 3px solid rgba(120, 157, 131, .28);
+    outline-offset: 3px;
+}
+
+/* Painéis com superfícies claras, bordas finas e sombras mais profundas. */
+.customer-page {
+    background: radial-gradient(ellipse at 12% 0%, rgba(216, 229, 218, .55), transparent 36%), #f5f7f4;
+}
+
+.customer-auth-card,
+.customer-dashboard {
+    background: linear-gradient(145deg, #fff 0%, #fbfcfa 100%);
+    border: 1px solid rgba(120, 157, 131, .18);
+    border-radius: 24px;
+    box-shadow: 0 18px 50px rgba(48, 70, 56, .08), 0 2px 8px rgba(48, 70, 56, .035);
+}
+
+.customer-welcome {
+    background: radial-gradient(circle at 88% 18%, rgba(255,255,255,.23), transparent 30%), linear-gradient(125deg, #789d83 0%, #64866f 58%, #506f5b 100%);
+    border: 1px solid rgba(255,255,255,.35);
+    box-shadow: 0 18px 42px rgba(75, 111, 86, .18), inset 0 1px 0 rgba(255,255,255,.2);
+}
+
+.customer-auth-tabs {
+    background: #edf1ed;
+    border: 1px solid #e2e9e2;
+    border-radius: 14px;
+    gap: 6px;
+    padding: 5px;
+}
+
+.customer-auth-tabs button {
+    background: #e2e8e2 !important;
+    border: 1px solid #d6dfd6 !important;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.65) !important;
+    color: #68766b !important;
+    min-height: 44px;
+}
+
+.customer-auth-tabs button.is-active {
+    background: linear-gradient(135deg, #789d83, #64866f) !important;
+    border-color: #64866f !important;
+    box-shadow: 0 5px 14px rgba(75,111,86,.18), inset 0 1px 0 rgba(255,255,255,.24) !important;
+    color: #fff !important;
+}
+
+.customer-auth-tabs button:not(.is-active):hover {
+    background: #d9e3da !important;
+    border-color: #c8d7ca !important;
+    color: #506f5b !important;
+    transform: translateY(-1px);
+}
+
+.customer-tabs {
+    border-bottom-color: #e5ebe5;
+    overflow-y: visible;
+    padding-top: 9px;
+}
+
+.customer-tabs button {
+    background: #f0f4f0;
+    border: 1px solid #e2e9e2;
+    color: #657368;
+    box-shadow: 0 2px 7px rgba(48,70,56,.035);
+}
+
+.customer-tabs button.is-active {
+    background: linear-gradient(135deg, #e6efe7, #dce9de);
+    border-color: #cbdccb;
+    box-shadow: 0 5px 13px rgba(75,111,86,.10);
+    color: #405a49;
+}
+
+.customer-tabs button:hover {
+    background: #e2ece3;
+    border-color: #cbdccb;
+    box-shadow: 0 7px 16px rgba(75,111,86,.12);
+    transform: translateY(-1px);
+}
+
+.customer-panel,
+.customer-panel-card,
+.customer-orders-list,
+.customer-address-card,
+.customer-profile-card,
+.customer-favorites-grid {
+    border-color: #e4ebe4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    button, .btn, .button, [role="button"] { transition: none !important; }
+}
+
+
+/* Refinamento premium transversal dos painéis administrativo e operacional. */
+.dashboard-body .dashboard-card,
+.dashboard-body .stat-card,
+.dashboard-body .panel-card,
+.dashboard-body .admin-card,
+.dashboard-body .content-card,
+.dashboard-body .card,
+.driver-page .card,
+.driver-page .panel,
+.driver-page .driver-card,
+.customer-dashboard .customer-panel,
+.customer-dashboard .customer-panel > section {
+    border: 1px solid rgba(120, 157, 131, .16);
+    border-radius: 18px;
+    box-shadow: 0 12px 32px rgba(48, 70, 56, .055), 0 2px 7px rgba(48, 70, 56, .025);
+}
+
+.dashboard-body .dashboard-card:hover,
+.dashboard-body .stat-card:hover,
+.dashboard-body .panel-card:hover,
+.dashboard-body .admin-card:hover,
+.dashboard-body .content-card:hover,
+.driver-page .driver-card:hover {
+    box-shadow: 0 16px 38px rgba(48, 70, 56, .085);
+}
+
+.customer-form input,
+.customer-form select,
+.customer-form textarea {
+    border-color: #dce6dc;
+    border-radius: 12px;
+    transition: background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.customer-form input:focus,
+.customer-form select:focus,
+.customer-form textarea:focus {
+    background: #fff;
+    border-color: #9dbba5;
+    box-shadow: 0 0 0 4px rgba(120, 157, 131, .13);
+}
+
+.customer-primary-button {
+    background: linear-gradient(135deg, #789d83, #64866f) !important;
+    border: 1px solid #64866f !important;
+    box-shadow: 0 7px 18px rgba(75, 111, 86, .16) !important;
+}
+
+.customer-primary-button:hover:not(:disabled) {
+    background: linear-gradient(135deg, #88aa92, #789d83) !important;
+    box-shadow: 0 10px 22px rgba(75, 111, 86, .2) !important;
+}
+
+.customer-tabs button {
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.customer-tabs button:hover {
+    transform: translateY(-1px);
+}
