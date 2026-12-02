@@ -659,22 +659,22 @@ td {
 
 
 @media (max-width:760px) {
-    
 
-    
 
-    
 
-    
 
-    
+
+
+
+
+
 
     .topbar-left {
         align-items: center;
         display: flex;
     }
 
-    
+
 
     .topbar-actions {
         gap: 10px;
@@ -685,9 +685,9 @@ td {
         padding: 9px;
     }
 
-    
 
-    
+
+
 
     .welcome-row {
         align-items: start;
@@ -713,7 +713,7 @@ td {
 }
 
 @media (max-width:420px) {
-    
+
 
     .metric-card {
         padding: 10px;
@@ -1230,7 +1230,7 @@ td {
     }
 
     .product-modal-header,
-  .product-form {
+    .product-form {
         padding: 16px;
     }
 
@@ -1640,9 +1640,10 @@ textarea:focus-visible {
 }
 
 @keyframes storePulse {
+
     0%,
-  70%,
-  100% {
+    70%,
+    100% {
         box-shadow: 0 0 0 0 rgba(100, 142, 115, .20);
     }
 
@@ -2210,7 +2211,7 @@ option {
         gap: 8px;
     }
 
-    
+
 }
 
 /* escala tipográfica compacta no administrativo */
@@ -2574,9 +2575,9 @@ option {
     }
 
     .dashboard-body .welcome-row h2,
-  .dashboard-body .products-toolbar h2,
-  .dashboard-body .messages-toolbar h2,
-  .dashboard-body .inventory-toolbar h2 {
+    .dashboard-body .products-toolbar h2,
+    .dashboard-body .messages-toolbar h2,
+    .dashboard-body .inventory-toolbar h2 {
         font-size: 19px !important;
     }
 }
@@ -3653,15 +3654,15 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 @media (max-width: 1024px) {
-    
 
-    
 
-    
 
-    
 
-    
+
+
+
+
+
 
     body.sidebar-open .sidebar-backdrop {
         opacity: 1;
@@ -3679,38 +3680,39 @@ body>.admin-select-menu>.admin-select-option {
 /* PAINEL ADMINISTRATIVO — TABLET E MOBILE */
 
 @media (max-width: 1024px) {
+
     html,
-  body.dashboard-body {
+    body.dashboard-body {
         max-width: 100%;
         overflow-x: clip;
         width: 100%;
     }
 
-    
 
-    
 
-    
 
-    
 
-    
+
+
+
+
+
 
     .panel-heading,
-  .welcome-row,
-  .products-toolbar,
-  .drivers-admin-hero,
-  .form-actions,
-  .toolbar,
-  .filters-row,
-  .page-actions {
+    .welcome-row,
+    .products-toolbar,
+    .drivers-admin-hero,
+    .form-actions,
+    .toolbar,
+    .filters-row,
+    .page-actions {
         flex-wrap: wrap;
         min-width: 0;
     }
 
     .table-wrap,
-  .table-responsive,
-  .data-table-wrap {
+    .table-responsive,
+    .data-table-wrap {
         -webkit-overflow-scrolling: touch;
         max-width: 100%;
         overflow-x: auto;
@@ -3719,34 +3721,34 @@ body>.admin-select-menu>.admin-select-option {
     }
 
     .table-wrap table,
-  .table-responsive table,
-  .data-table-wrap table {
+    .table-responsive table,
+    .data-table-wrap table {
         min-width: 620px;
     }
 
     .form-grid,
-  .fields-grid,
-  .filter-grid,
-  .settings-grid,
-  .stats-grid {
+    .fields-grid,
+    .filter-grid,
+    .settings-grid,
+    .stats-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .form-grid>*,
-  .fields-grid>*,
-  .filter-grid>*,
-  .settings-grid>* {
+    .fields-grid>*,
+    .filter-grid>*,
+    .settings-grid>* {
         max-width: 100%;
         min-width: 0;
     }
 
-    
+
 
     .modal,
-  .modal-content,
-  .dialog,
-  .product-modal,
-  .inventory-modal {
+    .modal-content,
+    .dialog,
+    .product-modal,
+    .inventory-modal {
         max-height: calc(100dvh - 24px);
         max-width: calc(100vw - 24px);
         overflow-x: hidden;
@@ -3760,14 +3762,14 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 @media (max-width: 600px) {
-    
+
 
     .topbar-left {
         flex: 1 1 auto;
         min-width: 0;
     }
 
-    
+
 
     .topbar-actions {
         flex: 0 1 auto;
@@ -3780,10 +3782,10 @@ body>.admin-select-menu>.admin-select-option {
         white-space: normal;
     }
 
-    
+
 
     .welcome-row,
-  .products-toolbar {
+    .products-toolbar {
         align-items: stretch;
         flex-direction: column;
     }
@@ -3792,7 +3794,7 @@ body>.admin-select-menu>.admin-select-option {
         align-self: flex-start;
     }
 
-    
+
 
     .metric-card {
         width: 100%;
@@ -3809,41 +3811,41 @@ body>.admin-select-menu>.admin-select-option {
     }
 
     .panel-heading>*,
-  .panel-heading button,
-  .panel-heading select {
+    .panel-heading button,
+    .panel-heading select {
         max-width: 100%;
     }
 
     .panel-heading button,
-  .products-toolbar>button,
-  .form-actions button {
+    .products-toolbar>button,
+    .form-actions button {
         width: 100%;
     }
 
     .products-summary,
-  .products-summary>div {
+    .products-summary>div {
         align-items: flex-start;
         flex-wrap: wrap;
     }
 
     .form-row,
-  .filter-row,
-  .toolbar-row {
+    .filter-row,
+    .toolbar-row {
         display: grid;
         gap: 10px;
         grid-template-columns: minmax(0, 1fr);
     }
 
     .form-row>*,
-  .filter-row>*,
-  .toolbar-row>* {
+    .filter-row>*,
+    .toolbar-row>* {
         max-width: 100%;
         width: 100%;
     }
 
     .table-wrap table,
-  .table-responsive table,
-  .data-table-wrap table {
+    .table-responsive table,
+    .data-table-wrap table {
         min-width: 560px;
     }
 
@@ -3854,7 +3856,7 @@ body>.admin-select-menu>.admin-select-option {
         text-align: center;
     }
 
-    
+
 }
 
 @media (max-width: 380px) {
@@ -3863,9 +3865,9 @@ body>.admin-select-menu>.admin-select-option {
         padding: 7px;
     }
 
-    
 
-    
+
+
 
     .panel {
         padding: 11px;
@@ -4113,17 +4115,18 @@ body>.admin-select-menu>.admin-select-option {
 }
 
 @media (max-width:600px) {
+
     .dashboard-body .product-actions,
-  .dashboard-body .suppliers-actions,
-  .dashboard-body .customers-actions,
-  .dashboard-body .category-row-actions,
-  .dashboard-body .ba-actions {
+    .dashboard-body .suppliers-actions,
+    .dashboard-body .customers-actions,
+    .dashboard-body .category-row-actions,
+    .dashboard-body .ba-actions {
         gap: 6px !important;
     }
 
     .dashboard-body .product-actions button,
-  .dashboard-body .suppliers-btn,
-  .dashboard-body .customers-btn {
+    .dashboard-body .suppliers-btn,
+    .dashboard-body .customers-btn {
         min-height: 34px !important;
         padding: 7px 10px !important;
     }
@@ -4695,8 +4698,7 @@ button.primary:hover,
     color: #805624 !important;
 }
 
-.dashboard-body .suppliers-actions [data-action="toggle"]:has(+ *) {
-}
+.dashboard-body .suppliers-actions [data-action="toggle"]:has(+ *) {}
 
 /* Excluir: vermelho suave em todo o painel */
 
@@ -4800,8 +4802,7 @@ button.primary:hover,
 
 /* Quando o usuário estiver inativo, o botão Ativar recebe verde sálvia suave */
 
-.dashboard-body [data-active].ba-btn.secondary:not(:disabled):has(+ *) {
-}
+.dashboard-body [data-active].ba-btn.secondary:not(:disabled):has(+ *) {}
 
 /* === AJUSTES DEFINITIVOS — AÇÕES DO PAINEL === */
 
@@ -4953,48 +4954,48 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
 
 /* Equipe e permissões — botões pastel, discretos e com cores distintas */
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user] {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user] {
     background: #f1eff9 !important;
     border: 1px solid #e2ddef !important;
     box-shadow: none !important;
     color: #746b98 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user]:hover:not(:disabled) {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user]:hover:not(:disabled) {
     background: #eae6f5 !important;
     border-color: #d8d1e9 !important;
     color: #625982 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active] {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active] {
     background: #edf5ef !important;
     border: 1px solid #dce9df !important;
     box-shadow: none !important;
     color: #648E73 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active]:hover:not(:disabled) {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active]:hover:not(:disabled) {
     background: #e4efe7 !important;
     border-color: #cfe0d3 !important;
     color: #648E73 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user] {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user] {
     background: #fbefee !important;
     border: 1px solid #f0dfdd !important;
     box-shadow: none !important;
     color: #a87570 !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user]:hover:not(:disabled) {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user]:hover:not(:disabled) {
     background: #f5e6e4 !important;
     border-color: #e9d1ce !important;
     color: #95645f !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-edit-user],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-active],
-.dashboard-body .business-admin .ba-actions > button.ba-btn[data-delete-user] {
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-edit-user],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-active],
+.dashboard-body .business-admin .ba-actions>button.ba-btn[data-delete-user] {
     border-radius: 8px !important;
     box-shadow: none !important;
     font-weight: 600 !important;
@@ -5004,7 +5005,7 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
     transition: background .16s ease, color .16s ease, border-color .16s ease !important;
 }
 
-.dashboard-body .business-admin .ba-actions > button.ba-btn:disabled {
+.dashboard-body .business-admin .ba-actions>button.ba-btn:disabled {
     opacity: .48 !important;
 }
 
@@ -5081,6 +5082,7 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
 }
 
 @media (max-width: 760px) {
+
     html,
     body.dashboard-body {
         max-width: 100%;

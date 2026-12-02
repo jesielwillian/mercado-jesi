@@ -7,58 +7,61 @@ let products = [];
 let cart = [];
 let register = null;
 let lastSale = null;
-const money = (value) => new Intl.NumberFormat("pt-BR", {
+const money = (value) =>
+  new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL",
-}).format(Number(value || 0));
+  }).format(Number(value || 0));
 const formatMoneyInput = (value) => {
-    const digits = String(value ?? "").replace(/\D/g, "").slice(0, 14);
-    if (!digits)
-        return "";
-    const amount = Number(digits) / 100;
-    return `R$ ${amount.toLocaleString("pt-BR", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-    })}`;
+  const digits = String(value ?? "")
+    .replace(/\D/g, "")
+    .slice(0, 14);
+  if (!digits) return "";
+  const amount = Number(digits) / 100;
+  return `R$ ${amount.toLocaleString("pt-BR", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+  })}`;
 };
 const parseMoney = (value) => {
-    let normalized = String(value ?? "")
-        .trim()
-        .replace(/^R\$\s*/i, "")
-        .replace(/[\s\u00a0]/g, "");
-    if (!normalized)
-        return Number.NaN;
-    // Formato brasileiro: 1.234,56 -> 1234.56
-    if (normalized.includes(",")) {
-        normalized = normalized.replace(/\./g, "").replace(",", ".");
-    }
-    else if (/^\d{1,3}(?:\.\d{3})+$/.test(normalized)) {
-        // Inteiro com separador de milhar: 1.234 -> 1234
-        normalized = normalized.replace(/\./g, "");
-    }
-    if (!/^\d+(?:\.\d{1,2})?$/.test(normalized))
-        return Number.NaN;
-    return Number(normalized);
+  let normalized = String(value ?? "")
+    .trim()
+    .replace(/^R\$\s*/i, "")
+    .replace(/[\s\u00a0]/g, "");
+  if (!normalized) return Number.NaN;
+  // Formato brasileiro: 1.234,56 -> 1234.56
+  if (normalized.includes(",")) {
+    normalized = normalized.replace(/\./g, "").replace(",", ".");
+  } else if (/^\d{1,3}(?:\.\d{3})+$/.test(normalized)) {
+    // Inteiro com separador de milhar: 1.234 -> 1234
+    normalized = normalized.replace(/\./g, "");
+  }
+  if (!/^\d+(?:\.\d{1,2})?$/.test(normalized)) return Number.NaN;
+  return Number(normalized);
 };
-const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;",
-})[char]);
+const escapeHTML = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;",
+      })[char],
+  );
 const stockOf = (product) => {
-    const inventory = Array.isArray(product.inventory)
-        ? product.inventory[0]
-        : product.inventory;
-    return Number(inventory?.quantity || 0);
+  const inventory = Array.isArray(product.inventory)
+    ? product.inventory[0]
+    : product.inventory;
+  return Number(inventory?.quantity || 0);
 };
 function addStyles() {
-    if (document.querySelector("#pos-admin-styles"))
-        return;
-    const style = document.createElement("style");
-    style.id = "pos-admin-styles";
-    style.textContent = `
+  if (document.querySelector("#pos-admin-styles")) return;
+  const style = document.createElement("style");
+  style.id = "pos-admin-styles";
+  style.textContent = `
     .pos-admin { display:grid; gap:20px; }
     .pos-heading {
       display:flex; justify-content:space-between;
@@ -268,10 +271,10 @@ function addStyles() {
       .pos-receipt-actions { display:none !important; }
     }
   `;
-    document.head.appendChild(style);
+  document.head.appendChild(style);
 }
 function renderPage() {
-    content.innerHTML = `
+  content.innerHTML = `
     <div class="pos-admin">
       <header class="pos-heading">
         <div>
@@ -292,28 +295,26 @@ function renderPage() {
   `;
 }
 async function loadRegister() {
-    const { data, error } = await supabase
-        .from("cash_registers")
-        .select("id,opening_amount,opened_at,opened_by")
-        .eq("status", "open")
-        .order("opened_at", { ascending: false })
-        .limit(1)
-        .maybeSingle();
-    if (error)
-        throw error;
-    register = data;
-    updateRegisterStatus();
+  const { data, error } = await supabase
+    .from("cash_registers")
+    .select("id,opening_amount,opened_at,opened_by")
+    .eq("status", "open")
+    .order("opened_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) throw error;
+  register = data;
+  updateRegisterStatus();
 }
 function updateRegisterStatus() {
-    const element = content.querySelector("#pos-register-status");
-    if (!element)
-        return;
-    element.innerHTML = register
-        ? `<span class="pos-dot open"></span> Caixa aberto`
-        : `<span class="pos-dot"></span> Caixa fechado`;
+  const element = content.querySelector("#pos-register-status");
+  if (!element) return;
+  element.innerHTML = register
+    ? `<span class="pos-dot open"></span> Caixa aberto`
+    : `<span class="pos-dot"></span> Caixa fechado`;
 }
 function renderCashGate() {
-    content.querySelector("#pos-main").innerHTML = `
+  content.querySelector("#pos-main").innerHTML = `
     <section class="pos-panel pos-cash-gate">
       <span class="eyebrow">CONTROLE DE CAIXA</span>
       <h3>Abra o caixa para começar</h3>
@@ -328,60 +329,57 @@ function renderCashGate() {
       </form>
     </section>
   `;
-    const form = content.querySelector("#pos-open-form");
-    const openingInput = form.querySelector('[name="opening_amount"]');
-    openingInput.addEventListener("input", () => {
-        openingInput.value = formatMoneyInput(openingInput.value);
-    });
-    form.addEventListener("submit", openRegister);
+  const form = content.querySelector("#pos-open-form");
+  const openingInput = form.querySelector('[name="opening_amount"]');
+  openingInput.addEventListener("input", () => {
+    openingInput.value = formatMoneyInput(openingInput.value);
+  });
+  form.addEventListener("submit", openRegister);
 }
 async function openRegister(event) {
-    event.preventDefault();
-    const form = event.currentTarget;
-    const button = form.querySelector("button");
-    const amount = parseMoney(new FormData(form).get("opening_amount"));
-    if (!Number.isFinite(amount) || amount < 0) {
-        notify("Informe um valor inicial válido.");
-        return;
-    }
-    button.disabled = true;
-    button.textContent = "Abrindo caixa...";
-    try {
-        const { error } = await supabase.rpc("open_cash_register", {
-            p_opening_amount: amount,
-        });
-        if (error)
-            throw error;
-        notify("Caixa aberto com sucesso.");
-        await loadRegister();
-        await renderPOS();
-    }
-    catch (error) {
-        console.error(error);
-        notify(`Não foi possível abrir o caixa: ${error.message}`);
-        button.disabled = false;
-        button.textContent = "Abrir caixa";
-    }
+  event.preventDefault();
+  const form = event.currentTarget;
+  const button = form.querySelector("button");
+  const amount = parseMoney(new FormData(form).get("opening_amount"));
+  if (!Number.isFinite(amount) || amount < 0) {
+    notify("Informe um valor inicial válido.");
+    return;
+  }
+  button.disabled = true;
+  button.textContent = "Abrindo caixa...";
+  try {
+    const { error } = await supabase.rpc("open_cash_register", {
+      p_opening_amount: amount,
+    });
+    if (error) throw error;
+    notify("Caixa aberto com sucesso.");
+    await loadRegister();
+    await renderPOS();
+  } catch (error) {
+    console.error(error);
+    notify(`Não foi possível abrir o caixa: ${error.message}`);
+    button.disabled = false;
+    button.textContent = "Abrir caixa";
+  }
 }
 async function loadProducts() {
-    const { data, error } = await supabase
-        .from("products")
-        .select("id,name,sku,barcode,unit,price,active,inventory(quantity)")
-        .eq("active", true)
-        .order("name");
-    if (error)
-        throw error;
-    products = (data || []).map((product) => ({
-        ...product,
-        stock: stockOf(product),
-    }));
+  const { data, error } = await supabase
+    .from("products")
+    .select("id,name,sku,barcode,unit,price,active,inventory(quantity)")
+    .eq("active", true)
+    .order("name");
+  if (error) throw error;
+  products = (data || []).map((product) => ({
+    ...product,
+    stock: stockOf(product),
+  }));
 }
 function renderPOSInterface() {
-    if (!register) {
-        renderCashGate();
-        return;
-    }
-    content.querySelector("#pos-main").innerHTML = `
+  if (!register) {
+    renderCashGate();
+    return;
+  }
+  content.querySelector("#pos-main").innerHTML = `
     <div class="pos-layout">
       <section class="pos-panel">
         <h3>Produtos</h3>
@@ -459,48 +457,52 @@ function renderPOSInterface() {
       </section>
     </div>
   `;
-    content
-        .querySelector("#pos-search")
-        .addEventListener("input", (event) => renderProductList(event.target.value));
-    content
-        .querySelector("#pos-product-list")
-        .addEventListener("click", handleProductClick);
-    content
-        .querySelector("#pos-search")
-        .addEventListener("keydown", handleBarcodeEnter);
-    content
-        .querySelector("#pos-cart-list")
-        .addEventListener("click", handleCartClick);
-    content
-        .querySelector("#pos-cart-list")
-        .addEventListener("change", handleCartQuantityChange);
-    content
-        .querySelector("#pos-discount")
-        .addEventListener("input", updateTotals);
-    content
-        .querySelector("#pos-payment")
-        .addEventListener("change", updatePaymentFields);
-    content
-        .querySelector("#pos-received")
-        .addEventListener("input", updateTotals);
-    content
-        .querySelector("#pos-checkout-form")
-        .addEventListener("submit", finalizeSale);
-    renderProductList();
-    renderCart();
-    updatePaymentFields();
+  content
+    .querySelector("#pos-search")
+    .addEventListener("input", (event) =>
+      renderProductList(event.target.value),
+    );
+  content
+    .querySelector("#pos-product-list")
+    .addEventListener("click", handleProductClick);
+  content
+    .querySelector("#pos-search")
+    .addEventListener("keydown", handleBarcodeEnter);
+  content
+    .querySelector("#pos-cart-list")
+    .addEventListener("click", handleCartClick);
+  content
+    .querySelector("#pos-cart-list")
+    .addEventListener("change", handleCartQuantityChange);
+  content
+    .querySelector("#pos-discount")
+    .addEventListener("input", updateTotals);
+  content
+    .querySelector("#pos-payment")
+    .addEventListener("change", updatePaymentFields);
+  content
+    .querySelector("#pos-received")
+    .addEventListener("input", updateTotals);
+  content
+    .querySelector("#pos-checkout-form")
+    .addEventListener("submit", finalizeSale);
+  renderProductList();
+  renderCart();
+  updatePaymentFields();
 }
 function renderProductList(query = "") {
-    const list = content.querySelector("#pos-product-list");
-    if (!list)
-        return;
-    const normalized = query.trim().toLocaleLowerCase("pt-BR");
-    const filtered = products.filter((product) => `${product.name} ${product.sku || ""} ${product.barcode || ""}`
-        .toLocaleLowerCase("pt-BR")
-        .includes(normalized));
-    list.innerHTML = filtered.length
-        ? filtered
-            .map((product) => `
+  const list = content.querySelector("#pos-product-list");
+  if (!list) return;
+  const normalized = query.trim().toLocaleLowerCase("pt-BR");
+  const filtered = products.filter((product) =>
+    `${product.name} ${product.sku || ""} ${product.barcode || ""}`
+      .toLocaleLowerCase("pt-BR")
+      .includes(normalized),
+  );
+  list.innerHTML = filtered.length
+    ? filtered
+        .map(
+          (product) => `
       <button type="button" class="pos-product"
         data-add-product="${escapeHTML(product.id)}"
         ${product.stock <= 0 ? "disabled" : ""}>
@@ -509,118 +511,120 @@ function renderProductList(query = "") {
         <b>${money(product.price)}</b>
         <small>Estoque: ${product.stock.toLocaleString("pt-BR")}</small>
       </button>
-    `)
-            .join("")
-        : `<div class="pos-empty">Nenhum produto encontrado.</div>`;
+    `,
+        )
+        .join("")
+    : `<div class="pos-empty">Nenhum produto encontrado.</div>`;
 }
 function addProductToCart(product) {
-    if (!product || product.stock <= 0) {
-        notify("Produto sem estoque disponível.");
-        return;
+  if (!product || product.stock <= 0) {
+    notify("Produto sem estoque disponível.");
+    return;
+  }
+  const existing = cart.find((item) => item.id === product.id);
+  const step = ["kg", "l"].includes(product.unit) ? 0.001 : 1;
+  if (existing) {
+    if (existing.quantity + step > product.stock) {
+      notify("Quantidade maior que o estoque disponível.");
+      return;
     }
-    const existing = cart.find((item) => item.id === product.id);
-    const step = ["kg", "l"].includes(product.unit) ? 0.001 : 1;
-    if (existing) {
-        if (existing.quantity + step > product.stock) {
-            notify("Quantidade maior que o estoque disponível.");
-            return;
-        }
-        existing.quantity = Number((existing.quantity + step).toFixed(3));
-    }
-    else {
-        cart.push({ ...product, quantity: 1 });
-    }
-    renderCart();
+    existing.quantity = Number((existing.quantity + step).toFixed(3));
+  } else {
+    cart.push({ ...product, quantity: 1 });
+  }
+  renderCart();
 }
 function handleProductClick(event) {
-    const button = event.target.closest("[data-add-product]");
-    if (!button)
-        return;
-    const product = products.find((item) => item.id === button.dataset.addProduct);
-    addProductToCart(product);
+  const button = event.target.closest("[data-add-product]");
+  if (!button) return;
+  const product = products.find(
+    (item) => item.id === button.dataset.addProduct,
+  );
+  addProductToCart(product);
 }
 function handleBarcodeEnter(event) {
-    if (event.key !== "Enter")
-        return;
-    event.preventDefault();
-    const barcode = event.currentTarget.value.trim();
-    if (!barcode)
-        return;
-    const product = products.find((item) => String(item.barcode || "").trim() === barcode);
-    if (!product) {
-        notify("Nenhum produto encontrado com esse código de barras.");
-        return;
-    }
-    addProductToCart(product);
-    event.currentTarget.value = "";
-    renderProductList("");
+  if (event.key !== "Enter") return;
+  event.preventDefault();
+  const barcode = event.currentTarget.value.trim();
+  if (!barcode) return;
+  const product = products.find(
+    (item) => String(item.barcode || "").trim() === barcode,
+  );
+  if (!product) {
+    notify("Nenhum produto encontrado com esse código de barras.");
+    return;
+  }
+  addProductToCart(product);
+  event.currentTarget.value = "";
+  renderProductList("");
 }
 function handleCartClick(event) {
-    const button = event.target.closest("[data-cart-action]");
-    if (!button)
-        return;
-    const item = cart.find((product) => product.id === button.dataset.productId);
-    if (!item)
-        return;
-    const step = ["kg", "l"].includes(item.unit) ? 0.001 : 1;
-    const action = button.dataset.cartAction;
-    if (action === "increase") {
-        if (item.quantity + step > item.stock) {
-            notify("Quantidade maior que o estoque disponível.");
-            return;
-        }
-        item.quantity = Number((item.quantity + step).toFixed(3));
+  const button = event.target.closest("[data-cart-action]");
+  if (!button) return;
+  const item = cart.find((product) => product.id === button.dataset.productId);
+  if (!item) return;
+  const step = ["kg", "l"].includes(item.unit) ? 0.001 : 1;
+  const action = button.dataset.cartAction;
+  if (action === "increase") {
+    if (item.quantity + step > item.stock) {
+      notify("Quantidade maior que o estoque disponível.");
+      return;
     }
-    if (action === "decrease") {
-        item.quantity = Number((item.quantity - step).toFixed(3));
-        if (item.quantity <= 0) {
-            cart = cart.filter((product) => product.id !== item.id);
-        }
+    item.quantity = Number((item.quantity + step).toFixed(3));
+  }
+  if (action === "decrease") {
+    item.quantity = Number((item.quantity - step).toFixed(3));
+    if (item.quantity <= 0) {
+      cart = cart.filter((product) => product.id !== item.id);
     }
-    if (action === "remove") {
-        cart = cart.filter((product) => product.id !== item.id);
-    }
-    renderCart();
+  }
+  if (action === "remove") {
+    cart = cart.filter((product) => product.id !== item.id);
+  }
+  renderCart();
 }
 function handleCartQuantityChange(event) {
-    const input = event.target.closest("[data-cart-quantity]");
-    if (!input)
-        return;
-    const item = cart.find((product) => product.id === input.dataset.cartQuantity);
-    if (!item)
-        return;
-    const raw = input.value.trim().replace(",", ".");
-    const quantity = Number(raw);
-    if (!Number.isFinite(quantity) || quantity <= 0) {
-        notify("Informe uma quantidade válida.");
-        renderCart();
-        return;
-    }
-    if (quantity > item.stock) {
-        notify("Quantidade maior que o estoque disponível.");
-        renderCart();
-        return;
-    }
-    item.quantity = Number(quantity.toFixed(3));
+  const input = event.target.closest("[data-cart-quantity]");
+  if (!input) return;
+  const item = cart.find(
+    (product) => product.id === input.dataset.cartQuantity,
+  );
+  if (!item) return;
+  const raw = input.value.trim().replace(",", ".");
+  const quantity = Number(raw);
+  if (!Number.isFinite(quantity) || quantity <= 0) {
+    notify("Informe uma quantidade válida.");
     renderCart();
+    return;
+  }
+  if (quantity > item.stock) {
+    notify("Quantidade maior que o estoque disponível.");
+    renderCart();
+    return;
+  }
+  item.quantity = Number(quantity.toFixed(3));
+  renderCart();
 }
 function totals() {
-    const subtotal = cart.reduce((sum, item) => sum + Number(item.price) * item.quantity, 0);
-    const discountInput = content.querySelector("#pos-discount");
-    const discount = Math.max(0, parseMoney(discountInput?.value || 0));
-    return {
-        subtotal: Number(subtotal.toFixed(2)),
-        discount: Number(discount.toFixed(2)),
-        total: Number(Math.max(0, subtotal - discount).toFixed(2)),
-    };
+  const subtotal = cart.reduce(
+    (sum, item) => sum + Number(item.price) * item.quantity,
+    0,
+  );
+  const discountInput = content.querySelector("#pos-discount");
+  const discount = Math.max(0, parseMoney(discountInput?.value || 0));
+  return {
+    subtotal: Number(subtotal.toFixed(2)),
+    discount: Number(discount.toFixed(2)),
+    total: Number(Math.max(0, subtotal - discount).toFixed(2)),
+  };
 }
 function renderCart() {
-    const list = content.querySelector("#pos-cart-list");
-    if (!list)
-        return;
-    list.innerHTML = cart.length
-        ? cart.map((item) => {
-            return `
+  const list = content.querySelector("#pos-cart-list");
+  if (!list) return;
+  list.innerHTML = cart.length
+    ? cart
+        .map((item) => {
+          return `
           <div class="pos-cart-item">
             <div>
               <strong>${escapeHTML(item.name)}</strong>
@@ -647,113 +651,119 @@ function renderCart() {
             <span class="pos-line-total">${money(item.price * item.quantity)}</span>
           </div>
         `;
-        }).join("")
-        : `<div class="pos-empty">Adicione produtos para iniciar a venda.</div>`;
-    updateTotals();
+        })
+        .join("")
+    : `<div class="pos-empty">Adicione produtos para iniciar a venda.</div>`;
+  updateTotals();
 }
 function updateTotals() {
-    const values = totals();
-    const subtotal = content.querySelector("#pos-subtotal");
-    if (!subtotal)
-        return;
-    content.querySelector("#pos-subtotal").textContent = money(values.subtotal);
-    content.querySelector("#pos-discount-label").textContent = money(values.discount);
-    content.querySelector("#pos-total").textContent = money(values.total);
-    const finish = content.querySelector("#pos-finish");
-    const discountInput = content.querySelector("#pos-discount");
-    const discountValid = values.discount <= values.subtotal;
-    const totalValid = values.total > 0;
-    finish.disabled = !cart.length || !discountValid || !totalValid;
-    const change = content.querySelector("#pos-change");
-    if (payment === "cash" && received >= values.total && values.total > 0) {
-        change.hidden = false;
-        change.querySelector("strong").textContent = money(received - values.total);
-    }
-    else {
-        change.hidden = true;
-    }
-    if (discountInput) {
-        discountInput.setCustomValidity(discountValid ? "" : "O desconto não pode superar o subtotal.");
-    }
+  const values = totals();
+  const subtotal = content.querySelector("#pos-subtotal");
+  if (!subtotal) return;
+  content.querySelector("#pos-subtotal").textContent = money(values.subtotal);
+  content.querySelector("#pos-discount-label").textContent = money(
+    values.discount,
+  );
+  content.querySelector("#pos-total").textContent = money(values.total);
+  const finish = content.querySelector("#pos-finish");
+  const discountInput = content.querySelector("#pos-discount");
+  const discountValid = values.discount <= values.subtotal;
+  const totalValid = values.total > 0;
+  finish.disabled = !cart.length || !discountValid || !totalValid;
+  const change = content.querySelector("#pos-change");
+  if (payment === "cash" && received >= values.total && values.total > 0) {
+    change.hidden = false;
+    change.querySelector("strong").textContent = money(received - values.total);
+  } else {
+    change.hidden = true;
+  }
+  if (discountInput) {
+    discountInput.setCustomValidity(
+      discountValid ? "" : "O desconto não pode superar o subtotal.",
+    );
+  }
 }
 function updatePaymentFields() {
-    const payment = content.querySelector("#pos-payment")?.value;
-    const field = content.querySelector("#pos-received-field");
-    if (!field)
-        return;
-    field.hidden = payment !== "cash";
-    const input = content.querySelector("#pos-received");
-    input.required = payment === "cash";
-    if (payment !== "cash")
-        input.value = "";
-    updateTotals();
+  const payment = content.querySelector("#pos-payment")?.value;
+  const field = content.querySelector("#pos-received-field");
+  if (!field) return;
+  field.hidden = payment !== "cash";
+  const input = content.querySelector("#pos-received");
+  input.required = payment === "cash";
+  if (payment !== "cash") input.value = "";
+  updateTotals();
 }
 async function finalizeSale(event) {
-    event.preventDefault();
-    if (!register || !cart.length) {
-        notify("Abra o caixa e adicione produtos antes de finalizar.");
-        return;
-    }
-    const form = event.currentTarget;
-    const values = new FormData(form);
-    const calculated = totals();
-    const paymentMethod = values.get("payment_method");
-    const received = parseMoney(values.get("received") || "0");
-    if (calculated.discount > calculated.subtotal || calculated.total <= 0) {
-        notify("Confira o subtotal e o desconto.");
-        return;
-    }
-    if (paymentMethod === "cash" && (!Number.isFinite(received) || received < calculated.total)) {
-        notify(!Number.isFinite(received)
-            ? "Informe um valor recebido válido."
-            : "O valor recebido é menor que o total.");
-        return;
-    }
-    const button = form.querySelector("#pos-finish");
-    button.disabled = true;
-    button.textContent = "Processando venda...";
-    const reference = crypto.randomUUID();
-    try {
-        const payload = {
-            p_items: cart.map((item) => ({
-                product_id: item.id,
-                quantity: item.quantity,
-            })),
-            p_payment_method: paymentMethod,
-            p_discount: calculated.discount,
-            p_customer_name: String(values.get("customer_name") || "").trim(),
-            p_customer_phone: String(values.get("customer_phone") || "").trim(),
-            p_reference: reference,
-        };
-        const { data, error } = await supabase.rpc("finalize_pos_sale", payload);
-        if (error)
-            throw error;
-        lastSale = {
-            ...data,
-            items: [...cart],
-            paymentMethod,
-            received,
-            change: paymentMethod === "cash" ? received - calculated.total : 0,
-            customer: String(values.get("customer_name") || "Consumidor final"),
-        };
-        cart = [];
-        await loadProducts();
-        renderPOS();
-        showReceipt(lastSale);
-        notify(data.already_processed
-            ? "Esta venda já havia sido registrada."
-            : "Venda finalizada com sucesso.");
-    }
-    catch (error) {
-        console.error(error);
-        notify(`Não foi possível finalizar: ${error.message || "erro no PDV"}`);
-        button.disabled = false;
-        button.textContent = "Finalizar venda";
-    }
+  event.preventDefault();
+  if (!register || !cart.length) {
+    notify("Abra o caixa e adicione produtos antes de finalizar.");
+    return;
+  }
+  const form = event.currentTarget;
+  const values = new FormData(form);
+  const calculated = totals();
+  const paymentMethod = values.get("payment_method");
+  const received = parseMoney(values.get("received") || "0");
+  if (calculated.discount > calculated.subtotal || calculated.total <= 0) {
+    notify("Confira o subtotal e o desconto.");
+    return;
+  }
+  if (
+    paymentMethod === "cash" &&
+    (!Number.isFinite(received) || received < calculated.total)
+  ) {
+    notify(
+      !Number.isFinite(received)
+        ? "Informe um valor recebido válido."
+        : "O valor recebido é menor que o total.",
+    );
+    return;
+  }
+  const button = form.querySelector("#pos-finish");
+  button.disabled = true;
+  button.textContent = "Processando venda...";
+  const reference = crypto.randomUUID();
+  try {
+    const payload = {
+      p_items: cart.map((item) => ({
+        product_id: item.id,
+        quantity: item.quantity,
+      })),
+      p_payment_method: paymentMethod,
+      p_discount: calculated.discount,
+      p_customer_name: String(values.get("customer_name") || "").trim(),
+      p_customer_phone: String(values.get("customer_phone") || "").trim(),
+      p_reference: reference,
+    };
+    const { data, error } = await supabase.rpc("finalize_pos_sale", payload);
+    if (error) throw error;
+    lastSale = {
+      ...data,
+      items: [...cart],
+      paymentMethod,
+      received,
+      change: paymentMethod === "cash" ? received - calculated.total : 0,
+      customer: String(values.get("customer_name") || "Consumidor final"),
+    };
+    cart = [];
+    await loadProducts();
+    renderPOS();
+    showReceipt(lastSale);
+    notify(
+      data.already_processed
+        ? "Esta venda já havia sido registrada."
+        : "Venda finalizada com sucesso.",
+    );
+  } catch (error) {
+    console.error(error);
+    notify(`Não foi possível finalizar: ${error.message || "erro no PDV"}`);
+    button.disabled = false;
+    button.textContent = "Finalizar venda";
+  }
 }
 function showReceipt(sale) {
-    const root = content.querySelector("#pos-receipt-root");
-    root.innerHTML = `
+  const root = content.querySelector("#pos-receipt-root");
+  root.innerHTML = `
     <div class="pos-receipt-backdrop">
       <section class="pos-receipt" role="dialog" aria-modal="true">
         <h3>Mercado Jesi</h3>
@@ -765,13 +775,15 @@ function showReceipt(sale) {
           <span>Cliente</span><strong>${escapeHTML(sale.customer)}</strong>
         </div>
         ${sale.items
-        .map((item) => `
+          .map(
+            (item) => `
           <div class="pos-receipt-row">
             <span>${escapeHTML(item.name)} × ${item.quantity}</span>
             <strong>${money(item.price * item.quantity)}</strong>
           </div>
-        `)
-        .join("")}
+        `,
+          )
+          .join("")}
         <div class="pos-receipt-row">
           <span>Total</span><strong>${money(sale.total)}</strong>
         </div>
@@ -779,8 +791,9 @@ function showReceipt(sale) {
           <span>Pagamento</span>
           <strong>${{ cash: "Dinheiro", pix: "Pix", card: "Cartão" }[sale.paymentMethod]}</strong>
         </div>
-        ${sale.paymentMethod === "cash"
-        ? `
+        ${
+          sale.paymentMethod === "cash"
+            ? `
           <div class="pos-receipt-row">
             <span>Recebido</span><strong>${money(sale.received)}</strong>
           </div>
@@ -788,7 +801,8 @@ function showReceipt(sale) {
             <span>Troco</span><strong>${money(sale.change)}</strong>
           </div>
         `
-        : ""}
+            : ""
+        }
         <div class="pos-receipt-actions">
           <button type="button" class="pos-secondary" data-receipt-close>Fechar</button>
           <button type="button" class="pos-primary" data-receipt-print>Imprimir</button>
@@ -796,42 +810,41 @@ function showReceipt(sale) {
       </section>
     </div>
   `;
-    root
-        .querySelector("[data-receipt-close]")
-        .addEventListener("click", () => (root.innerHTML = ""));
-    root
-        .querySelector("[data-receipt-print]")
-        .addEventListener("click", () => window.print());
+  root
+    .querySelector("[data-receipt-close]")
+    .addEventListener("click", () => (root.innerHTML = ""));
+  root
+    .querySelector("[data-receipt-print]")
+    .addEventListener("click", () => window.print());
 }
 async function renderPOS() {
-    updateRegisterStatus();
-    if (!register) {
-        renderCashGate();
-        return;
-    }
-    renderPOSInterface();
+  updateRegisterStatus();
+  if (!register) {
+    renderCashGate();
+    return;
+  }
+  renderPOSInterface();
 }
 export async function mountPosAdmin(options = {}) {
-    content = options.content || document.querySelector("#page-content");
-    notify = options.notify || ((message) => console.log(message));
-    if (!content || !supabase) {
-        notify("Supabase não está disponível.");
-        return;
-    }
-    addStyles();
-    renderPage();
-    try {
-        await loadRegister();
-        await loadProducts();
-        renderPOS();
-    }
-    catch (error) {
-        console.error(error);
-        content.querySelector("#pos-main").innerHTML = `
+  content = options.content || document.querySelector("#page-content");
+  notify = options.notify || ((message) => console.log(message));
+  if (!content || !supabase) {
+    notify("Supabase não está disponível.");
+    return;
+  }
+  addStyles();
+  renderPage();
+  try {
+    await loadRegister();
+    await loadProducts();
+    renderPOS();
+  } catch (error) {
+    console.error(error);
+    content.querySelector("#pos-main").innerHTML = `
       <div class="pos-panel pos-empty">
         Não foi possível carregar o PDV: ${escapeHTML(translateErrorMessage(error.message))}
       </div>
     `;
-        notify("Erro ao carregar a frente de caixa.");
-    }
+    notify("Erro ao carregar a frente de caixa.");
+  }
 }

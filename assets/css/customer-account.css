@@ -906,3 +906,75 @@
 .customer-page .customer-primary-button:hover {
   background: #557E64;
 }
+
+/* Efeitos de brilho e elevação — Área do cliente e Meus pedidos */
+@keyframes customer-button-shine {
+  0% { transform: translateX(-150%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
+}
+
+.customer-page button,
+.customer-page a.customer-small-button,
+.customer-page a.customer-primary-button {
+  -webkit-tap-highlight-color: transparent;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease,
+    background-color .24s ease, border-color .24s ease, color .24s ease;
+}
+
+.customer-page button::after,
+.customer-page a.customer-small-button::after,
+.customer-page a.customer-primary-button::after {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  content: "";
+  height: 180%;
+  left: 0;
+  pointer-events: none;
+  position: absolute;
+  top: -40%;
+  transform: translateX(-150%) skewX(-18deg);
+  width: 42%;
+  z-index: 1;
+}
+
+.customer-page button:not(:disabled):hover,
+.customer-page a.customer-small-button:hover,
+.customer-page a.customer-primary-button:hover {
+  box-shadow: 0 10px 22px rgba(100,142,115,.18);
+  transform: translateY(-2px);
+}
+
+.customer-page button:not(:disabled):hover::after,
+.customer-page a.customer-small-button:hover::after,
+.customer-page a.customer-primary-button:hover::after {
+  animation: customer-button-shine .75s ease;
+}
+
+.customer-page .customer-tabs button:hover {
+  background-color: #eaf5ed;
+  border-color: #cce4d2;
+}
+
+.customer-page .customer-text-button:hover,
+.customer-page .customer-site-header .header-actions a:hover,
+.customer-page .customer-footer a:hover {
+  color: #3f7652;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.customer-page button:disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .customer-page button,
+  .customer-page a.customer-small-button,
+  .customer-page a.customer-primary-button { transition: none; }
+  .customer-page button::after,
+  .customer-page a.customer-small-button::after,
+  .customer-page a.customer-primary-button::after { animation: none !important; }
+}

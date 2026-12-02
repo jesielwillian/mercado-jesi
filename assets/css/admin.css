@@ -22,12 +22,12 @@
 
 body {
     color: var(--ink);
-    font-family: "Nunito",sans-serif;
+    font-family: "Nunito", sans-serif;
     margin: 0;
 }
 
 .admin-body {
-    background: linear-gradient(135deg,#eaf4eb,#f8f8ed);
+    background: linear-gradient(135deg, #eaf4eb, #f8f8ed);
     display: grid;
     min-height: 100vh;
     padding: 24px;
@@ -38,7 +38,7 @@ body {
     display: grid;
     gap: 22px;
     justify-items: center;
-    width: min(430px,100%);
+    width: min(430px, 100%);
 }
 
 .admin-brand {
@@ -169,10 +169,11 @@ body {
 }
 
 .admin-body {
-    font-family: "Nunito",sans-serif;
+    font-family: "Nunito", sans-serif;
 }
 
-.admin-body button,.admin-body input {
+.admin-body button,
+.admin-body input {
     font-family: inherit;
 }
 
@@ -247,7 +248,7 @@ label {
 .dashboard-body .suppliers-actions [data-action="edit"] {
     background: #f1edff !important;
     border: 1px solid #ddd5f4 !important;
-    box-shadow: 0 4px 12px rgba(101,87,168,.07) !important;
+    box-shadow: 0 4px 12px rgba(101, 87, 168, .07) !important;
     color: #6557a8 !important;
 }
 
@@ -270,7 +271,7 @@ label {
 .dashboard-body .category-toggle.is-disable {
     background: #fff6e8 !important;
     border: 1px solid #ecd9b9 !important;
-    box-shadow: 0 4px 12px rgba(154,107,47,.06) !important;
+    box-shadow: 0 4px 12px rgba(154, 107, 47, .06) !important;
     color: #9a6b2f !important;
 }
 
@@ -305,7 +306,7 @@ label {
 .dashboard-body .ba-btn[type="submit"]:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary,
 .dashboard-body .category-btn-primary {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     border-color: #648E73 !important;
     box-shadow: 0 7px 18px rgba(100, 142, 115, .14) !important;
 }
@@ -313,7 +314,7 @@ label {
 .dashboard-body .ba-btn[type="submit"]:hover:not(.secondary):not(.danger),
 .dashboard-body .ops-btn.primary:hover,
 .dashboard-body .category-btn-primary:hover {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
     border-color: #648E73 !important;
 }
 
@@ -332,7 +333,7 @@ button.btn-primary,
 .btn-primary,
 button.primary,
 .primary-button {
-    background: linear-gradient(135deg,var(--soft-green),var(--soft-green-dark)) !important;
+    background: linear-gradient(135deg, var(--soft-green), var(--soft-green-dark)) !important;
     border-color: var(--soft-green-dark) !important;
 }
 
@@ -340,7 +341,7 @@ button.btn-primary:hover,
 .btn-primary:hover,
 button.primary:hover,
 .primary-button:hover {
-    background: linear-gradient(135deg,#648E73,#648E73) !important;
+    background: linear-gradient(135deg, #648E73, #648E73) !important;
 }
 
 /* Fornecedores — ações suaves */
