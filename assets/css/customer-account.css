@@ -998,10 +998,10 @@
 .customer-check-label input[type="checkbox"] {
   appearance: none !important;
   -webkit-appearance: none !important;
-  width: 14px !important;
-  height: 14px !important;
-  min-width: 14px !important;
-  min-height: 14px !important;
+  width: 8px !important;
+  height: 8px !important;
+  min-width: 8px !important;
+  min-height: 8px !important;
   border: 1.5px solid #a9c0b1 !important;
   border-radius: 4px !important;
   background: #fff !important;
