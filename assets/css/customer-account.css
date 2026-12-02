@@ -4,7 +4,7 @@
   min-height: 100vh
 }
 
-\n.customer-page [hidden] {
+.customer-page [hidden] {
   display: none !important
 }
 
@@ -680,6 +680,7 @@
   }
 }
 
+/* Abas de autenticação: cores alternadas conforme a opção selecionada. */
 .customer-auth-tabs {
   background: #edf4ee;
   border: 1px solid #e1ebe2;
@@ -689,21 +690,37 @@
 }
 
 .customer-auth-tabs button {
-  border: 1px solid transparent;
+  background: #f4df83;
+  border: 1px solid #ead477;
   border-radius: 10px;
+  color: #5e4c16;
   min-height: 43px;
-  transition: .2s ease;
+  transition: background .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, transform .2s ease;
 }
 
 .customer-auth-tabs button:hover {
-  color: #176b43;
-  background: #ffffffa8;
+  background: #f8e9aa;
+  border-color: #dfc65e;
+  color: #4e4018;
+  transform: translateY(-1px);
 }
 
 .customer-auth-tabs button.is-active {
   background: #176b43;
+  border-color: #176b43;
   box-shadow: 0 5px 13px #176b4328;
   color: #fff;
+}
+
+.customer-auth-tabs button.is-active:hover {
+  background: #125936;
+  border-color: #125936;
+  color: #fff;
+}
+
+/* O atributo hidden precisa prevalecer sobre qualquer display definido nos cards. */
+.customer-page [hidden] {
+  display: none !important;
 }
 
 .customer-primary-button {
