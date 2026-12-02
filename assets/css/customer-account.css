@@ -979,3 +979,17 @@
   .customer-page a.customer-small-button::after,
   .customer-page a.customer-primary-button::after { animation: none !important; }
 }
+
+/* Correção: aba ativa da conta deve manter texto e ícone verdes visíveis. */
+.customer-page .customer-tabs button.is-active,
+.customer-page .customer-tabs button.is-active:hover,
+.customer-page .customer-tabs button.is-active:focus-visible {
+  background: #eaf5ed !important;
+  border-color: #cce4d2 !important;
+  color: #648E73 !important;
+  box-shadow: 0 3px 10px rgba(100, 142, 115, .10) !important;
+}
+
+.customer-page .customer-tabs button.is-active i {
+  color: #648E73 !important;
+}
