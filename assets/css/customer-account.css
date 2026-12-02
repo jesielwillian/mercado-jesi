@@ -900,24 +900,18 @@
 .customer-page .customer-small-button:not(.danger),
 .customer-page .customer-tabs button.is-active {
   background: var(--customer-green);
-  color: #f0f2f1;
+  color: #648E73;
   font-weight: 700
 }
 
 .customer-page .customer-primary-button:hover {
   background: #557E64;
-  color: #f0f2f1
 }
 
 /* Efeitos de brilho e elevação — Área do cliente e Meus pedidos */
 @keyframes customer-button-shine {
-  0% {
-    transform: translateX(-150%) skewX(-18deg);
-  }
-
-  100% {
-    transform: translateX(260%) skewX(-18deg);
-  }
+  0% { transform: translateX(-150%) skewX(-18deg); }
+  100% { transform: translateX(260%) skewX(-18deg); }
 }
 
 .customer-page button,
@@ -927,14 +921,14 @@
   isolation: isolate;
   overflow: hidden;
   position: relative;
-  transition: transform .24s cubic-bezier(.2, .8, .2, 1), box-shadow .24s ease,
+  transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease,
     background-color .24s ease, border-color .24s ease, color .24s ease;
 }
 
 .customer-page button::after,
 .customer-page a.customer-small-button::after,
 .customer-page a.customer-primary-button::after {
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .42), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
   content: "";
   height: 180%;
   left: 0;
@@ -949,7 +943,7 @@
 .customer-page button:not(:disabled):hover,
 .customer-page a.customer-small-button:hover,
 .customer-page a.customer-primary-button:hover {
-  box-shadow: 0 10px 22px rgba(100, 142, 115, .18);
+  box-shadow: 0 10px 22px rgba(100,142,115,.18);
   transform: translateY(-2px);
 }
 
@@ -978,16 +972,10 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .customer-page button,
   .customer-page a.customer-small-button,
-  .customer-page a.customer-primary-button {
-    transition: none;
-  }
-
+  .customer-page a.customer-primary-button { transition: none; }
   .customer-page button::after,
   .customer-page a.customer-small-button::after,
-  .customer-page a.customer-primary-button::after {
-    animation: none !important;
-  }
+  .customer-page a.customer-primary-button::after { animation: none !important; }
 }
