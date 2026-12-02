@@ -20,7 +20,7 @@
 
 .customer-site-header .header-actions a {
   align-items: center;
-  color: #506f5b;
+  color: #315b43;
   display: inline-flex;
   font-size: 13px;
   font-weight: 800;
@@ -36,7 +36,7 @@
 
 .customer-welcome {
   align-items: center;
-  background: linear-gradient(120deg, #174f36, #789d83);
+  background: linear-gradient(120deg, #174f36, #28764d);
   border-radius: 24px;
   color: #fff;
   display: flex;
@@ -98,7 +98,7 @@
 
 .customer-auth-intro h2,
 .customer-dashboard-heading h2 {
-  color: #506f5b;
+  color: #244c36;
   font-size: 25px;
   margin: 6px 0
 }
@@ -132,8 +132,8 @@
 
 .customer-auth-tabs button.is-active {
   background: #fff;
-  box-shadow: 0 2px 8px #506f5b14;
-  color: #64866f
+  box-shadow: 0 2px 8px #244c3614;
+  color: #236744
 }
 
 .customer-form {
@@ -173,7 +173,7 @@
 
 .customer-primary-button {
   align-items: center;
-  background: #789d83;
+  background: #246b45;
   border: 0;
   border-radius: 11px;
   color: #fff;
@@ -188,7 +188,7 @@
 }
 
 .customer-primary-button:hover {
-  background: #506f5b;
+  background: #194e32;
   transform: translateY(-1px)
 }
 
@@ -201,7 +201,7 @@
 .customer-text-button {
   background: transparent;
   border: 0;
-  color: #64866f;
+  color: #397653;
   cursor: pointer;
   font: 800 12px Nunito;
   justify-self: center;
@@ -216,7 +216,7 @@
 }
 
 .customer-feedback {
-  color: #64866f;
+  color: #397653;
   font-size: 12px;
   font-weight: 800;
   min-height: 18px;
@@ -275,7 +275,7 @@
 .customer-tabs button.is-active {
   background: #eaf5ed;
   border-color: #cce4d2;
-  color: #64866f
+  color: #236744
 }
 
 .customer-panel {
@@ -294,7 +294,7 @@
 }
 
 .customer-panel-heading h3 {
-  color: #506f5b;
+  color: #294b36;
   font-size: 19px;
   margin: 0 0 3px
 }
@@ -302,7 +302,7 @@
 .customer-count {
   background: #eef6ef;
   border-radius: 30px;
-  color: #64866f;
+  color: #397653;
   font-size: 11px;
   font-weight: 900;
   padding: 8px 12px;
@@ -338,7 +338,7 @@
 }
 
 .customer-order-number {
-  color: #506f5b;
+  color: #244c36;
   font-size: 15px;
   font-weight: 900
 }
@@ -351,7 +351,7 @@
 .customer-order-status {
   background: #eef6ef;
   border-radius: 20px;
-  color: #64866f;
+  color: #34704d;
   font-size: 10px;
   font-weight: 900;
   padding: 6px 10px
@@ -385,7 +385,7 @@
   background: #f0f6f1;
   border: 1px solid #d9e8dc;
   border-radius: 9px;
-  color: #64866f;
+  color: #2d6b46;
   cursor: pointer;
   font: 800 11px Nunito;
   padding: 8px 11px;
@@ -425,7 +425,7 @@
 }
 
 .customer-check-label input {
-  accent-color: #789d83;
+  accent-color: #28764d;
   min-height: 16px;
   width: 16px
 }
@@ -473,7 +473,7 @@
 }
 
 .customer-favorite-card strong {
-  color: #506f5b;
+  color: #294b36;
   font-size: 13px
 }
 
@@ -508,7 +508,7 @@
 }
 
 .customer-footer a {
-  color: #64866f;
+  color: #397653;
   font-weight: 900;
   text-decoration: none
 }
@@ -707,15 +707,15 @@
 }
 
 .customer-auth-tabs button.is-active {
-  background: #789d83;
-  border-color: #789d83;
-  box-shadow: 0 5px 13px #789d8328;
+  background: #176b43;
+  border-color: #176b43;
+  box-shadow: 0 5px 13px #176b4328;
   color: #fff;
 }
 
 .customer-auth-tabs button.is-active:hover {
-  background: #64866f;
-  border-color: #64866f;
+  background: #125936;
+  border-color: #125936;
   color: #fff;
 }
 
@@ -726,12 +726,12 @@
 
 .customer-primary-button {
   border-radius: 12px;
-  box-shadow: 0 7px 16px #789d8320;
+  box-shadow: 0 7px 16px #176b4320;
   letter-spacing: .01em;
 }
 
 .customer-primary-button:hover {
-  box-shadow: 0 9px 20px #789d8330;
+  box-shadow: 0 9px 20px #176b4330;
 }
 
 .customer-text-button {
