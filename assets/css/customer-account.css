@@ -266,7 +266,7 @@
   cursor: pointer;
   display: inline-flex;
   flex: 0 0 auto;
-  font: 800 12px Nunito;
+  font: 600 12px Nunito;
   gap: 8px;
   padding: 11px 15px
 }
@@ -899,8 +899,6 @@
 .customer-page .customer-small-button:not(.danger),
 .customer-page .customer-tabs button.is-active {
   background: var(--customer-green);
-  color: #f0f2f1;
-  font-weight: 500
 }
 
 .customer-page .customer-primary-button:hover {
