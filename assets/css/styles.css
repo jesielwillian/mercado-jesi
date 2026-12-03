@@ -3609,3 +3609,31 @@ button.primary:hover,
         flex: 0 0 auto;
     }
 }
+
+
+/* Corrige a borda do botão Acompanhar pedido no mobile retrato */
+@media (max-width: 600px) and (orientation: portrait) {
+    .site-header .header-actions > .tracking-header-link {
+        box-sizing: border-box;
+        display: inline-flex;
+        flex: 0 0 auto;
+        width: max-content;
+        min-width: max-content;
+        max-width: calc(100vw - 160px);
+        justify-self: start;
+        white-space: nowrap;
+        text-decoration: none !important;
+    }
+
+    .site-header .header-actions > .tracking-header-link span {
+        display: inline;
+        text-decoration: none !important;
+    }
+}
+
+.site-header .header-actions > .tracking-header-link,
+.site-header .header-actions > .tracking-header-link:hover,
+.site-header .header-actions > .tracking-header-link:focus,
+.site-header .header-actions > .tracking-header-link:active {
+    text-decoration: none !important;
+}
