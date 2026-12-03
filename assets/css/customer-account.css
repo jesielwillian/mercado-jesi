@@ -1109,25 +1109,6 @@
   .customer-page .customer-site-header .header-actions a i {
     font-size: 11px;
   }
-
-  /* Mantém o texto dentro da borda e acrescenta respiro à direita */
-  .customer-page .customer-site-header .header-actions .tracking-header-link {
-    box-sizing: border-box;
-    display: inline-flex;
-    flex: 0 0 auto;
-    width: max-content;
-    min-width: max-content;
-    max-width: none;
-    padding-left: 9px;
-    padding-right: 15px;
-    white-space: nowrap;
-  }
-
-  .customer-page .customer-site-header .header-actions .tracking-header-link span {
-    display: inline-block;
-    flex: 0 0 auto;
-    white-space: nowrap;
-  }
 }
 
 @media (max-width: 360px) {
