@@ -173,7 +173,7 @@ body {
     padding: 12px 16px;
 }
 
-.cart-button span {
+.cart-button #cart-count {
     background: var(--green);
     border-radius: 50px;
     color: #fff;
@@ -1786,13 +1786,13 @@ body>.home-select-menu>.home-select-option:disabled {
     box-shadow: 0 12px 24px rgba(184, 151, 24, .25);
 }
 
-.cart-button span {
+.cart-button #cart-count {
     position: relative;
     transition: transform .2s ease, background-color .2s ease;
     z-index: 1;
 }
 
-.cart-button:hover span {
+.cart-button:hover #cart-count {
     background: var(--green-dark);
     transform: scale(1.1);
 }
@@ -2587,8 +2587,8 @@ body {
     transform: translateY(-2px) !important;
 }
 
-.cart-button span,
-.cart-button:hover span {
+.cart-button #cart-count,
+.cart-button:hover #cart-count {
     background: #f4d64e !important;
     border: 0 !important;
     color: #648E73 !important;
@@ -3374,14 +3374,43 @@ button.primary:hover,
     }
 
     .header-actions .cart-button {
-        white-space: nowrap;
-        padding: 10px 11px;
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 0 0 42px;
+        width: 42px;
+        min-width: 42px;
         min-height: 42px;
+        padding: 0;
+        white-space: nowrap;
     }
 
-    .header-actions .cart-button span {
-        margin-left: 3px;
-        padding: 3px 6px;
+    .header-actions .cart-button .cart-label {
+        display: none;
+    }
+
+    .header-actions .cart-button > i {
+        display: block;
+        font-size: 17px;
+        line-height: 1;
+    }
+
+    .header-actions .cart-button #cart-count {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 19px;
+        height: 19px;
+        margin: 0;
+        padding: 0 5px;
+        border: 2px solid #fff;
+        border-radius: 999px;
+        font-size: 10px;
+        line-height: 1;
     }
 }
 
@@ -3408,9 +3437,11 @@ button.primary:hover,
     }
 
     .header-actions .cart-button {
-        flex: 0 0 auto;
-        padding: 9px 10px;
-        font-size: 12px;
+        flex: 0 0 40px;
+        width: 40px;
+        min-width: 40px;
+        min-height: 40px;
+        padding: 0;
     }
 }
 
@@ -3418,9 +3449,20 @@ button.primary:hover,
 @media (max-width: 1199px) and (orientation: landscape) and (max-height: 600px) {
   .header-actions .customer-header-link { flex: 0 0 40px; width: 40px; min-width: 40px; padding: 0; gap: 0; }
   .header-actions .customer-header-link span { display: none; }
-  .header-actions .cart-button { min-height: 38px; padding: 8px 10px; font-size: 12px; }
-  .header-actions .cart-button span { margin-left: 3px; padding: 2px 5px; }
+  .header-actions .cart-button { position: relative; flex: 0 0 40px; width: 40px; min-width: 40px; min-height: 38px; padding: 0; }
+  .header-actions .cart-button .cart-label { display: none; }
+  .header-actions .cart-button > i { font-size: 16px; }
+  .header-actions .cart-button #cart-count { position: absolute; top: -5px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin: 0; padding: 0 4px; border: 2px solid #fff; border-radius: 999px; font-size: 10px; line-height: 1; }
 }
+
+/* Ícone compacto da sacola em tablets na orientação paisagem */
+@media (min-width: 851px) and (max-width: 1199px) and (orientation: landscape) {
+  .header-actions .cart-button { position: relative; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 42px; width: 42px; min-width: 42px; min-height: 42px; padding: 0; }
+  .header-actions .cart-button .cart-label { display: none; }
+  .header-actions .cart-button > i { font-size: 17px; }
+  .header-actions .cart-button #cart-count { position: absolute; top: -5px; right: -5px; display: inline-flex; align-items: center; justify-content: center; min-width: 19px; height: 19px; margin: 0; padding: 0 5px; border: 2px solid #fff; border-radius: 999px; font-size: 10px; line-height: 1; }
+}
+
 @media (min-width: 561px) and (max-width: 1199px) and (orientation: landscape) and (max-height: 600px) {
   .site-header { gap: 10px; }
   .header-actions { gap: 8px; min-width: 0; }
