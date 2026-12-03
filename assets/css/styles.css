@@ -3413,3 +3413,16 @@ button.primary:hover,
         font-size: 12px;
     }
 }
+
+/* Cabeçalho compacto também em mobile/tablet na orientação paisagem */
+@media (max-width: 1199px) and (orientation: landscape) and (max-height: 600px) {
+  .header-actions .customer-header-link { flex: 0 0 40px; width: 40px; min-width: 40px; padding: 0; gap: 0; }
+  .header-actions .customer-header-link span { display: none; }
+  .header-actions .cart-button { min-height: 38px; padding: 8px 10px; font-size: 12px; }
+  .header-actions .cart-button span { margin-left: 3px; padding: 2px 5px; }
+}
+@media (min-width: 561px) and (max-width: 1199px) and (orientation: landscape) and (max-height: 600px) {
+  .site-header { gap: 10px; }
+  .header-actions { gap: 8px; min-width: 0; }
+  .header-actions .tracking-header-link { padding: 0 9px; white-space: nowrap; }
+}
