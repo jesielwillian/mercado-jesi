@@ -3500,3 +3500,113 @@ button.primary:hover,
         height: 42px;
     }
 }
+
+/* Ajuste fino do header em tablets: controles com largura natural e sacola compacta */
+@media (min-width: 601px) and (max-width: 1100px) {
+    .site-header,
+    .site-header.is-compact {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
+        grid-template-rows: auto auto auto;
+        align-items: center;
+        column-gap: clamp(8px, 1.4vw, 16px);
+        row-gap: 10px;
+        height: auto;
+        min-height: 0;
+        padding: 12px clamp(14px, 2.5vw, 28px);
+    }
+
+    .site-header .brand {
+        grid-column: 1;
+        grid-row: 1;
+        min-width: 0;
+    }
+
+    .site-header .brand-logo,
+    .site-header.is-compact .brand-logo {
+        width: clamp(118px, 15vw, 155px);
+        max-height: 48px;
+    }
+
+    .site-header .search,
+    .site-header.is-compact .search {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+    }
+
+    .site-header .header-actions {
+        display: contents;
+    }
+
+    .site-header .header-actions > .tracking-header-link,
+    .site-header .header-actions > .customer-header-link,
+    .site-header .header-actions > .cart-button {
+        grid-row: 1;
+        align-self: center;
+        justify-self: center;
+        box-sizing: border-box;
+        white-space: nowrap;
+        margin: 0;
+    }
+
+    .site-header .header-actions > .tracking-header-link {
+        grid-column: 2;
+        min-height: 40px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .site-header .header-actions > .customer-header-link {
+        grid-column: 3;
+        min-height: 40px;
+        padding: 8px 11px;
+        font-size: 12px;
+    }
+
+    .site-header .header-actions > .cart-button {
+        grid-column: 4;
+        width: auto;
+        min-width: 94px;
+        min-height: 40px;
+        padding: 9px 12px;
+        font-size: 12px;
+        justify-self: end;
+        flex: 0 0 auto;
+    }
+
+    .site-header .header-actions > a:nth-child(1),
+    .site-header .header-actions > a:nth-child(2),
+    .site-header .header-actions > a:nth-child(3) {
+        grid-row: 3;
+        min-height: 36px;
+        padding: 7px 12px;
+        justify-self: stretch;
+        text-align: center;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        white-space: nowrap;
+        background: #f7faf7;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+    }
+
+    .site-header .header-actions > a:nth-child(1) { grid-column: 1 / 2; }
+    .site-header .header-actions > a:nth-child(2) { grid-column: 2 / 3; }
+    .site-header .header-actions > a:nth-child(3) { grid-column: 3 / 5; }
+}
+
+/* Em celulares, a sacola também mantém largura própria em vez de preencher a coluna */
+@media (max-width: 600px) {
+    .site-header .header-actions > .cart-button {
+        width: max-content;
+        min-width: 92px;
+        max-width: 112px;
+        justify-self: center;
+        flex: 0 0 auto;
+    }
+}
+
