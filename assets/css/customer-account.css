@@ -1109,6 +1109,25 @@
   .customer-page .customer-site-header .header-actions a i {
     font-size: 11px;
   }
+
+  /* Mantém o texto dentro da borda e acrescenta respiro à direita */
+  .customer-page .customer-site-header .header-actions .tracking-header-link {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: max-content;
+    min-width: max-content;
+    max-width: none;
+    padding-left: 9px;
+    padding-right: 15px;
+    white-space: nowrap;
+  }
+
+  .customer-page .customer-site-header .header-actions .tracking-header-link span {
+    display: inline-block;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
 }
 
 @media (max-width: 360px) {
@@ -1137,9 +1156,24 @@
   }
 }
 
-@media (max-width: 600px) and (orientation: portrait) {
-    .customer-page .customer-site-header .header-actions .tracking-header-link span {
-        display: inline-block !important;
-        white-space: nowrap;
-    }
+
+/* Botões do header da área do cliente: padding simétrico e largura pelo conteúdo */
+.customer-page .customer-site-header .header-actions > a,
+.customer-page .customer-site-header .header-actions > a:hover,
+.customer-page .customer-site-header .header-actions > a:focus,
+.customer-page .customer-site-header .header-actions > a:focus-visible,
+.customer-page .customer-site-header .header-actions > a:active {
+  box-sizing: border-box;
+  flex: 0 1 auto;
+  width: max-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: 10px 12px;
+  white-space: nowrap;
+  text-decoration: none !important;
+}
+
+.customer-page .customer-site-header .header-actions > .tracking-header-link span {
+  display: inline-block;
+  white-space: nowrap;
 }
