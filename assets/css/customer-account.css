@@ -1136,3 +1136,10 @@
     padding-right: 5px;
   }
 }
+
+@media (max-width: 600px) and (orientation: portrait) {
+    .customer-page .customer-site-header .header-actions .tracking-header-link span {
+        display: inline-block !important;
+        white-space: nowrap;
+    }
+}
