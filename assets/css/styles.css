@@ -41,7 +41,7 @@ body {
 .top-strip {
     background: var(--green-dark);
     color: #fff;
-    font-size: 12px;
+    font-size: 10px;
     font-weight: 700;
     letter-spacing: .03em;
     padding: 9px 16px;
@@ -3493,7 +3493,7 @@ button.primary:hover,
     .site-header .header-actions > a:nth-child(-n + 3) {
         font-size: 11px;
         min-height: 36px;
-        padding: 6px 4px;
+        padding: 10px 4px;
     }
 
     .site-header .search {
@@ -3609,4 +3609,3 @@ button.primary:hover,
         flex: 0 0 auto;
     }
 }
-
