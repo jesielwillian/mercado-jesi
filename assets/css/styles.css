@@ -3476,7 +3476,7 @@ button.primary:hover,
 
     .site-header .header-actions > .tracking-header-link span,
     .site-header .header-actions > .customer-header-link span {
-        display: none;
+        display: inline;
     }
 
     .site-header .header-actions > .tracking-header-link,
