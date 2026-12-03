@@ -1030,3 +1030,10 @@
   background-position: center !important;
   background-size: 14px 14px !important;
 }
+
+/* Navegação do login: ações empilhadas e alinhadas em telas compactas */
+@media (max-width: 1199px) and (orientation: landscape) and (max-height: 600px) {
+  .customer-site-header { height: auto; min-height: 74px; padding-top: 10px; padding-bottom: 10px; }
+  .customer-site-header .header-actions { align-items: stretch; flex-direction: column; gap: 8px; }
+  .customer-site-header .header-actions a { justify-content: center; min-height: 38px; padding: 8px 13px; border: 1px solid #e1e9e1; border-radius: 10px; background: #fff; white-space: nowrap; }
+}
