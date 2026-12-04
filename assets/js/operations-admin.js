@@ -175,6 +175,78 @@ function styles() {
   .barcode-title{gap:9px}
   .barcode-icon{width:36px;height:36px;flex-basis:36px}
 }
+/* iPad Mini em retrato — Operações avançadas: tudo deve caber na área disponível */
+@media (min-width: 700px) and (max-width: 820px) and (orientation: portrait){
+  .ops-admin,
+  #ops-view,
+  .ops-panel,
+  .ops-head,
+  .ops-grid,
+  .ops-field,
+  .ops-actions,
+  .barcode-hero,
+  .barcode-workspace,
+  .barcode-search-card,
+  .barcode-camera-card{
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+
+  .ops-admin{gap:12px!important;width:100%!important;overflow:visible!important}
+  .ops-head{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;align-items:stretch!important}
+  .ops-head h2{font-size:18px!important;line-height:1.2!important}
+  .ops-head .ops-btn{width:100%!important;min-height:38px!important}
+
+  .ops-tabs{
+    width:100%!important;
+    max-width:100%!important;
+    flex-wrap:nowrap!important;
+    gap:5px!important;
+    padding:2px 1px 8px!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+  }
+  .ops-tabs button{flex:0 0 auto!important;min-height:36px!important;padding:7px 10px!important;font-size:10.5px!important;white-space:nowrap!important}
+
+  .ops-panel{width:100%!important;padding:12px!important;overflow:visible!important}
+  .ops-grid{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .ops-field{width:100%!important}
+  .ops-field input,
+  .ops-field select,
+  .ops-field textarea,
+  .ops-search{width:100%!important;min-width:0!important;max-width:100%!important;box-sizing:border-box!important;font-size:14px!important}
+
+  .ops-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .ops-actions .ops-btn{width:100%!important;min-width:0!important;min-height:38px!important;padding:8px 9px!important;white-space:normal!important;line-height:1.2!important}
+
+  .ops-table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important}
+  .ops-table{min-width:560px!important}
+
+  .ops-kanban{width:100%!important;max-width:100%!important;grid-template-columns:repeat(3,minmax(210px,1fr))!important;overflow-x:auto!important;overflow-y:hidden!important}
+
+  .ops-history-head{align-items:flex-start!important;gap:8px!important}
+  .ops-clear-history{min-height:36px!important;padding:7px 10px!important}
+
+  .ops-label-sheet{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .ops-label{min-width:0!important;padding:8px!important}
+
+  .barcode-hero{padding:12px!important;border-radius:16px!important}
+  .barcode-top{gap:10px!important;margin-bottom:14px!important}
+  .barcode-title{gap:10px!important}
+  .barcode-title h3{font-size:14px!important;line-height:1.25!important}
+  .barcode-title p{font-size:9px!important;line-height:1.45!important}
+  .barcode-icon{width:40px!important;height:40px!important;flex-basis:40px!important;border-radius:12px!important;font-size:16px!important}
+  .barcode-workspace{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+  .barcode-search-card,
+  .barcode-camera-card{padding:11px!important}
+  .barcode-input-row{grid-template-columns:minmax(0,1fr)!important}
+  .barcode-input,.barcode-search-btn{width:100%!important;box-sizing:border-box!important}
+  .barcode-search-btn{height:40px!important}
+  .barcode-camera-card{min-height:200px!important}
+}
+
 /* Campos de data com ícone compatível */
 .ops-date-wrap {
   position: relative;
