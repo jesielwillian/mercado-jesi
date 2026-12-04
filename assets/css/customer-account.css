@@ -1136,3 +1136,115 @@
     padding-right: 5px;
   }
 }
+
+/* Header da área do cliente: ações completas e alinhadas à direita em telas menores */
+@media (max-width: 1100px) {
+  .customer-page .customer-site-header {
+    align-items: center;
+    display: flex !important;
+    flex-wrap: nowrap;
+    gap: 12px;
+    justify-content: space-between;
+    min-height: 68px;
+    padding: 10px clamp(12px, 2.4vw, 24px);
+  }
+
+  .customer-page .customer-site-header .brand {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .customer-page .customer-site-header .brand-logo {
+    max-height: 46px;
+    width: clamp(96px, 15vw, 145px);
+  }
+
+  .customer-page .customer-site-header .header-actions {
+    align-items: center;
+    display: flex !important;
+    flex: 0 0 auto;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-left: auto;
+    min-width: 0;
+  }
+
+  .customer-page .customer-site-header .header-actions a,
+  .customer-page .customer-site-header .header-actions a:hover,
+  .customer-page .customer-site-header .header-actions a:focus,
+  .customer-page .customer-site-header .header-actions a:focus-visible,
+  .customer-page .customer-site-header .header-actions a:active {
+    flex: 0 0 auto;
+    font-size: clamp(10px, 1.15vw, 12px);
+    gap: 6px;
+    min-height: 38px;
+    padding: 8px 12px;
+    white-space: nowrap;
+    width: auto;
+  }
+
+  .customer-page .customer-site-header .header-actions .tracking-header-link span {
+    display: inline !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .customer-page .customer-site-header {
+    gap: 8px;
+    padding: 9px 12px;
+  }
+
+  .customer-page .customer-site-header .brand-logo {
+    max-height: 40px;
+    width: clamp(82px, 25vw, 112px);
+  }
+
+  .customer-page .customer-site-header .header-actions {
+    gap: 6px;
+  }
+
+  .customer-page .customer-site-header .header-actions a,
+  .customer-page .customer-site-header .header-actions a:hover,
+  .customer-page .customer-site-header .header-actions a:focus,
+  .customer-page .customer-site-header .header-actions a:focus-visible,
+  .customer-page .customer-site-header .header-actions a:active {
+    font-size: 10px;
+    gap: 5px;
+    min-height: 36px;
+    padding: 8px 9px;
+  }
+
+  .customer-page .customer-site-header .header-actions a i {
+    font-size: 11px;
+  }
+}
+
+/* Em celulares bem estreitos, preserva o texto e leva as ações para uma linha própria. */
+@media (max-width: 380px) {
+  .customer-page .customer-site-header {
+    align-items: center;
+    flex-wrap: wrap;
+    row-gap: 7px;
+    padding: 8px 12px;
+  }
+
+  .customer-page .customer-site-header .brand-logo {
+    width: 96px;
+  }
+
+  .customer-page .customer-site-header .header-actions {
+    flex: 1 0 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .customer-page .customer-site-header .header-actions a,
+  .customer-page .customer-site-header .header-actions a:hover,
+  .customer-page .customer-site-header .header-actions a:focus,
+  .customer-page .customer-site-header .header-actions a:focus-visible,
+  .customer-page .customer-site-header .header-actions a:active {
+    font-size: 10px;
+    padding: 8px 12px;
+  }
+}
