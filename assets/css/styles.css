@@ -3646,3 +3646,14 @@ button.primary:hover,
         max-height: 54px;
     }
 }
+
+
+/* Desktop: aumenta a largura do botão do carrinho */
+@media (min-width: 1101px) {
+    .site-header .header-actions > .cart-button {
+        width: 105px;
+        min-width: 105px;
+        box-sizing: border-box;
+        justify-content: center;
+    }
+}
