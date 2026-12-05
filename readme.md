@@ -243,13 +243,13 @@ A API fica em `api/chatbot.js` e o navegador chama somente `/api/chatbot`. A cha
 ### Ativar o Google Gemini na Vercel
 
 1. Acesse o projeto na Vercel → **Settings → Environment Variables**.
-2. Adicione `GEMINI_API_KEY` com a chave criada no Google AI Studio.
+2. Adicione `MERCADO_JESI_GEMINI_API_KEY` com a chave criada no Google AI Studio.
 3. Adicione `GEMINI_MODEL` com `gemini-2.5-flash` (opcional; esse já é o modelo padrão).
 4. Salve as variáveis e faça um novo deploy.
 
 A URL do Supabase e a chave pública `anon/publishable` já têm valores de fallback no endpoint, correspondentes à configuração pública usada pelo frontend. Se trocar de projeto Supabase, atualize também `SUPABASE_URL` e `SUPABASE_ANON_KEY` nas variáveis da Vercel.
 
-Sem `GEMINI_API_KEY`, o widget continua aparecendo e informa que a IA ainda está em configuração. Não coloque a chave Gemini em `assets/js`, HTML, CSS ou qualquer arquivo público.
+Sem `MERCADO_JESI_GEMINI_API_KEY`, o widget continua aparecendo e informa que a IA ainda está em configuração. Não coloque a chave Gemini em `assets/js`, HTML, CSS ou qualquer arquivo público.
 
 ### Personalização
 
