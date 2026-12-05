@@ -232,3 +232,30 @@ Antes de publicar a funcionalidade:
 5. Confirme que cada conta visualiza somente os próprios pedidos, endereços e favoritos. O checkout da loja continua disponível sem exigir login.
 
 A loja inclui um atalho “Minha conta” no cabeçalho e um botão de coração nos cards de produto para salvar favoritos. A opção “Comprar novamente” recupera os itens ainda disponíveis para a sacola.
+
+
+## JesiBot — assistente virtual
+
+O JesiBot usa a interface inspirada no assistente da PetLove, adaptada à identidade visual e às informações do Mercado Jesi. Está disponível na vitrine, na área do cliente e na página de rastreamento.
+
+A API fica em `api/chatbot.js` e o navegador chama somente `/api/chatbot`. A chave do Google nunca é enviada ao frontend. O backend consulta o catálogo público `storefront_products` e as configurações de `store_settings` para fundamentar respostas sobre produtos, preços e entrega. Quando esses dados não estiverem disponíveis, o assistente deve informar a limitação em vez de inventar informações.
+
+### Ativar o Google Gemini na Vercel
+
+1. Acesse o projeto na Vercel → **Settings → Environment Variables**.
+2. Adicione `GEMINI_API_KEY` com a chave criada no Google AI Studio.
+3. Adicione `GEMINI_MODEL` com `gemini-2.5-flash` (opcional; esse já é o modelo padrão).
+4. Salve as variáveis e faça um novo deploy.
+
+A URL do Supabase e a chave pública `anon/publishable` já têm valores de fallback no endpoint, correspondentes à configuração pública usada pelo frontend. Se trocar de projeto Supabase, atualize também `SUPABASE_URL` e `SUPABASE_ANON_KEY` nas variáveis da Vercel.
+
+Sem `GEMINI_API_KEY`, o widget continua aparecendo e informa que a IA ainda está em configuração. Não coloque a chave Gemini em `assets/js`, HTML, CSS ou qualquer arquivo público.
+
+### Personalização
+
+- Interface: `assets/css/chatbot.css`
+- Comportamento do chat: `assets/js/chatbot.js`
+- Instruções, limites e contexto de catálogo: `api/chatbot.js`
+- Páginas com o widget: `index.html`, `cliente.html` e `rastreamento.html`
+
+O JesiBot não consulta nem altera pedidos individuais. Para rastreamento, orienta o cliente a usar a página própria e o código de acompanhamento.
