@@ -2215,12 +2215,12 @@ html body #back-to-top.back-to-top {
     height: 46px !important;
     inset: auto 24px 24px auto !important;
     margin: 0 !important;
-    max-width: 46px !important;
-    min-width: 46px !important;
+    max-width: 40px !important;
+    min-width: 40px !important;
     padding: 0 !important;
     place-items: center !important;
     position: fixed !important;
-    width: 46px !important;
+    width: 40px !important;
     z-index: 1000 !important;
 }
 
