@@ -3618,3 +3618,24 @@ button.primary:hover,
         flex: 0 0 auto;
     }
 }
+
+/* Desktop: aproxima a busca da logo e ocupa o espaço horizontal disponível */
+@media (min-width: 1025px) {
+    .site-header {
+        justify-content: flex-start;
+        gap: 14px;
+    }
+
+    .site-header .search,
+    .site-header.is-compact .search {
+        flex: 1 1 auto;
+        width: 100%;
+        max-width: none;
+        min-width: 0;
+        margin-left: 0;
+    }
+
+    .site-header .header-actions {
+        margin-left: auto;
+    }
+}
