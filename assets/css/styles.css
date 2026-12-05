@@ -3639,11 +3639,31 @@ button.primary:hover,
         margin-left: auto;
     }
 
-    /* Reduz a logo somente no desktop */
-    .site-header .brand-logo,
+    /* Mantém a área da marca fixa para a busca não variar de largura no scroll */
+    .site-header .brand {
+        flex: 0 0 clamp(125px, 12vw, 165px);
+        min-width: 0;
+    }
+
+    /* A logo reduz visualmente, sem alterar o espaço reservado à busca */
+    .site-header .brand-logo {
+        flex: 0 0 auto;
+        width: clamp(125px, 12vw, 165px);
+        max-height: 64px;
+    }
+
     .site-header.is-compact .brand-logo {
-        width: clamp(110px, 10vw, 140px);
-        max-height: 54px;
+        width: clamp(100px, 9vw, 125px);
+        max-height: 44px;
+    }
+
+    /* A busca mantém altura e comportamento iguais nos dois estados do header */
+    .site-header .search,
+    .site-header.is-compact .search {
+        flex: 1 1 0;
+        height: 44px;
+        min-height: 44px;
+        box-sizing: border-box;
     }
 }
 
