@@ -3380,7 +3380,7 @@ button.primary:hover,
     .site-header .brand-logo,
     .site-header.is-compact .brand-logo {
         max-height: 52px;
-        width: clamp(120px, 18vw, 165px);
+        width: clamp(120px, 18vw, 140px);
     }
 
     .site-header .search,
@@ -3623,7 +3623,7 @@ button.primary:hover,
 @media (min-width: 1025px) {
     .site-header {
         justify-content: flex-start;
-        gap: 14px;
+        gap: 30px;
     }
 
     .site-header .search,
@@ -3637,5 +3637,12 @@ button.primary:hover,
 
     .site-header .header-actions {
         margin-left: auto;
+    }
+
+    /* Reduz a logo somente no desktop */
+    .site-header .brand-logo,
+    .site-header.is-compact .brand-logo {
+        width: clamp(110px, 10vw, 140px);
+        max-height: 54px;
     }
 }
