@@ -1747,7 +1747,6 @@ body>.home-select-menu>.home-select-option:disabled {
 .primary-button:hover,
 .cart-button:hover,
 .add-button:hover,
-.search button:hover,
 .back-to-top:hover {
     transform: translateY(-3px);
 }
