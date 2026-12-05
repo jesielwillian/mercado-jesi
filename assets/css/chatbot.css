@@ -1,10 +1,10 @@
 /* JesiBot | identidade visual Mercado Jesi */
 #jesibot-root,#jesibot-root *{box-sizing:border-box}
 #jesibot-root{font-family:var(--font-ui,"Nunito",sans-serif);color:#283b30}
-.jesibot-fab{position:fixed;right:24px;bottom:24px;z-index:9990;width:62px;height:62px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6f9b7d,#4f8062);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 10px 28px rgba(35,83,53,.28);transition:transform .2s,box-shadow .2s}
+.jesibot-fab{position:fixed;left:24px;bottom:24px;z-index:9990;width:62px;height:62px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#6f9b7d,#4f8062);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 10px 28px rgba(35,83,53,.28);transition:transform .2s,box-shadow .2s}
 .jesibot-fab:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(35,83,53,.34)}
 .jesibot-fab-dot{position:absolute;right:3px;top:3px;width:13px;height:13px;border:2px solid #fff;border-radius:50%;background:#f4d64e}
-.jesibot-panel{position:fixed;right:24px;bottom:98px;z-index:9991;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 125px));min-height:390px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e3ebe4;border-radius:21px;background:#f8faf7;box-shadow:0 20px 65px rgba(20,47,30,.2);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.98);transform-origin:bottom right;transition:opacity .2s,transform .2s,visibility .2s}
+.jesibot-panel{position:fixed;left:24px;bottom:98px;z-index:9991;width:min(390px,calc(100vw - 28px));height:min(590px,calc(100dvh - 125px));min-height:390px;display:flex;flex-direction:column;overflow:hidden;border:1px solid #e3ebe4;border-radius:21px;background:#f8faf7;box-shadow:0 20px 65px rgba(20,47,30,.2);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(12px) scale(.98);transform-origin:bottom left;transition:opacity .2s,transform .2s,visibility .2s}
 .jesibot-panel.is-open{opacity:1;visibility:visible;pointer-events:auto;transform:none}
 .jesibot-head{min-height:76px;display:flex;align-items:center;gap:11px;padding:14px 15px;background:#fff;border-bottom:1px solid #e8eee9}
 .jesibot-avatar{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:14px;background:#eaf3ec;color:#4e805f;font-size:19px}
@@ -35,5 +35,5 @@
 .jesibot-form button:disabled{opacity:.55;cursor:wait}
 .jesibot-foot{padding:0 12px 9px;background:#fff;color:#9aa49c;text-align:center;font-size:9px}
 .jesibot-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:600px){.jesibot-fab{right:16px;bottom:16px;width:57px;height:57px}.jesibot-panel{right:10px;bottom:84px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 105px));min-height:360px;border-radius:19px}.jesibot-head{min-height:70px}.jesibot-messages{padding:14px 12px 10px}}
+@media(max-width:600px){.jesibot-fab{left:16px;bottom:16px;width:57px;height:57px}.jesibot-panel{left:10px;bottom:84px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 105px));min-height:360px;border-radius:19px}.jesibot-head{min-height:70px}.jesibot-messages{padding:14px 12px 10px}}
 @media(prefers-reduced-motion:reduce){.jesibot-panel,.jesibot-fab{transition:none}.jesibot-typing i{animation:none}}
