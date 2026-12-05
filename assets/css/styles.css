@@ -394,7 +394,7 @@ body {
 
 .product-image {
     align-items: center;
-    background: linear-gradient(145deg, #f1f6f1 0%, #e8f0e9 100%);
+    background: linear-gradient(145deg, #e3ebe3 0%, #e8f0e9 100%);
     display: flex;
     font-size: 58px;
     height: clamp(160px, 20vw, 205px);
