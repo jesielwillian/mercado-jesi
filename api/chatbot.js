@@ -39,7 +39,7 @@ module.exports = async function handler(req, res) {
   if (!message) return send(res, 400, { error: "Digite uma mensagem." });
   if (String(input.message || "").length > 2000) return send(res, 400, { error: "Sua mensagem é muito longa. Tente resumir a dúvida." });
 
-  const apiKey = String(process.env.GEMINI_API_KEY || "").trim();
+  const apiKey = String(process.env.MERCADO_JESI_GEMINI_API_KEY || "").trim();
   if (!apiKey) return send(res, 503, { error: "O JesiBot está aguardando a configuração da inteligência artificial. Em breve poderei responder suas dúvidas por aqui." });
 
   const history = Array.isArray(input.history) ? input.history : [];
