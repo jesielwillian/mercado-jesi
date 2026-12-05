@@ -1248,3 +1248,10 @@
     padding: 8px 12px;
   }
 }
+
+/* Tablet em modo retrato: remove o espaço inferior da área principal. */
+@media screen and (min-width: 600px) and (max-width: 1024px) and (orientation: portrait) {
+  .customer-main {
+    padding-bottom: 0;
+  }
+}
