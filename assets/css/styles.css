@@ -56,7 +56,7 @@ body {
     gap: 28px;
     height: 82px;
     justify-content: space-between;
-    padding: 0 max(5vw, 24px);
+    padding: 0 max(5vw, 90px);
     position: sticky;
     top: 0;
     z-index: 5;
