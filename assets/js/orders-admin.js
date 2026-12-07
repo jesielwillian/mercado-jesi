@@ -59,80 +59,97 @@ const selectedOrderIds = new Set(),
           timeStyle: "short",
         }).format(new Date(v))
       : "—";
-function buildFullAddress(value = {}) {
-  let a = value;
-  if (typeof a === "string") {
-    const raw = a.trim();
-    try {
-      const parsed = JSON.parse(raw);
-      if (parsed && typeof parsed === "object") a = parsed;
-      else a = raw;
-    } catch {
-      a = raw;
-    }
-  }
-  if (typeof a === "string") {
+function buildFullAddress(a = {}) {
+  if (typeof a === "string")
     return [a, "Cândido Mota", "SP", "Brasil"].filter(Boolean).join(", ");
-  }
   return [
-    a.street || a.street_name || a.logradouro,
-    a.number || a.numero,
-    a.complement || a.complemento,
-    a.neighborhood || a.bairro,
-    a.city || a.cidade || "Cândido Mota",
-    a.state || a.estado || "SP",
-    a.postal_code || a.postalcode || a.cep,
+    a.street,
+    a.number,
+    a.complement,
+    a.neighborhood,
+    a.city,
+    a.state,
+    a.postal_code,
     "Brasil",
   ]
     .filter(Boolean)
     .join(", ");
 }
 async function geocodeAddress(address) {
-  const query = String(address || "").trim();
-  const key = query.toLocaleLowerCase("pt-BR");
+  const key = String(address || "").trim().toLocaleLowerCase("pt-BR");
   if (!key) return null;
   if (geocodeCache.has(key)) return geocodeCache.get(key);
 
   const request = (async () => {
-    // Primeiro tenta o Nominatim, restringindo a busca ao Brasil.
-    try {
-      const response = await fetch(
-        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`,
-        { headers: { Accept: "application/json" } },
-      );
-      if (response.ok) {
-        const results = await response.json();
-        const point = results?.[0];
-        const lon = Number(point?.lon);
-        const lat = Number(point?.lat);
-        if (Number.isFinite(lon) && Number.isFinite(lat)) return `${lon},${lat}`;
-      }
-    } catch (error) {
-      console.warn("Nominatim indisponível; tentando geocodificação alternativa:", error);
-    }
+    const queries = [
+      String(address).trim(),
+      String(address)
+        .replace(/\b\d{5}-?\d{3}\b/g, "")
+        .replace(/\b(casa|fundos|apartamento|apto|bloco)\s*[^,]*/gi, "")
+        .replace(/\s*,\s*,/g, ",")
+        .trim(),
+    ].filter((value, index, list) => value && list.indexOf(value) === index);
 
-    // Alternativa para quando o Nominatim não encontra o endereço ou está indisponível.
-    try {
-      const response = await fetch(
-        `https://photon.komoot.io/api/?limit=1&lang=pt&q=${encodeURIComponent(query)}`,
-        { headers: { Accept: "application/json" } },
-      );
-      if (!response.ok) throw new Error(`Geocodificação alternativa: HTTP ${response.status}`);
-      const result = await response.json();
-      const coordinates = result.features?.[0]?.geometry?.coordinates;
-      const lon = Number(coordinates?.[0]);
-      const lat = Number(coordinates?.[1]);
-      return Number.isFinite(lon) && Number.isFinite(lat) ? `${lon},${lat}` : null;
-    } catch (error) {
-      console.warn("Erro ao localizar endereço:", error);
-      return null;
+    // Primeiro tenta o Nominatim; se estiver indisponível ou não encontrar,
+    // usa Photon sem o parâmetro lang=pt (que pode gerar HTTP 400).
+    for (const query of queries) {
+      try {
+        const url = new URL("https://nominatim.openstreetmap.org/search");
+        url.search = new URLSearchParams({
+          format: "jsonv2",
+          limit: "1",
+          country: "Brasil",
+          q: query,
+        }).toString();
+        const response = await fetch(url, {
+          headers: { Accept: "application/json" },
+        });
+        if (response.ok) {
+          const results = await response.json();
+          const point = results?.[0];
+          if (point && Number.isFinite(Number(point.lon)) && Number.isFinite(Number(point.lat))) {
+            return `${point.lon},${point.lat}`;
+          }
+        }
+      } catch (error) {
+        console.warn("Nominatim indisponível; tentando Photon:", error);
+      }
+
+      try {
+        const url = new URL("https://photon.komoot.io/api/");
+        url.search = new URLSearchParams({ q: query, limit: "1" }).toString();
+        const response = await fetch(url, {
+          headers: { Accept: "application/geo+json" },
+        });
+        if (!response.ok) {
+          console.warn(`Photon respondeu HTTP ${response.status}`);
+          continue;
+        }
+        const data = await response.json();
+        const coordinates = data?.features?.[0]?.geometry?.coordinates;
+        if (
+          Array.isArray(coordinates) &&
+          Number.isFinite(Number(coordinates[0])) &&
+          Number.isFinite(Number(coordinates[1]))
+        ) {
+          return `${coordinates[0]},${coordinates[1]}`;
+        }
+      } catch (error) {
+        console.warn("Erro ao localizar endereço no Photon:", error);
+      }
     }
+    return null;
   })();
 
   geocodeCache.set(key, request);
-  const coordinates = await request;
-  if (!coordinates) geocodeCache.delete(key);
-  return coordinates;
+  try {
+    const result = await request;
+    if (!result) geocodeCache.delete(key);
+    return result;
+  } catch (error) {
+    geocodeCache.delete(key);
+    throw error;
+  }
 }
 async function calculateRouteDistance(from, to) {
   if (!from || !to) return null;
@@ -157,9 +174,7 @@ async function calculateRouteDistance(from, to) {
     }
   })();
   routeCache.set(key, request);
-  const meters = await request;
-  if (!Number.isFinite(meters)) routeCache.delete(key);
-  return meters;
+  return await request;
 }
 function formatRouteDistance(meters) {
   return meters == null
