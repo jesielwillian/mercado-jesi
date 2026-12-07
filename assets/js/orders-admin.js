@@ -98,7 +98,7 @@ async function geocodeAddress(address) {
         url.search = new URLSearchParams({
           format: "jsonv2",
           limit: "1",
-          country: "Brasil",
+          countrycodes: "br",
           q: query,
         }).toString();
         const response = await fetch(url, {
