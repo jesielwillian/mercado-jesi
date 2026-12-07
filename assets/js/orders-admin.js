@@ -59,50 +59,80 @@ const selectedOrderIds = new Set(),
           timeStyle: "short",
         }).format(new Date(v))
       : "—";
-function buildFullAddress(a = {}) {
-  if (typeof a === "string")
+function buildFullAddress(value = {}) {
+  let a = value;
+  if (typeof a === "string") {
+    const raw = a.trim();
+    try {
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === "object") a = parsed;
+      else a = raw;
+    } catch {
+      a = raw;
+    }
+  }
+  if (typeof a === "string") {
     return [a, "Cândido Mota", "SP", "Brasil"].filter(Boolean).join(", ");
+  }
   return [
-    a.street,
-    a.number,
-    a.complement,
-    a.neighborhood,
-    a.city,
-    a.state,
-    a.postal_code,
+    a.street || a.street_name || a.logradouro,
+    a.number || a.numero,
+    a.complement || a.complemento,
+    a.neighborhood || a.bairro,
+    a.city || a.cidade || "Cândido Mota",
+    a.state || a.estado || "SP",
+    a.postal_code || a.postalcode || a.cep,
     "Brasil",
   ]
     .filter(Boolean)
     .join(", ");
 }
 async function geocodeAddress(address) {
-  const key = String(address || "")
-    .trim()
-    .toLocaleLowerCase("pt-BR");
+  const query = String(address || "").trim();
+  const key = query.toLocaleLowerCase("pt-BR");
   if (!key) return null;
   if (geocodeCache.has(key)) return geocodeCache.get(key);
+
   const request = (async () => {
-    const response = await fetch(
-      `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&country=Brasil&q=${encodeURIComponent(address)}`,
-      { headers: { Accept: "application/json" } },
-    );
-    if (!response.ok)
-      throw new Error(`Geocodificação: HTTP ${response.status}`);
-    const results = await response.json(),
-      point = results[0];
-    return point &&
-      Number.isFinite(Number(point.lon)) &&
-      Number.isFinite(Number(point.lat))
-      ? `${point.lon},${point.lat}`
-      : null;
+    // Primeiro tenta o Nominatim, restringindo a busca ao Brasil.
+    try {
+      const response = await fetch(
+        `https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=br&q=${encodeURIComponent(query)}`,
+        { headers: { Accept: "application/json" } },
+      );
+      if (response.ok) {
+        const results = await response.json();
+        const point = results?.[0];
+        const lon = Number(point?.lon);
+        const lat = Number(point?.lat);
+        if (Number.isFinite(lon) && Number.isFinite(lat)) return `${lon},${lat}`;
+      }
+    } catch (error) {
+      console.warn("Nominatim indisponível; tentando geocodificação alternativa:", error);
+    }
+
+    // Alternativa para quando o Nominatim não encontra o endereço ou está indisponível.
+    try {
+      const response = await fetch(
+        `https://photon.komoot.io/api/?limit=1&lang=pt&q=${encodeURIComponent(query)}`,
+        { headers: { Accept: "application/json" } },
+      );
+      if (!response.ok) throw new Error(`Geocodificação alternativa: HTTP ${response.status}`);
+      const result = await response.json();
+      const coordinates = result.features?.[0]?.geometry?.coordinates;
+      const lon = Number(coordinates?.[0]);
+      const lat = Number(coordinates?.[1]);
+      return Number.isFinite(lon) && Number.isFinite(lat) ? `${lon},${lat}` : null;
+    } catch (error) {
+      console.warn("Erro ao localizar endereço:", error);
+      return null;
+    }
   })();
+
   geocodeCache.set(key, request);
-  try {
-    return await request;
-  } catch (error) {
-    geocodeCache.delete(key);
-    throw error;
-  }
+  const coordinates = await request;
+  if (!coordinates) geocodeCache.delete(key);
+  return coordinates;
 }
 async function calculateRouteDistance(from, to) {
   if (!from || !to) return null;
@@ -127,7 +157,9 @@ async function calculateRouteDistance(from, to) {
     }
   })();
   routeCache.set(key, request);
-  return await request;
+  const meters = await request;
+  if (!Number.isFinite(meters)) routeCache.delete(key);
+  return meters;
 }
 function formatRouteDistance(meters) {
   return meters == null
@@ -638,7 +670,11 @@ async function handleModalClick(e) {
       body,
     });
     if (error || data?.error) {
-      notify(translateErrorMessage(translateErrorMessage(data?.error || error.message)));
+      notify(
+        translateErrorMessage(
+          translateErrorMessage(data?.error || error.message),
+        ),
+      );
       save.disabled = false;
       return;
     }
@@ -660,7 +696,11 @@ async function handleModalClick(e) {
         body: { order_id: id, action: "mark_payment_received" },
       });
     if (error || data?.error) {
-      notify(translateErrorMessage(translateErrorMessage(data?.error || error.message)));
+      notify(
+        translateErrorMessage(
+          translateErrorMessage(data?.error || error.message),
+        ),
+      );
       paid.disabled = false;
       return;
     }

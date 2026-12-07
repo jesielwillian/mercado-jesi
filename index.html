@@ -3,215 +3,431 @@
 <html lang="pt-BR">
 
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#176b43">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/webp" href="./assets/imagens/favicon.">
-  <link rel="apple-touch-icon" href="./assets/imagens/favicon.png">
-  <meta name="description" content="Mercado Jesi: qualidade, economia e praticidade pertinho de você.">
-  <title>Mercado Jesi | Tudo pertinho de você</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="#176b43" name="theme-color" />
+  <link href="./manifest.webmanifest" rel="manifest" />
+  <link href="./assets/imagens/favicon." rel="icon" type="image/webp" />
+  <link href="./assets/imagens/favicon.png" rel="apple-touch-icon" />
+  <meta content="Mercado Jesi: qualidade, economia e praticidade pertinho de você." name="description" />
+  <title>
+    Mercado Jesi | Tudo pertinho de você
+  </title>
+  <link href="https://fonts.googleapis.com" rel="preconnect" />
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-    crossorigin="anonymous" referrerpolicy="no-referrer">
-  <link rel="stylesheet" href="./assets/css/styles.css?v=20261203-2">
+    rel="stylesheet" />
+  <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    referrerpolicy="no-referrer" rel="stylesheet" />
+  <link href="./assets/css/styles.css?v=20261203-2" rel="stylesheet" />
 </head>
 
 <body>
-  <div class="top-strip">Frete grátis acima de R$ 100,00 <span aria-hidden="true">•</span> Ofertas especiais todos os
-    dias!</div>
+  <div class="top-strip">
+    Frete grátis acima de R$ 100,00
+    <span aria-hidden="true">
+      •
+    </span>
+    Ofertas especiais todos os
+    dias!
+  </div>
   <!-- Seção: cabeçalho e navegação -->
   <header class="site-header">
-    <a class="brand" href="./index.html" aria-label="Mercado Jesi - início">
-      <img class="brand-logo" src="./assets/imagens/jesi-logo.webp" alt="Mercado Jesi">
+    <a aria-label="Mercado Jesi - início" class="brand" href="./index.html">
+      <img alt="Mercado Jesi" class="brand-logo" src="./assets/imagens/jesi-logo.webp" />
     </a>
     <form class="search" id="search-form" role="search">
-      <input id="search-input" type="search" placeholder="O que você está procurando?" aria-label="Buscar produtos">
-      <button aria-label="Buscar"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></button>
+      <input aria-label="Buscar produtos" id="search-input" placeholder="O que você está procurando?" type="search" />
+      <button aria-label="Buscar">
+        <i aria-hidden="true" class="fa-solid fa-magnifying-glass">
+        </i>
+      </button>
     </form>
-    <nav class="header-actions" aria-label="Ações">
-      <a href="#categorias">Categorias</a>
-      <a href="#produtos">Produtos</a>
-      <a href="#contato">Contato</a>
-      <a class="tracking-header-link" href="./rastreamento.html"><i class="fa-solid fa-box"
-          aria-hidden="true"></i><span>Meus pedidos</span></a>
-      <a class="customer-header-link" href="./cliente.html"><i class="fa-solid fa-user"
-          aria-hidden="true"></i><span>Minha conta</span></a>
-      <button class="cart-button" id="cart-button">Sacola <span id="cart-count">0</span></button>
+    <nav aria-label="Ações" class="header-actions">
+      <a href="#categorias">
+        Categorias
+      </a>
+      <a href="#produtos">
+        Produtos
+      </a>
+      <a href="#contato">
+        Contato
+      </a>
+      <a class="tracking-header-link" href="./rastreamento.html">
+        <i aria-hidden="true" class="fa-solid fa-box">
+        </i>
+        <span>
+          Meus pedidos
+        </span>
+      </a>
+      <a class="customer-header-link" href="./cliente.html">
+        <i aria-hidden="true" class="fa-solid fa-user">
+        </i>
+        <span>
+          Minha conta
+        </span>
+      </a>
+      <button class="cart-button" id="cart-button">
+        Sacola
+        <span id="cart-count">
+          0
+        </span>
+      </button>
     </nav>
   </header>
-
   <main>
     <section class="hero">
       <div class="hero-copy">
-        <span class="eyebrow">MERCADO JESI • ECONOMIA PERTO DE VOCÊ</span>
+        <span class="eyebrow">
+          MERCADO JESI • ECONOMIA PERTO DE VOCÊ
+        </span>
         <h1 class="hero-typewriter">
-          <span class="hero-typewriter-text" aria-label="Sua compra do dia a dia, muito mais fácil."></span><span
-            class="typewriter-caret" aria-hidden="true"></span>
+          <span aria-label="Sua compra do dia a dia, muito mais fácil." class="hero-typewriter-text">
+          </span>
+          <span aria-hidden="true" class="typewriter-caret">
+          </span>
         </h1>
-        <p>Encontre seus produtos favoritos com praticidade, qualidade e aquele atendimento de mercado de bairro.</p>
-        <a class="primary-button" href="#produtos">Ver produtos <span><i class="fa-solid fa-arrow-right"
-              aria-hidden="true"></i></span></a>
+        <p>
+          Encontre seus produtos favoritos com praticidade, qualidade e aquele atendimento de mercado de bairro.
+        </p>
+        <a class="primary-button" href="#produtos">
+          Ver produtos
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-arrow-right">
+            </i>
+          </span>
+        </a>
         <div class="trust-row">
-          <span>✓ Produtos selecionados</span><span>✓ Atendimento próximo</span>
+          <span>
+            ✓ Produtos selecionados
+          </span>
+          <span>
+            ✓ Atendimento próximo
+          </span>
         </div>
       </div>
       <div class="hero-art">
-        <img src="assets/imagens/imagem-hero.webp" alt="Carrinho cheio de produtos do Mercado Jesi">
+        <img alt="Carrinho cheio de produtos do Mercado Jesi" src="assets/imagens/imagem-hero.webp" />
       </div>
     </section>
-
     <!-- Seção: categorias do catálogo -->
     <section class="section" id="categorias">
       <div class="section-heading">
         <div>
-          <span class="eyebrow">ENCONTRE MAIS RÁPIDO</span>
-          <h2>Compre por categoria</h2>
+          <span class="eyebrow">
+            ENCONTRE MAIS RÁPIDO
+          </span>
+          <h2>
+            Compre por categoria
+          </h2>
         </div>
       </div>
       <div class="category-grid" id="category-list">
-        <button class="category-card" data-category="Mercearia"><span><i class="fa-solid fa-bowl-rice"
-              aria-hidden="true"></i></span><strong>Mercearia</strong></button>
-        <button class="category-card" data-category="Bebidas"><span><i class="fa-solid fa-glass-water"
-              aria-hidden="true"></i></span><strong>Bebidas</strong></button>
-        <button class="category-card" data-category="Hortifruti"><span><i class="fa-solid fa-leaf"
-              aria-hidden="true"></i></span><strong>Hortifruti</strong></button>
-        <button class="category-card" data-category="Limpeza"><span><i class="fa-solid fa-spray-can-sparkles"
-              aria-hidden="true"></i></span><strong>Limpeza</strong></button>
-        <button class="category-card" data-category="Higiene"><span><i class="fa-solid fa-pump-soap"
-              aria-hidden="true"></i></span><strong>Higiene</strong></button>
-        <button class="category-card" data-category="Padaria"><span><i class="fa-solid fa-bread-slice"
-              aria-hidden="true"></i></span><strong>Padaria</strong></button>
-        <button class="category-card" data-category="Açougue"><span><i class="fa-solid fa-drumstick-bite"
-              aria-hidden="true"></i></span><strong>Açougue</strong></button>
-        <button class="category-card" data-category="Pet shop"><span><i class="fa-solid fa-paw"
-              aria-hidden="true"></i></span><strong>Pet Shop</strong></button>
+        <button class="category-card" data-category="Mercearia">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-bowl-rice">
+            </i>
+          </span>
+          <strong>
+            Mercearia
+          </strong>
+        </button>
+        <button class="category-card" data-category="Bebidas">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-glass-water">
+            </i>
+          </span>
+          <strong>
+            Bebidas
+          </strong>
+        </button>
+        <button class="category-card" data-category="Hortifruti">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-leaf">
+            </i>
+          </span>
+          <strong>
+            Hortifruti
+          </strong>
+        </button>
+        <button class="category-card" data-category="Limpeza">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-spray-can-sparkles">
+            </i>
+          </span>
+          <strong>
+            Limpeza
+          </strong>
+        </button>
+        <button class="category-card" data-category="Higiene">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-pump-soap">
+            </i>
+          </span>
+          <strong>
+            Higiene
+          </strong>
+        </button>
+        <button class="category-card" data-category="Padaria">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-bread-slice">
+            </i>
+          </span>
+          <strong>
+            Padaria
+          </strong>
+        </button>
+        <button class="category-card" data-category="Açougue">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-drumstick-bite">
+            </i>
+          </span>
+          <strong>
+            Açougue
+          </strong>
+        </button>
+        <button class="category-card" data-category="Pet shop">
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-paw">
+            </i>
+          </span>
+          <strong>
+            Pet Shop
+          </strong>
+        </button>
       </div>
     </section>
-
     <section class="section products-section" id="produtos">
       <div class="section-heading products-heading">
         <div>
-          <span class="eyebrow">SELEÇÃO DO MERCADO</span>
-          <h2>Nossos produtos</h2>
+          <span class="eyebrow">
+            SELEÇÃO DO MERCADO
+          </span>
+          <h2>
+            Nossos produtos
+          </h2>
         </div>
         <div class="products-heading-actions">
-          <span class="result-count" id="result-count">Carregando catálogo...</span>
-          <div class="products-carousel-nav" aria-label="Navegação dos produtos">
-            <button type="button" id="products-prev" class="products-nav-button" aria-label="Produtos anteriores"
-              disabled><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
-            <button type="button" id="products-next" class="products-nav-button" aria-label="Próximos produtos"
-              disabled><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          <span class="result-count" id="result-count">
+            Carregando catálogo...
+          </span>
+          <div aria-label="Navegação dos produtos" class="products-carousel-nav">
+            <button aria-label="Produtos anteriores" class="products-nav-button" disabled="" id="products-prev"
+              type="button">
+              <i aria-hidden="true" class="fa-solid fa-chevron-left">
+              </i>
+            </button>
+            <button aria-label="Próximos produtos" class="products-nav-button" disabled="" id="products-next"
+              type="button">
+              <i aria-hidden="true" class="fa-solid fa-chevron-right">
+              </i>
+            </button>
           </div>
         </div>
       </div>
       <div class="product-carousel" id="product-carousel">
         <div class="product-grid" id="product-grid">
-          <div class="loading">Carregando produtos...</div>
+          <div class="loading">
+            Carregando produtos...
+          </div>
         </div>
       </div>
     </section>
-
     <section class="section contact-section" id="contato">
       <div class="contact-intro">
-        <span class="eyebrow">FALE COM A GENTE</span>
-        <h2>Estamos aqui para <em>ajudar você.</em>
+        <span class="eyebrow">
+          FALE COM A GENTE
+        </span>
+        <h2>
+          Estamos aqui para
+          <em>
+            ajudar você.
+          </em>
         </h2>
-        <p>Tem alguma dúvida, sugestão ou precisa de ajuda? Envie sua mensagem. Nossa equipe terá prazer em atender.</p>
+        <p>
+          Tem alguma dúvida, sugestão ou precisa de ajuda? Envie sua mensagem. Nossa equipe terá prazer em atender.
+        </p>
         <div class="contact-promise">
-          <span><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
+          <span>
+            <i aria-hidden="true" class="fa-solid fa-comments">
+            </i>
+          </span>
           <div>
-            <strong>Atendimento próximo</strong><small>O cuidado de um mercado de bairro, também no digital.</small>
+            <strong>
+              Atendimento próximo
+            </strong>
+            <small>
+              O cuidado de um mercado de bairro, também no digital.
+            </small>
           </div>
         </div>
       </div>
       <form class="contact-form" id="contact-form">
         <div class="contact-form-heading">
-          <h3>Envie sua mensagem</h3>
-          <p>Preencha os campos abaixo para falar com nossa equipe.</p>
+          <h3>
+            Envie sua mensagem
+          </h3>
+          <p>
+            Preencha os campos abaixo para falar com nossa equipe.
+          </p>
         </div>
         <div class="contact-fields">
-          <label class="contact-field"><span>Seu nome *</span><input name="name" autocomplete="name" maxlength="120"
-              required placeholder="Como podemos chamar você?"></label>
-          <label class="contact-field"><span>Seu e-mail *</span><input name="email" type="email" autocomplete="email"
-              maxlength="254" required placeholder="voce@email.com"></label>
-          <label class="contact-field"><span>Telefone / WhatsApp</span><input name="phone" type="tel" autocomplete="tel"
-              maxlength="30" placeholder="(00) 00000-0000"></label>
-          <label class="contact-field"><span>Assunto *</span><select name="subject" required>
-              <option value="">Selecione um assunto</option>
-              <option>Dúvida sobre produtos</option>
-              <option>Pedido e entrega</option>
-              <option>Preços e ofertas</option>
-              <option>Sugestão ou elogio</option>
-              <option>Outro assunto</option>
-            </select></label>
-          <label class="contact-field contact-field-wide"><span>Sua mensagem *</span><textarea name="message" rows="5"
-              maxlength="5000" required placeholder="Escreva sua mensagem aqui..."></textarea></label>
+          <label class="contact-field">
+            <span>
+              Seu nome *
+            </span>
+            <input autocomplete="name" maxlength="120" name="name" placeholder="Como podemos chamar você?"
+              required="" />
+          </label>
+          <label class="contact-field">
+            <span>
+              Seu e-mail *
+            </span>
+            <input autocomplete="email" maxlength="254" name="email" placeholder="voce@email.com" required=""
+              type="email" />
+          </label>
+          <label class="contact-field">
+            <span>
+              Telefone / WhatsApp
+            </span>
+            <input autocomplete="tel" maxlength="30" name="phone" placeholder="(00) 00000-0000" type="tel" />
+          </label>
+          <label class="contact-field">
+            <span>
+              Assunto *
+            </span>
+            <select name="subject" required="">
+              <option value="">
+                Selecione um assunto
+              </option>
+              <option>
+                Dúvida sobre produtos
+              </option>
+              <option>
+                Pedido e entrega
+              </option>
+              <option>
+                Preços e ofertas
+              </option>
+              <option>
+                Sugestão ou elogio
+              </option>
+              <option>
+                Outro assunto
+              </option>
+            </select>
+          </label>
+          <label class="contact-field contact-field-wide">
+            <span>
+              Sua mensagem *
+            </span>
+            <textarea maxlength="5000" name="message" placeholder="Escreva sua mensagem aqui..." required=""
+              rows="5"></textarea>
+          </label>
         </div>
         <div class="contact-form-footer">
-          <small>Seus dados serão usados apenas para responder ao seu
-            contato.</small><button class="primary-button" type="submit">Enviar mensagem <i
-              class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+          <small>
+            Seus dados serão usados apenas para responder ao seu
+            contato.
+          </small>
+          <button class="primary-button" type="submit">
+            Enviar mensagem
+            <i aria-hidden="true" class="fa-solid fa-arrow-right">
+            </i>
+          </button>
         </div>
-        <p class="contact-status" data-contact-status role="status" aria-live="polite"></p>
+        <p aria-live="polite" class="contact-status" data-contact-status="" role="status">
+        </p>
       </form>
     </section>
   </main>
-
-  <button class="back-to-top" id="back-to-top" type="button" aria-label="Voltar ao topo" title="Voltar ao topo">
-    <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+  <button aria-label="Voltar ao topo" class="back-to-top" id="back-to-top" title="Voltar ao topo" type="button">
+    <i aria-hidden="true" class="fa-solid fa-arrow-up">
+    </i>
   </button>
-
   <footer class="site-footer">
-    <a href="index.html" class="footer-logo-link" aria-label="Voltar para a página inicial">
-      <img src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi" class="footer-logo">
+    <a aria-label="Voltar para a página inicial" class="footer-logo-link" href="index.html">
+      <img alt="Mercado Jesi" class="footer-logo" src="assets/imagens/jesi-logo.webp" />
     </a>
-
-    <p>Qualidade, economia e praticidade no seu dia a dia.</p>
-
+    <p>
+      Qualidade, economia e praticidade no seu dia a dia.
+    </p>
     <small>
-      © <span id="year"></span> Mercado Jesi. Todos os direitos reservados.
+      ©
+      <span id="year">
+      </span>
+      Mercado Jesi. Todos os direitos reservados.
     </small>
   </footer>
-
   <!-- Seção: sacola de compras e resumo do pedido -->
-  <aside class="cart-drawer" id="cart-drawer" aria-hidden="true">
+  <aside aria-hidden="true" class="cart-drawer" id="cart-drawer">
     <div class="cart-head">
       <div>
-        <span class="eyebrow">SEU PEDIDO</span>
-        <h2>Sua sacola</h2>
+        <span class="eyebrow">
+          SEU PEDIDO
+        </span>
+        <h2>
+          Sua sacola
+        </h2>
       </div>
-      <button id="cart-close" aria-label="Fechar sacola">×</button>
+      <button aria-label="Fechar sacola" id="cart-close">
+        ×
+      </button>
     </div>
-    <div id="cart-items" class="cart-items">
-      <p class="empty-cart">Sua sacola está vazia.</p>
+    <div class="cart-items" id="cart-items">
+      <p class="empty-cart">
+        Sua sacola está vazia.
+      </p>
     </div>
     <div class="cart-foot">
       <div>
-        <span>Subtotal</span><strong id="cart-subtotal">R$ 0,00</strong>
+        <span>
+          Subtotal
+        </span>
+        <strong id="cart-subtotal">
+          R$ 0,00
+        </strong>
       </div>
-      <button class="primary-button" id="checkout-button">Continuar compra <i class="fa-solid fa-arrow-right"
-          aria-hidden="true"></i></button><small>Pagamento seguro e confirmação automática do pedido.</small>
+      <button class="primary-button" id="checkout-button">
+        Continuar compra
+        <i aria-hidden="true" class="fa-solid fa-arrow-right">
+        </i>
+      </button>
+      <small>
+        Pagamento seguro e confirmação automática do pedido.
+      </small>
     </div>
   </aside>
-  <div class="drawer-backdrop" id="drawer-backdrop"></div>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="drawer-backdrop" id="drawer-backdrop">
+  </div>
+  <div aria-live="polite" class="toast" id="toast" role="status">
+  </div>
   <!-- Seção: scripts e inicialização do aplicativo -->
-  <script type="module" src="./assets/js/cep-mask.js"></script>
-  <script type="module" src="./assets/js/phone-mask.js"></script>
-  <script type="module" src="./assets/js/currency-mask.js"></script>
-  <script type="module" src="./assets/js/home-selects.js"></script>
-  <script type="module" src="./assets/js/app.js"></script>
-  <script type="module" src="./assets/js/hero-typewriter.js"></script>
-  <script type="module" src="./assets/js/labels-inert.js"></script>
-  <script type="module" src="./assets/js/contact.js"></script>
-  <script>if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("PWA indisponível:", error)));</script>
-  <script type="module" src="./assets/js/date-calendar-icons.js"></script>
-  <script type="module" src="./assets/js/header-scroll.js"></script>
-  <script type="module" src="/assets/js/chatbot.js"></script>
+  <script src="./assets/js/cep-mask.js" type="module">
+  </script>
+  <script src="./assets/js/phone-mask.js" type="module">
+  </script>
+  <script src="./assets/js/currency-mask.js" type="module">
+  </script>
+  <script src="./assets/js/home-selects.js" type="module">
+  </script>
+  <script src="./assets/js/app.js" type="module">
+  </script>
+  <script src="./assets/js/hero-typewriter.js" type="module">
+  </script>
+  <script src="./assets/js/labels-inert.js" type="module">
+  </script>
+  <script src="./assets/js/contact.js" type="module">
+  </script>
+  <script>
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(error => console.warn("PWA indisponível:", error)));
+  </script>
+  <script src="./assets/js/date-calendar-icons.js" type="module">
+  </script>
+  <script src="./assets/js/header-scroll.js" type="module">
+  </script>
+  <script src="/assets/js/chatbot.js" type="module">
+  </script>
 </body>
 
 </html>

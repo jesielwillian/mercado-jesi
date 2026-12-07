@@ -2,14 +2,12 @@
 const HISTORY_LIMIT = 10;
 const history = [];
 const icon = (name) => `<i class="fa-solid ${name}" aria-hidden="true"></i>`;
-
 function mountJesiBot() {
   if (document.querySelector("#jesibot-root")) return;
   const css = document.createElement("link");
   css.rel = "stylesheet";
   css.href = "/assets/css/chatbot.css";
   document.head.append(css);
-
   const root = document.createElement("div");
   root.id = "jesibot-root";
   root.innerHTML = `
@@ -38,7 +36,6 @@ function mountJesiBot() {
       <div class="jesibot-foot">As respostas podem levar alguns segundos.</div>
     </section>`;
   document.body.append(root);
-
   const panel = root.querySelector("#jesibot-panel");
   const toggle = root.querySelector("#jesibot-toggle");
   const input = root.querySelector("#jesibot-input");
@@ -87,18 +84,29 @@ function mountJesiBot() {
       const response = await fetch("/api/chatbot", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message, history: history.slice(0, -1).slice(-HISTORY_LIMIT) })
+        body: JSON.stringify({
+          message,
+          history: history.slice(0, -1).slice(-HISTORY_LIMIT),
+        }),
       });
       const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "Não foi possível responder agora.");
-      const reply = String(data.reply || "").trim() || "Não consegui formular uma resposta. Tente novamente.";
+      if (!response.ok)
+        throw new Error(data.error || "Não foi possível responder agora.");
+      const reply =
+        String(data.reply || "").trim() ||
+        "Não consegui formular uma resposta. Tente novamente.";
       typing.remove();
       addMessage(reply, "bot");
       history.push({ role: "model", text: reply });
-      if (history.length > HISTORY_LIMIT * 2) history.splice(0, history.length - HISTORY_LIMIT * 2);
+      if (history.length > HISTORY_LIMIT * 2)
+        history.splice(0, history.length - HISTORY_LIMIT * 2);
     } catch (error) {
       typing.remove();
-      addMessage(error.message || "Atendimento temporariamente indisponível. Tente novamente.", "bot error");
+      addMessage(
+        error.message ||
+          "Atendimento temporariamente indisponível. Tente novamente.",
+        "bot error",
+      );
     } finally {
       form.dataset.busy = "false";
       form.querySelector("button").disabled = false;
@@ -106,7 +114,9 @@ function mountJesiBot() {
       input.focus();
     }
   };
-  toggle.addEventListener("click", () => panel.classList.contains("is-open") ? close() : open());
+  toggle.addEventListener("click", () =>
+    panel.classList.contains("is-open") ? close() : open(),
+  );
   root.querySelector("#jesibot-close").addEventListener("click", close);
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -122,5 +132,6 @@ function mountJesiBot() {
     if (event.key === "Escape" && panel.classList.contains("is-open")) close();
   });
 }
-if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountJesiBot, { once: true });
+if (document.readyState === "loading")
+  document.addEventListener("DOMContentLoaded", mountJesiBot, { once: true });
 else mountJesiBot();

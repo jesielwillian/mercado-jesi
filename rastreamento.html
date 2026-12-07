@@ -3,18 +3,20 @@
 <html lang="pt-BR">
 
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <meta name="theme-color" content="#176b43">
-    <meta name="description" content="Acompanhe a situação e as atualizações do seu pedido no Mercado Jesi.">
-    <title>Acompanhar pedido | Mercado Jesi</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <meta charset="utf-8" />
+    <meta content="width=device-width,initial-scale=1" name="viewport" />
+    <meta content="#176b43" name="theme-color" />
+    <meta content="Acompanhe a situação e as atualizações do seu pedido no Mercado Jesi." name="description" />
+    <title>
+        Acompanhar pedido | Mercado Jesi
+    </title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
     <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&amp;display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        crossorigin="anonymous" referrerpolicy="no-referrer">
-    <link rel="stylesheet" href="assets/css/styles.css?v=20261203-1">
+        rel="stylesheet" />
+    <link crossorigin="anonymous" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        referrerpolicy="no-referrer" rel="stylesheet" />
+    <link href="assets/css/styles.css?v=20261203-1" rel="stylesheet" />
     <style>
         /* Mercado Jesi | Rastreamento | Estilos da página */
         :root {
@@ -1310,23 +1312,30 @@
 
         /* Mesmo brilho dos botões da página inicial — Meus pedidos */
         @keyframes track-button-shine {
-            0% { transform: translateX(-150%) skewX(-18deg); }
-            100% { transform: translateX(260%) skewX(-18deg); }
+            0% {
+                transform: translateX(-150%) skewX(-18deg);
+            }
+
+            100% {
+                transform: translateX(260%) skewX(-18deg);
+            }
         }
+
         .track-page button,
-        .track-page a[ class*="button" ],
-        .track-page a[ class*="btn" ] {
+        .track-page a[ class*="button"],
+        .track-page a[ class*="btn"] {
             -webkit-tap-highlight-color: transparent;
             isolation: isolate;
             overflow: hidden;
             position: relative;
-            transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease,
+            transition: transform .24s cubic-bezier(.2, .8, .2, 1), box-shadow .24s ease,
                 background-color .24s ease, border-color .24s ease, color .24s ease;
         }
+
         .track-page button::after,
-        .track-page a[ class*="button" ]::after,
-        .track-page a[ class*="btn" ]::after {
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,.4), transparent);
+        .track-page a[ class*="button"]::after,
+        .track-page a[ class*="btn"]::after {
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .4), transparent);
             content: "";
             height: 180%;
             left: 0;
@@ -1337,21 +1346,38 @@
             width: 42%;
             z-index: 1;
         }
+
         .track-page button:not(:disabled):hover,
-        .track-page a[ class*="button" ]:hover,
-        .track-page a[ class*="btn" ]:hover {
-            box-shadow: 0 12px 26px rgba(23,107,67,.18);
+        .track-page a[ class*="button"]:hover,
+        .track-page a[ class*="btn"]:hover {
+            box-shadow: 0 12px 26px rgba(23, 107, 67, .18);
             transform: translateY(-3px);
         }
+
         .track-page button:not(:disabled):hover::after,
-        .track-page a[ class*="button" ]:hover::after,
-        .track-page a[ class*="btn" ]:hover::after {
+        .track-page a[ class*="button"]:hover::after,
+        .track-page a[ class*="btn"]:hover::after {
             animation: track-button-shine .8s ease;
         }
-        .track-page button:disabled:hover { box-shadow: none; transform: none; }
+
+        .track-page button:disabled:hover {
+            box-shadow: none;
+            transform: none;
+        }
+
         @media (prefers-reduced-motion: reduce) {
-            .track-page button, .track-page a[ class*="button" ], .track-page a[ class*="btn" ] { transition: none; }
-            .track-page button::after, .track-page a[ class*="button" ]::after, .track-page a[ class*="btn" ]::after { animation: none !important; }
+
+            .track-page button,
+            .track-page a[ class*="button"],
+            .track-page a[ class*="btn"] {
+                transition: none;
+            }
+
+            .track-page button::after,
+            .track-page a[ class*="button"]::after,
+            .track-page a[ class*="btn"]::after {
+                animation: none !important;
+            }
         }
     </style>
 </head>
@@ -1360,81 +1386,153 @@
     <main class="track-page">
         <div class="track-wrap">
             <header class="track-brandbar">
-                <a href="./index.html" aria-label="Mercado Jesi - página inicial"><img
-                        src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi"></a>
-                <span><i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Acompanhe seu pedido pelo
-                    código</span>
+                <a aria-label="Mercado Jesi - página inicial" href="./index.html">
+                    <img alt="Mercado Jesi" src="assets/imagens/jesi-logo.webp" />
+                </a>
+                <span>
+                    <i aria-hidden="true" class="fa-solid fa-shield-heart">
+                    </i>
+                    Acompanhe seu pedido pelo
+                    código
+                </span>
             </header>
-            <a class="track-back" href="./index.html"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Voltar à
-                loja</a>
-            <section class="track-card" aria-labelledby="track-title">
+            <a class="track-back" href="./index.html">
+                <i aria-hidden="true" class="fa-solid fa-arrow-left">
+                </i>
+                Voltar à
+                loja
+            </a>
+            <section aria-labelledby="track-title" class="track-card">
                 <div class="track-head">
-                    <span class="track-welcome-icon"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i></span>
-                    <span class="eyebrow">MERCADO JESI · RASTREAMENTO DE PEDIDOS</span>
-                    <h1 id="track-title">Acompanhe seu pedido</h1>
-                    <p>Digite o código de rastreamento que recebeu ao finalizar sua compra. Você pode voltar aqui sempre
-                        que quiser para consultar as atualizações do pedido.</p>
+                    <span class="track-welcome-icon">
+                        <i aria-hidden="true" class="fa-solid fa-bag-shopping">
+                        </i>
+                    </span>
+                    <span class="eyebrow">
+                        MERCADO JESI · RASTREAMENTO DE PEDIDOS
+                    </span>
+                    <h1 id="track-title">
+                        Acompanhe seu pedido
+                    </h1>
+                    <p>
+                        Digite o código de rastreamento que recebeu ao finalizar sua compra. Você pode voltar aqui
+                        sempre
+                        que quiser para consultar as atualizações do pedido.
+                    </p>
                     <div class="track-benefits">
-                        <span><i class="fa-solid fa-key"></i> Sem cadastro ou senha</span><span><i
-                                class="fa-solid fa-rotate"></i> Atualização automática</span>
+                        <span>
+                            <i class="fa-solid fa-key">
+                            </i>
+                            Sem cadastro ou senha
+                        </span>
+                        <span>
+                            <i class="fa-solid fa-rotate">
+                            </i>
+                            Atualização automática
+                        </span>
                     </div>
                 </div>
-                <div id="track-saved-code" class="track-saved-code" hidden>
+                <div class="track-saved-code" hidden="" id="track-saved-code">
                     <div class="track-saved-code-heading">
-                        <span><i class="fa-solid fa-bookmark" aria-hidden="true"></i> SEUS PEDIDOS SALVOS NESTE
-                            DISPOSITIVO</span><button type="button" id="track-clear-saved-codes"
-                            class="track-clear-saved-codes"><i class="fa-solid fa-trash-can" aria-hidden="true"></i>
-                            Limpar lista</button>
+                        <span>
+                            <i aria-hidden="true" class="fa-solid fa-bookmark">
+                            </i>
+                            SEUS PEDIDOS SALVOS NESTE
+                            DISPOSITIVO
+                        </span>
+                        <button class="track-clear-saved-codes" id="track-clear-saved-codes" type="button">
+                            <i aria-hidden="true" class="fa-solid fa-trash-can">
+                            </i>
+                            Limpar lista
+                        </button>
                     </div>
-                    <div id="track-saved-code-list" class="track-saved-code-list"></div>
-                    <p id="track-saved-code-feedback" class="track-saved-code-feedback" role="status"
-                        aria-live="polite"></p>
+                    <div class="track-saved-code-list" id="track-saved-code-list">
+                    </div>
+                    <p aria-live="polite" class="track-saved-code-feedback" id="track-saved-code-feedback"
+                        role="status">
+                    </p>
                 </div>
-                <section class="track-phone-lookup" aria-labelledby="phone-lookup-title">
+                <section aria-labelledby="phone-lookup-title" class="track-phone-lookup">
                     <div class="track-phone-lookup-head">
-                        <strong id="phone-lookup-title"><i class="fa-solid fa-mobile-screen-button"
-                                aria-hidden="true"></i> Esqueceu o código?</strong>
-                        <p>Consulte seus pedidos antigos e recentes usando o telefone informado na compra. Enviaremos um
-                            código de confirmação para o e-mail cadastrado na compra.</p>
+                        <strong id="phone-lookup-title">
+                            <i aria-hidden="true" class="fa-solid fa-mobile-screen-button">
+                            </i>
+                            Esqueceu o código?
+                        </strong>
+                        <p>
+                            Consulte seus pedidos antigos e recentes usando o telefone informado na compra. Enviaremos
+                            um
+                            código de confirmação para o e-mail cadastrado na compra.
+                        </p>
                     </div>
-                    <form id="phone-lookup-form" class="track-form">
-                        <label class="wide" for="lookup-phone">Telefone usado na compra</label>
-                        <input class="wide" id="lookup-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                            required placeholder="(00) 00000-0000">
-                        <button class="track-btn wide" type="submit" id="send-phone-code"><i
-                                class="fa-solid fa-envelope" aria-hidden="true"></i> Enviar código por e-mail</button>
+                    <form class="track-form" id="phone-lookup-form">
+                        <label class="wide" for="lookup-phone">
+                            Telefone usado na compra
+                        </label>
+                        <input autocomplete="tel" class="wide" id="lookup-phone" inputmode="tel" name="phone"
+                            placeholder="(00) 00000-0000" required="" type="tel" />
+                        <button class="track-btn wide" id="send-phone-code" type="submit">
+                            <i aria-hidden="true" class="fa-solid fa-envelope">
+                            </i>
+                            Enviar código por e-mail
+                        </button>
                     </form>
-                    <form id="phone-verify-form" class="track-form" hidden>
-                        <label class="wide" for="phone-otp">Código recebido por e-mail</label>
-                        <input class="wide" id="phone-otp" name="token" type="text" inputmode="numeric"
-                            autocomplete="one-time-code" required minlength="6" maxlength="8"
-                            placeholder="Digite o código de confirmação">
-                        <button class="track-btn wide" type="submit"><i class="fa-solid fa-lock-open"
-                                aria-hidden="true"></i> Confirmar e ver meus pedidos</button>
+                    <form class="track-form" hidden="" id="phone-verify-form">
+                        <label class="wide" for="phone-otp">
+                            Código recebido por e-mail
+                        </label>
+                        <input autocomplete="one-time-code" class="wide" id="phone-otp" inputmode="numeric"
+                            maxlength="8" minlength="6" name="token" placeholder="Digite o código de confirmação"
+                            required="" type="text" />
+                        <button class="track-btn wide" type="submit">
+                            <i aria-hidden="true" class="fa-solid fa-lock-open">
+                            </i>
+                            Confirmar e ver meus pedidos
+                        </button>
                     </form>
-                    <p id="phone-lookup-message" class="track-phone-message" role="status" aria-live="polite"></p>
-                    <div id="phone-orders-list" class="track-phone-orders" hidden></div>
+                    <p aria-live="polite" class="track-phone-message" id="phone-lookup-message" role="status">
+                    </p>
+                    <div class="track-phone-orders" hidden="" id="phone-orders-list">
+                    </div>
                 </section>
-                <form id="track-form" class="track-form">
-                    <label class="wide" for="tracking_code">Código de rastreamento</label>
-                    <input class="wide" id="tracking_code" name="tracking_code" type="text" required minlength="24"
-                        maxlength="128" autocomplete="off" spellcheck="false"
-                        placeholder="Cole aqui seu código de rastreamento">
-                    <button class="track-btn wide" type="submit"><i class="fa-solid fa-magnifying-glass"
-                            aria-hidden="true"></i> Acompanhar pedido</button>
+                <form class="track-form" id="track-form">
+                    <label class="wide" for="tracking_code">
+                        Código de rastreamento
+                    </label>
+                    <input autocomplete="off" class="wide" id="tracking_code" maxlength="128" minlength="24"
+                        name="tracking_code" placeholder="Cole aqui seu código de rastreamento" required=""
+                        spellcheck="false" type="text" />
+                    <button class="track-btn wide" type="submit">
+                        <i aria-hidden="true" class="fa-solid fa-magnifying-glass">
+                        </i>
+                        Acompanhar pedido
+                    </button>
                 </form>
-                <p class="track-note"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Você também pode
-                        recuperar seus pedidos pelo telefone verificado acima, sem precisar guardar o código.</span></p>
-                <div id="track-result" class="track-result hidden" aria-live="polite"></div>
+                <p class="track-note">
+                    <i aria-hidden="true" class="fa-solid fa-circle-info">
+                    </i>
+                    <span>
+                        Você também pode
+                        recuperar seus pedidos pelo telefone verificado acima, sem precisar guardar o código.
+                    </span>
+                </p>
+                <div aria-live="polite" class="track-result hidden" id="track-result">
+                </div>
             </section>
         </div>
     </main>
-    <script type="module" src="assets/js/tracking.js"></script>
-    <script type="module" src="assets/js/customer-orders-lookup.js"></script>
-    <script type="module" src="assets/js/phone-mask.js"></script>
-    <script type="module" src="assets/js/date-calendar-icons.js"></script>
-  <script type="module" src="./assets/js/error-translations.js"></script>
-  <script type="module" src="/assets/js/chatbot.js"></script>
+    <script src="assets/js/tracking.js" type="module">
+    </script>
+    <script src="assets/js/customer-orders-lookup.js" type="module">
+    </script>
+    <script src="assets/js/phone-mask.js" type="module">
+    </script>
+    <script src="assets/js/date-calendar-icons.js" type="module">
+    </script>
+    <script src="./assets/js/error-translations.js" type="module">
+    </script>
+    <script src="/assets/js/chatbot.js" type="module">
+    </script>
 </body>
 
 </html>

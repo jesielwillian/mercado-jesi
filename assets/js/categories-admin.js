@@ -295,7 +295,9 @@ async function loadCategories() {
         Não foi possível carregar as categorias. Verifique sua conexão e permissões.
       </div>
     `;
-    notify("Erro ao carregar categorias: " + translateErrorMessage(error.message));
+    notify(
+      "Erro ao carregar categorias: " + translateErrorMessage(error.message),
+    );
     return;
   }
   categories = data || [];
@@ -356,7 +358,10 @@ async function handleSubmit(event) {
     await loadCategories();
   } catch (error) {
     console.error("Erro inesperado ao salvar categoria:", error);
-    notify("Erro inesperado: " + (translateErrorMessage(error.message) || "verifique o console."));
+    notify(
+      "Erro inesperado: " +
+        (translateErrorMessage(error.message) || "verifique o console."),
+    );
   } finally {
     submitButton.disabled = false;
   }
@@ -388,7 +393,10 @@ async function handleAction(event) {
       .eq("id", category.id);
     if (error) {
       console.error("Erro ao alterar status:", error);
-      notify("Não foi possível alterar o status: " + translateErrorMessage(error.message));
+      notify(
+        "Não foi possível alterar o status: " +
+          translateErrorMessage(error.message),
+      );
       button.disabled = false;
       return;
     }
@@ -408,7 +416,10 @@ async function handleAction(event) {
       .eq("id", category.id);
     if (error) {
       console.error("Erro ao excluir categoria:", error);
-      notify("Não foi possível excluir a categoria: " + translateErrorMessage(error.message));
+      notify(
+        "Não foi possível excluir a categoria: " +
+          translateErrorMessage(error.message),
+      );
       button.disabled = false;
       return;
     }

@@ -142,7 +142,6 @@ drop trigger if exists orders_award_loyalty_points on public.orders;
 create trigger orders_award_loyalty_points after update of status on public.orders
 for each row execute function public.award_order_loyalty_points();
 
-
 -- Habilita eventos de pedidos para o quadro ao vivo, sem falhar se já estiver publicado.
 do $$
 begin

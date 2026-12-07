@@ -533,17 +533,15 @@ export function mountFinanceAdmin({ content, notify }) {
         const {
           data: { user },
         } = await supabase.auth.getUser();
-        const { error } = await supabase
-          .from("financial_entries")
-          .insert({
-            entry_type: f.get("entry_type"),
-            description: String(f.get("description")).trim(),
-            category: String(f.get("category") || "").trim() || null,
-            amount,
-            due_date: f.get("due_date"),
-            payment_method: f.get("payment_method"),
-            created_by: user?.id,
-          });
+        const { error } = await supabase.from("financial_entries").insert({
+          entry_type: f.get("entry_type"),
+          description: String(f.get("description")).trim(),
+          category: String(f.get("category") || "").trim() || null,
+          amount,
+          due_date: f.get("due_date"),
+          payment_method: f.get("payment_method"),
+          created_by: user?.id,
+        });
         if (error) return notify(error.message);
         notify("Conta cadastrada.");
         await load();

@@ -33,22 +33,25 @@ let products = [],
     delivery_enabled: true,
     pickup_enabled: true,
   };
-
 function restorePendingFavorites() {
   try {
     const raw = localStorage.getItem(PENDING_FAVORITES_KEY);
     const ids = raw ? JSON.parse(raw) : [];
-    return new Set(Array.isArray(ids) ? ids.map(String).filter(Boolean).slice(0, 200) : []);
+    return new Set(
+      Array.isArray(ids) ? ids.map(String).filter(Boolean).slice(0, 200) : [],
+    );
   } catch {
     return new Set();
   }
 }
 function persistPendingFavorites(ids) {
   try {
-    localStorage.setItem(PENDING_FAVORITES_KEY, JSON.stringify([...ids].slice(0, 200)));
+    localStorage.setItem(
+      PENDING_FAVORITES_KEY,
+      JSON.stringify([...ids].slice(0, 200)),
+    );
   } catch {}
 }
-
 function restoreCart() {
   try {
     const raw = localStorage.getItem(CART_STORAGE_KEY),
@@ -266,7 +269,10 @@ async function syncFavoriteButtons() {
         const active = favoriteProductIds.has(String(button.dataset.favorite));
         button.classList.toggle("is-favorite", active);
         button.setAttribute("aria-pressed", String(active));
-        button.setAttribute("title", active ? "Remover dos favoritos" : "Salvar nos favoritos");
+        button.setAttribute(
+          "title",
+          active ? "Remover dos favoritos" : "Salvar nos favoritos",
+        );
         button.innerHTML = `<i class="fa-${active ? "solid" : "regular"} fa-heart" aria-hidden="true"></i>`;
       });
       return;
@@ -286,7 +292,10 @@ async function syncFavoriteButtons() {
       }));
       const { error: pendingError } = await supabase
         .from("customer_favorites")
-        .upsert(pendingRows, { onConflict: "customer_id,product_id", ignoreDuplicates: true });
+        .upsert(pendingRows, {
+          onConflict: "customer_id,product_id",
+          ignoreDuplicates: true,
+        });
       if (!pendingError) {
         pendingFavoriteIds.clear();
         persistPendingFavorites(pendingFavoriteIds);
@@ -440,7 +449,10 @@ grid.addEventListener("click", async (event) => {
       const active = pendingFavoriteIds.has(productId);
       favoriteButton.classList.toggle("is-favorite", active);
       favoriteButton.setAttribute("aria-pressed", String(active));
-      favoriteButton.setAttribute("title", active ? "Remover dos favoritos" : "Salvar nos favoritos");
+      favoriteButton.setAttribute(
+        "title",
+        active ? "Remover dos favoritos" : "Salvar nos favoritos",
+      );
       favoriteButton.innerHTML = `<i class="fa-${active ? "solid" : "regular"} fa-heart" aria-hidden="true"></i>`;
       return;
     }
@@ -539,16 +551,13 @@ function normalizeCategoryName(value) {
     .replace(/[^a-z0-9]+/g, " ")
     .trim()
     .replace(/\s+/g, " ");
-
   // Mantém compatibilidade com produtos antigos cadastrados como "Pet",
   // "PetShop" ou com variações de espaços e capitalização.
   if (["pet", "pet shop", "petshop"].includes(normalized)) {
     return "pet shop";
   }
-
   return normalized;
 }
-
 document.querySelector("#category-list").addEventListener("click", (event) => {
   const button = event.target.closest("[data-category]");
   if (!button) return;

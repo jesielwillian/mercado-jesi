@@ -1,9 +1,17 @@
-const SUPABASE_URL = String(process.env.SUPABASE_URL || "https://flnbpysrsjlbnnsvhrpp.supabase.co").replace(/\/+$/, "");
-const SUPABASE_KEY = String(process.env.SUPABASE_ANON_KEY || "sb_publishable_L68UJtW0Qw4a0yFce6I4ww_4ILy-rh5").trim();
-const GEMINI_MODEL = String(process.env.GEMINI_MODEL || "gemini-2.5-flash").trim();
-
+const SUPABASE_URL = String(
+  process.env.SUPABASE_URL || "https://flnbpysrsjlbnnsvhrpp.supabase.co",
+).replace(/\/+$/, "");
+const SUPABASE_KEY = String(
+  process.env.SUPABASE_ANON_KEY ||
+    "sb_publishable_L68UJtW0Qw4a0yFce6I4ww_4ILy-rh5",
+).trim();
+const GEMINI_MODEL = String(
+  process.env.GEMINI_MODEL || "gemini-2.5-flash",
+).trim();
 function send(res, status, payload) {
-  res.status(status).setHeader("Content-Type", "application/json; charset=utf-8");
+  res
+    .status(status)
+    .setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "no-store");
   return res.end(JSON.stringify(payload));
 }
@@ -12,19 +20,23 @@ async function readBody(req) {
   let raw = "";
   for await (const chunk of req) {
     raw += chunk;
-    if (raw.length > 12000) throw new Error("Corpo da requisição muito grande.");
+    if (raw.length > 12000)
+      throw new Error("Corpo da requisição muito grande.");
   }
   return raw ? JSON.parse(raw) : {};
 }
 async function supabaseGet(path) {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
-    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` }
+    headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
   });
   if (!response.ok) throw new Error(`Supabase ${response.status}`);
   return response.json();
 }
 function brl(value) {
-  return Number(value || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+  return Number(value || 0).toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL",
+  });
 }
 module.exports = async function handler(req, res) {
   if (req.method !== "POST") {
@@ -32,39 +44,58 @@ module.exports = async function handler(req, res) {
     return send(res, 405, { error: "Método não permitido." });
   }
   let input;
-  try { input = await readBody(req); }
-  catch { return send(res, 400, { error: "Não foi possível ler a mensagem." }); }
-
-  const message = String(input.message || "").trim().slice(0, 2000);
+  try {
+    input = await readBody(req);
+  } catch {
+    return send(res, 400, { error: "Não foi possível ler a mensagem." });
+  }
+  const message = String(input.message || "")
+    .trim()
+    .slice(0, 2000);
   if (!message) return send(res, 400, { error: "Digite uma mensagem." });
-  if (String(input.message || "").length > 2000) return send(res, 400, { error: "Sua mensagem é muito longa. Tente resumir a dúvida." });
-
+  if (String(input.message || "").length > 2000)
+    return send(res, 400, {
+      error: "Sua mensagem é muito longa. Tente resumir a dúvida.",
+    });
   const apiKey = String(process.env.MERCADO_JESI_GEMINI_API_KEY || "").trim();
-  if (!apiKey) return send(res, 503, { error: "O JesiBot está aguardando a configuração da inteligência artificial. Em breve poderei responder suas dúvidas por aqui." });
-
+  if (!apiKey)
+    return send(res, 503, {
+      error:
+        "O JesiBot está aguardando a configuração da inteligência artificial. Em breve poderei responder suas dúvidas por aqui.",
+    });
   const history = Array.isArray(input.history) ? input.history : [];
-  const safeHistory = history.slice(-10)
-    .filter(item => item && ["user", "model"].includes(item.role))
-    .map(item => ({ role: item.role, parts: [{ text: String(item.text || "").slice(0, 1600) }] }))
-    .filter(item => item.parts[0].text);
-
+  const safeHistory = history
+    .slice(-10)
+    .filter((item) => item && ["user", "model"].includes(item.role))
+    .map((item) => ({
+      role: item.role,
+      parts: [{ text: String(item.text || "").slice(0, 1600) }],
+    }))
+    .filter((item) => item.parts[0].text);
   let catalog = [];
   let settings = null;
   try {
-    catalog = await supabaseGet("storefront_products?select=id,name,price,unit,category_name,available&order=name.asc&limit=100");
+    catalog = await supabaseGet(
+      "storefront_products?select=id,name,price,unit,category_name,available&order=name.asc&limit=100",
+    );
   } catch {}
   try {
-    const rows = await supabaseGet("store_settings?select=delivery_fee,free_delivery_minimum,delivery_enabled,pickup_enabled&id=eq.true&limit=1");
+    const rows = await supabaseGet(
+      "store_settings?select=delivery_fee,free_delivery_minimum,delivery_enabled,pickup_enabled&id=eq.true&limit=1",
+    );
     settings = rows?.[0] || null;
   } catch {}
-
   const catalogText = catalog.length
-    ? catalog.map(p => `- ${p.name} | categoria: ${p.category_name || "Mercado"} | preço: ${brl(p.price)} por ${p.unit || "unidade"} | ${p.available === false ? "indisponível" : "disponibilidade não confirmada"}`).join("\n")
+    ? catalog
+        .map(
+          (p) =>
+            `- ${p.name} | categoria: ${p.category_name || "Mercado"} | preço: ${brl(p.price)} por ${p.unit || "unidade"} | ${p.available === false ? "indisponível" : "disponibilidade não confirmada"}`,
+        )
+        .join("\n")
     : "Catálogo não disponível nesta consulta. Não invente produtos, preços ou estoque.";
   const settingsText = settings
     ? `Entrega habilitada: ${settings.delivery_enabled ? "sim" : "não"}. Retirada habilitada: ${settings.pickup_enabled ? "sim" : "não"}. Taxa cadastrada: ${brl(settings.delivery_fee)}. Entrega grátis a partir de: ${Number(settings.free_delivery_minimum) > 0 ? brl(settings.free_delivery_minimum) : "não configurado"}.`
     : "Configurações de entrega não disponíveis. Não invente taxas, limites, prazos ou áreas atendidas.";
-
   const systemInstruction = `
 Você é o JesiBot, assistente virtual oficial do Mercado Jesi, um supermercado online.
 Responda sempre em português do Brasil, com tom simpático, natural, prestativo e objetivo.
@@ -108,27 +139,50 @@ ${settingsText}
 CATÁLOGO ATIVO
 ${catalogText}
 `.trim();
-
   try {
-    const googleResponse = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: systemInstruction }] },
-        contents: [...safeHistory, { role: "user", parts: [{ text: message }] }],
-        generationConfig: { temperature: 0.35, maxOutputTokens: 500 }
-      })
-    });
+    const googleResponse = await fetch(
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body: JSON.stringify({
+          system_instruction: { parts: [{ text: systemInstruction }] },
+          contents: [
+            ...safeHistory,
+            { role: "user", parts: [{ text: message }] },
+          ],
+          generationConfig: { temperature: 0.35, maxOutputTokens: 500 },
+        }),
+      },
+    );
     const parsed = await googleResponse.json().catch(() => null);
     if (!googleResponse.ok) {
-      console.error("Gemini request failed:", googleResponse.status, parsed?.error?.message || "");
-      return send(res, 502, { error: "Não consegui responder agora. Tente novamente em instantes." });
+      console.error(
+        "Gemini request failed:",
+        googleResponse.status,
+        parsed?.error?.message || "",
+      );
+      return send(res, 502, {
+        error: "Não consegui responder agora. Tente novamente em instantes.",
+      });
     }
-    const reply = parsed?.candidates?.[0]?.content?.parts?.map(part => part?.text || "").join("").trim();
-    if (!reply) return send(res, 502, { error: "Não consegui formular uma resposta agora. Tente novamente." });
+    const reply = parsed?.candidates?.[0]?.content?.parts
+      ?.map((part) => part?.text || "")
+      .join("")
+      .trim();
+    if (!reply)
+      return send(res, 502, {
+        error: "Não consegui formular uma resposta agora. Tente novamente.",
+      });
     return send(res, 200, { ok: true, reply });
   } catch (error) {
     console.error("JesiBot error:", error);
-    return send(res, 500, { error: "O atendimento está temporariamente indisponível. Tente novamente." });
+    return send(res, 500, {
+      error:
+        "O atendimento está temporariamente indisponível. Tente novamente.",
+    });
   }
 };

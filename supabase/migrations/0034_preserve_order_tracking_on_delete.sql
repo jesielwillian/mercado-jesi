@@ -31,11 +31,9 @@ begin
     raise exception 'Pedido com código de rastreamento não pode ser excluído. Arquive-o para preservar o acompanhamento.' using errcode = '23514';
   end if;
 
-
   if exists (select 1 from public.cash_transactions where order_id = p_order_id) then
     raise exception 'Este pedido possui movimentação no caixa e não pode ser excluído.' using errcode = '23514';
   end if;
-
 
   if exists (
     select 1 from public.payments
@@ -50,10 +48,8 @@ begin
 end;
 $$;
 
-
 revoke all on function public.delete_order_after_gateway_verification(uuid) from public, anon, authenticated;
 grant execute on function public.delete_order_after_gateway_verification(uuid) to service_role;
-
 
 create or replace function public.delete_order_without_financial_history(p_order_id uuid)
 returns jsonb
@@ -85,7 +81,6 @@ begin
     raise exception 'Pedido com código de rastreamento não pode ser excluído. Arquive-o para preservar o acompanhamento.' using errcode = '23514';
   end if;
 
-
   if exists (select 1 from public.payments where order_id = p_order_id)
      or exists (select 1 from public.cash_transactions where order_id = p_order_id) then
     raise exception 'Este pedido possui histórico financeiro e não pode ser excluído. Arquive-o para preservar os registros.' using errcode = '23514';
@@ -95,6 +90,5 @@ begin
   return jsonb_build_object('success', true);
 end;
 $$;
-
 
 revoke all on function public.delete_order_without_financial_history(uuid) from public, anon, authenticated;

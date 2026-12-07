@@ -1,21 +1,26 @@
+/* ==========================================================
+   Customer Account | Estilos por componente e página
+   ========================================================== */
+
 /* Mercado Jesi | Área do cliente */
+
 .customer-page {
   background: #f5f8f4;
-  min-height: 100vh
+  min-height: 100vh;
 }
 
 .customer-page [hidden] {
-  display: none !important
+  display: none !important;
 }
 
 .customer-site-header {
-  height: 74px
+  height: 74px;
 }
 
 .customer-site-header .header-actions {
   align-items: center;
   display: flex;
-  gap: 18px
+  gap: 18px;
 }
 
 .customer-site-header .header-actions a {
@@ -25,13 +30,13 @@
   font-size: 13px;
   font-weight: 800;
   gap: 8px;
-  text-decoration: none
+  text-decoration: none;
 }
 
 .customer-main {
   margin: 0 auto;
   max-width: 1120px;
-  padding: 38px 24px 56px
+  padding: 38px 24px 56px;
 }
 
 .customer-welcome {
@@ -45,27 +50,27 @@
   min-height: 190px;
   overflow: hidden;
   padding: 34px 42px;
-  position: relative
+  position: relative;
 }
 
 .customer-welcome h1 {
   font-size: clamp(25px, 4vw, 36px);
   line-height: 1.15;
-  margin: 8px 0
+  margin: 8px 0;
 }
 
 .customer-welcome p {
   color: #e2f0e6;
   font-size: 14px;
   margin: 0;
-  max-width: 560px
+  max-width: 560px;
 }
 
 .customer-eyebrow {
   color: #f4d64e;
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: .16em
+  letter-spacing: .16em;
 }
 
 .customer-welcome-icon {
@@ -79,7 +84,7 @@
   height: 112px;
   justify-content: center;
   margin-right: 20px;
-  width: 112px
+  width: 112px;
 }
 
 .customer-auth-card,
@@ -88,19 +93,19 @@
   border: 1px solid #e4ece5;
   border-radius: 22px;
   box-shadow: 0 14px 38px rgba(100, 142, 115, .07);
-  padding: 30px
+  padding: 30px;
 }
 
 .customer-auth-card {
   margin: 0 auto;
-  max-width: 540px
+  max-width: 540px;
 }
 
 .customer-auth-intro h2,
 .customer-dashboard-heading h2 {
   color: #648E73;
   font-size: 25px;
-  margin: 6px 0
+  margin: 6px 0;
 }
 
 .customer-auth-intro p,
@@ -108,7 +113,7 @@
 .customer-panel-heading p {
   color: #758078;
   font-size: 13px;
-  margin: 0
+  margin: 0;
 }
 
 .customer-auth-tabs {
@@ -117,7 +122,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr;
   margin: 22px 0;
-  padding: 4px
+  padding: 4px;
 }
 
 .customer-auth-tabs button {
@@ -127,18 +132,18 @@
   color: #648E73;
   cursor: pointer;
   font: 800 13px Nunito;
-  padding: 11px
+  padding: 11px;
 }
 
 .customer-auth-tabs button.is-active {
   background: #fff;
   box-shadow: 0 2px 8px #244c3614;
-  color: #648E73
+  color: #648E73;
 }
 
 .customer-form {
   display: grid;
-  gap: 14px
+  gap: 14px;
 }
 
 .customer-form label {
@@ -146,7 +151,7 @@
   display: grid;
   font-size: 12px;
   font-weight: 800;
-  gap: 6px
+  gap: 6px;
 }
 
 .customer-form input {
@@ -158,17 +163,17 @@
   min-height: 44px;
   outline: none;
   padding: 10px 12px;
-  width: 100%
+  width: 100%;
 }
 
 .customer-form input:focus {
   border-color: #648E73;
-  box-shadow: 0 0 0 3px #69a98220
+  box-shadow: 0 0 0 3px #69a98220;
 }
 
 .customer-form input[disabled] {
   background: #f1f4f1;
-  color: #7b857e
+  color: #7b857e;
 }
 
 .customer-primary-button {
@@ -184,18 +189,18 @@
   justify-content: center;
   min-height: 46px;
   padding: 0 18px;
-  transition: background .2s, transform .2s
+  transition: background .2s, transform .2s;
 }
 
 .customer-primary-button:hover {
   background: #648E73;
-  transform: translateY(-1px)
+  transform: translateY(-1px);
 }
 
 .customer-primary-button:disabled {
   cursor: wait;
   opacity: .65;
-  transform: none
+  transform: none;
 }
 
 .customer-text-button {
@@ -205,37 +210,37 @@
   cursor: pointer;
   font: 800 12px Nunito;
   justify-self: center;
-  padding: 5px
+  padding: 5px;
 }
 
 .customer-form-hint {
   color: #77837a;
   font-size: 11px;
   line-height: 1.5;
-  margin: 0
+  margin: 0;
 }
 
 .customer-feedback {
   color: #648E73;
   font-size: 12px;
   font-weight: 800;
+  margin: 12px 0 0;
   min-height: 18px;
-  margin: 12px 0 0
 }
 
 .customer-feedback.is-error {
-  color: #b34d42
+  color: #b34d42;
 }
 
 .customer-dashboard-heading {
   align-items: center;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 24px
+  margin-bottom: 24px;
 }
 
 .customer-dashboard-heading h2 {
-  font-size: 27px
+  font-size: 27px;
 }
 
 .customer-logout-button {
@@ -245,7 +250,7 @@
   color: #a75b4a;
   cursor: pointer;
   font: 800 12px Nunito;
-  padding: 10px 14px
+  padding: 10px 14px;
 }
 
 .customer-tabs {
@@ -255,7 +260,7 @@
   margin-bottom: 20px;
   overflow-x: auto;
   padding-bottom: 12px;
-  padding-top: 5px
+  padding-top: 5px;
 }
 
 .customer-tabs button {
@@ -269,34 +274,34 @@
   flex: 0 0 auto;
   font: 700 12px Nunito;
   gap: 8px;
-  padding: 11px 15px
+  padding: 11px 15px;
 }
 
 .customer-tabs button.is-active {
   background: #eaf5ed;
   border-color: #cce4d2;
-  color: #648E73
+  color: #648E73;
 }
 
 .customer-panel {
-  display: none
+  display: none;
 }
 
 .customer-panel.is-active {
-  display: block
+  display: block;
 }
 
 .customer-panel-heading {
   align-items: center;
   display: flex;
   justify-content: space-between;
-  margin-bottom: 18px
+  margin-bottom: 18px;
 }
 
 .customer-panel-heading h3 {
   color: #648E73;
   font-size: 19px;
-  margin: 0 0 3px
+  margin: 0 0 3px;
 }
 
 .customer-count {
@@ -306,7 +311,7 @@
   font-size: 11px;
   font-weight: 900;
   padding: 8px 12px;
-  white-space: nowrap
+  white-space: nowrap;
 }
 
 .customer-loading,
@@ -317,7 +322,7 @@
   color: #78857b;
   font-size: 13px;
   padding: 25px;
-  text-align: center
+  text-align: center;
 }
 
 .customer-order-card,
@@ -326,7 +331,7 @@
   border: 1px solid #e6ede7;
   border-radius: 14px;
   margin-bottom: 12px;
-  padding: 16px
+  padding: 16px;
 }
 
 .customer-order-top,
@@ -334,18 +339,18 @@
   align-items: center;
   display: flex;
   gap: 12px;
-  justify-content: space-between
+  justify-content: space-between;
 }
 
 .customer-order-number {
   color: #648E73;
   font-size: 15px;
-  font-weight: 900
+  font-weight: 900;
 }
 
 .customer-order-date {
   color: #839087;
-  font-size: 11px
+  font-size: 11px;
 }
 
 .customer-order-status {
@@ -354,7 +359,7 @@
   color: #648E73;
   font-size: 10px;
   font-weight: 900;
-  padding: 6px 10px
+  padding: 6px 10px;
 }
 
 .customer-order-meta {
@@ -363,7 +368,7 @@
   flex-wrap: wrap;
   font-size: 12px;
   gap: 14px;
-  margin: 12px 0
+  margin: 12px 0;
 }
 
 .customer-order-items {
@@ -371,14 +376,14 @@
   color: #648E73;
   font-size: 12px;
   line-height: 1.8;
-  padding-top: 10px
+  padding-top: 10px;
 }
 
 .customer-order-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 12px
+  margin-top: 12px;
 }
 
 .customer-small-button {
@@ -389,64 +394,64 @@
   cursor: pointer;
   font: 800 11px Nunito;
   padding: 8px 11px;
-  text-decoration: none
+  text-decoration: none;
 }
 
 .customer-small-button.danger {
   background: #fff7f5;
   border-color: #f1ddd8;
-  color: #a85b4d
+  color: #a85b4d;
 }
 
 .customer-profile-form {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 760px
+  max-width: 760px;
 }
 
 .customer-profile-form .customer-primary-button {
   grid-column: 1/-1;
-  justify-self: start
+  justify-self: start;
 }
 
 .customer-address-form {
-  grid-template-columns: repeat(3, minmax(0, 1fr))
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .customer-address-form .customer-primary-button {
   grid-column: 1/-1;
-  justify-self: start
+  justify-self: start;
 }
 
 .customer-check-label {
   align-items: center;
   display: flex !important;
   flex-direction: row;
-  gap: 9px !important
+  gap: 9px !important;
 }
 
 .customer-check-label input {
   accent-color: #648E73;
   min-height: 16px;
-  width: 16px
+  width: 16px;
 }
 
 .customer-address-list {
   display: grid;
   gap: 10px;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-top: 22px
+  margin-top: 22px;
 }
 
 .customer-address-card strong {
   color: #648E73;
-  font-size: 13px
+  font-size: 13px;
 }
 
 .customer-address-card p {
   color: #6d7a70;
   font-size: 12px;
   line-height: 1.6;
-  margin: 8px 0
+  margin: 8px 0;
 }
 
 .customer-default-label {
@@ -455,33 +460,33 @@
   color: #648E73;
   font-size: 9px;
   font-weight: 900;
-  padding: 5px 8px
+  padding: 5px 8px;
 }
 
 .customer-favorite-list {
   display: grid;
   gap: 10px;
-  grid-template-columns: repeat(2, minmax(0, 1fr))
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .customer-favorite-card {
   align-items: center;
   display: flex;
-  justify-content: space-between;
   gap: 12px;
-  margin: 0
+  justify-content: space-between;
+  margin: 0;
 }
 
 .customer-favorite-card strong {
   color: #648E73;
-  font-size: 13px
+  font-size: 13px;
 }
 
 .customer-favorite-card small {
   color: #748076;
   display: block;
   font-size: 11px;
-  margin-top: 4px
+  margin-top: 4px;
 }
 
 .customer-security-note {
@@ -493,136 +498,135 @@
   justify-content: center;
   margin: 22px auto 0;
   max-width: 700px;
-  text-align: center
+  text-align: center;
 }
 
 .customer-security-note i {
-  color: #648E73
+  color: #648E73;
 }
 
 .customer-footer {
   color: #89938b;
   font-size: 11px;
   padding: 0 20px 28px;
-  text-align: center
+  text-align: center;
 }
 
 .customer-footer a {
   color: #648E73;
   font-weight: 900;
-  text-decoration: none
+  text-decoration: none;
 }
 
-@media(max-width:760px) {
+@media (max-width:760px) {
   .customer-main {
-    padding: 22px 14px 40px
+    padding: 22px 14px 40px;
   }
 
   .customer-welcome {
     min-height: 155px;
-    padding: 25px 22px
+    padding: 25px 22px;
   }
 
   .customer-welcome-icon {
     font-size: 36px;
     height: 76px;
     margin: 0;
-    width: 76px
+    width: 76px;
   }
 
   .customer-auth-card,
   .customer-dashboard {
     border-radius: 17px;
-    padding: 21px 17px
+    padding: 21px 17px;
   }
 
   .customer-dashboard-heading {
     align-items: flex-start;
-    gap: 12px
+    gap: 12px;
   }
 
   .customer-dashboard-heading h2 {
-    font-size: 22px
+    font-size: 22px;
   }
 
   .customer-logout-button {
     font-size: 0;
-    padding: 10px 12px
+    padding: 10px 12px;
   }
 
   .customer-logout-button i {
-    font-size: 14px
+    font-size: 14px;
   }
 
   .customer-profile-form {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .customer-address-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr))
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .customer-address-list,
   .customer-favorite-list {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .customer-site-header {
-    padding: 0 15px
+    padding: 0 15px;
   }
 
   .customer-site-header .header-actions {
-    gap: 12px
+    gap: 12px;
   }
 
   .customer-site-header .header-actions a {
-    font-size: 11px
+    font-size: 11px;
   }
 }
 
-@media(max-width:480px) {
+@media (max-width:480px) {
   .customer-welcome {
-    align-items: flex-start
+    align-items: flex-start;
   }
 
   .customer-welcome-icon {
-    display: none
+    display: none;
   }
 
   .customer-welcome p {
-    font-size: 12px
+    font-size: 12px;
   }
 
   .customer-auth-intro h2 {
-    font-size: 22px
+    font-size: 22px;
   }
 
   .customer-address-form {
-    grid-template-columns: 1fr
+    grid-template-columns: 1fr;
   }
 
   .customer-panel-heading {
     align-items: flex-start;
-    gap: 10px
+    gap: 10px;
   }
 
   .customer-order-top {
     align-items: flex-start;
-    flex-direction: column
+    flex-direction: column;
   }
 
   .customer-order-meta {
-    gap: 8px 12px
+    gap: 8px 12px;
   }
 
   .customer-site-header .brand-logo {
-    width: 130px
+    width: 130px;
   }
-
 }
 
-
 /* Acesso do cliente em formato horizontal */
+
 @media (min-width: 761px) {
   .customer-auth-card {
     align-items: center;
@@ -690,8 +694,8 @@
 }
 
 .customer-auth-tabs button:hover {
-  color: #648E73;
   background: #ffffffa8;
+  color: #648E73;
 }
 
 .customer-auth-tabs button.is-active {
@@ -741,7 +745,7 @@
   color: #df4654;
 }
 
-@media(max-width:760px) {
+@media (max-width:760px) {
   .customer-auth-card {
     display: block;
   }
@@ -752,20 +756,21 @@
 }
 
 /* Correção do layout horizontal da autenticação: formulários ocultos não ocupam o grid. */
+
 .customer-auth-card [hidden] {
   display: none !important;
 }
 
 @media (min-width: 761px) {
   .customer-auth-card {
+    align-items: center;
+    column-gap: clamp(28px, 4vw, 54px);
     display: grid;
     grid-template-columns: minmax(260px, .9fr) minmax(0, 1.1fr);
     grid-template-rows: auto auto;
-    align-items: center;
-    column-gap: clamp(28px, 4vw, 54px);
-    row-gap: 18px;
     max-width: 900px;
     padding: 34px 38px;
+    row-gap: 18px;
   }
 
   .customer-auth-intro {
@@ -777,8 +782,8 @@
   .customer-auth-tabs {
     grid-column: 2;
     grid-row: 1;
-    min-width: 0;
     margin: 0;
+    min-width: 0;
   }
 
   .customer-auth-card>.customer-form:not([hidden]) {
@@ -789,8 +794,8 @@
   }
 
   .customer-auth-card>#customer-signup-form:not([hidden]) {
-    grid-template-columns: minmax(0, 1fr);
     align-items: start;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   #customer-signup-form .customer-primary-button,
@@ -819,6 +824,7 @@
 }
 
 /* AJUSTE VISUAL — ABAS E BOTÕES DA ÁREA DO CLIENTE */
+
 .customer-auth-tabs {
   background: transparent !important;
   border: 0 !important;
@@ -829,9 +835,9 @@
 
 .customer-auth-tabs button,
 .customer-auth-tabs button:hover {
+  background: #eef0ef !important;
   border: 1px solid #e1e5e2 !important;
   border-radius: 11px !important;
-  background: #eef0ef !important;
   box-shadow: none !important;
   color: #59645d !important;
   min-height: 44px;
@@ -868,8 +874,8 @@
   background: #f0f2f1 !important;
 }
 
-
 /* Estado autenticado: exibe somente o painel da conta, sem o bloco de login/boas-vindas. */
+
 .customer-page.customer-authenticated .customer-welcome,
 .customer-page.customer-authenticated .customer-auth-card,
 .customer-page.customer-authenticated .customer-security-note {
@@ -881,6 +887,7 @@
 }
 
 /* Um único verde suave para toda a área do cliente. */
+
 .customer-page {
   --customer-green: #648E73;
 }
@@ -894,7 +901,7 @@
 .customer-page .customer-tabs button.is-active {
   background: var(--customer-green);
   color: #f0f2f1;
-  font-weight: 700
+  font-weight: 700;
 }
 
 .customer-page .customer-primary-button:hover {
@@ -902,10 +909,6 @@
 }
 
 /* Efeitos de brilho e elevação — Área do cliente e Meus pedidos */
-@keyframes customer-button-shine {
-  0% { transform: translateX(-150%) skewX(-18deg); }
-  100% { transform: translateX(260%) skewX(-18deg); }
-}
 
 .customer-page button,
 .customer-page a.customer-small-button,
@@ -914,14 +917,14 @@
   isolation: isolate;
   overflow: hidden;
   position: relative;
-  transition: transform .24s cubic-bezier(.2,.8,.2,1), box-shadow .24s ease,
+  transition: transform .24s cubic-bezier(.2, .8, .2, 1), box-shadow .24s ease,
     background-color .24s ease, border-color .24s ease, color .24s ease;
 }
 
 .customer-page button::after,
 .customer-page a.customer-small-button::after,
 .customer-page a.customer-primary-button::after {
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,.42), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .42), transparent);
   content: "";
   height: 180%;
   left: 0;
@@ -936,7 +939,7 @@
 .customer-page button:not(:disabled):hover,
 .customer-page a.customer-small-button:hover,
 .customer-page a.customer-primary-button:hover {
-  box-shadow: 0 10px 22px rgba(100,142,115,.18);
+  box-shadow: 0 10px 22px rgba(100, 142, 115, .18);
   transform: translateY(-2px);
 }
 
@@ -960,27 +963,34 @@
 }
 
 .customer-page button:disabled:hover {
-  transform: none;
   box-shadow: none;
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .customer-page button,
   .customer-page a.customer-small-button,
-  .customer-page a.customer-primary-button { transition: none; }
+  .customer-page a.customer-primary-button {
+    transition: none;
+  }
+
   .customer-page button::after,
   .customer-page a.customer-small-button::after,
-  .customer-page a.customer-primary-button::after { animation: none !important; }
+  .customer-page a.customer-primary-button::after {
+    animation: none !important;
+  }
 }
 
 /* Correção: aba ativa da conta deve manter texto e ícone verdes visíveis. */
+
 .customer-page .customer-tabs button.is-active,
 .customer-page .customer-tabs button.is-active:hover,
 .customer-page .customer-tabs button.is-active:focus-visible {
   background: #eaf5ed !important;
   border-color: #cce4d2 !important;
-  color: #648E73 !important;
   box-shadow: 0 3px 10px rgba(100, 142, 115, .10) !important;
+  color: #648E73 !important;
 }
 
 .customer-page .customer-tabs button.is-active i {
@@ -988,48 +998,49 @@
 }
 
 /* Checkbox personalizado da área do cliente */
+
 .customer-check-label input[type="checkbox"] {
-  appearance: none !important;
   -webkit-appearance: none !important;
-  width: 10px !important;
-  height: 10px !important;
-  min-width: 10px !important;
-  min-height: 10px !important;
-  max-width: 10px !important;
-  max-height: 10px !important;
-  box-sizing: border-box !important;
+  appearance: none !important;
+  background: #fff !important;
   border: 1.5px solid #a9c0b1 !important;
   border-radius: 4px !important;
-  background: #fff !important;
-  box-shadow: 0 2px 6px rgba(35,72,52,.08) !important;
+  box-shadow: 0 2px 6px rgba(35, 72, 52, .08) !important;
+  box-sizing: border-box !important;
   cursor: pointer !important;
+  height: 10px !important;
   margin: 0 !important;
-  transition: all .18s ease !important;
+  max-height: 10px !important;
+  max-width: 10px !important;
+  min-height: 10px !important;
+  min-width: 10px !important;
   transform: scale(.72) !important;
   transform-origin: center center !important;
+  transition: all .18s ease !important;
+  width: 10px !important;
 }
 
 .customer-check-label input[type="checkbox"]:hover {
   border-color: #648E73 !important;
-  box-shadow: 0 0 0 1px rgba(100,142,115,.10) !important;
+  box-shadow: 0 0 0 1px rgba(100, 142, 115, .10) !important;
 }
 
 .customer-check-label input[type="checkbox"]:checked {
-  border-color: #648E73 !important;
   background: #648E73 !important;
-  box-shadow: 0 2px 6px rgba(100,142,115,.18) !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3 6.5 11.5 12.9 4.8' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
-  background-repeat: no-repeat !important;
   background-position: center !important;
+  background-repeat: no-repeat !important;
   background-size: 14px 14px !important;
+  border-color: #648E73 !important;
+  box-shadow: 0 2px 6px rgba(100, 142, 115, .18) !important;
 }
 
-
 /* Header da conta: ações independentes, alinhadas e sem sublinhado */
+
 .customer-page .customer-site-header {
   box-sizing: border-box;
-  min-height: 74px;
   height: auto;
+  min-height: 74px;
 }
 
 .customer-page .customer-site-header .header-actions {
@@ -1138,6 +1149,7 @@
 }
 
 /* Header da área do cliente: ações completas e alinhadas à direita em telas menores */
+
 @media (max-width: 1100px) {
   .customer-page .customer-site-header {
     align-items: center;
@@ -1220,12 +1232,13 @@
 }
 
 /* Em celulares bem estreitos, preserva o texto e leva as ações para uma linha própria. */
+
 @media (max-width: 380px) {
   .customer-page .customer-site-header {
     align-items: center;
     flex-wrap: wrap;
-    row-gap: 7px;
     padding: 8px 12px;
+    row-gap: 7px;
   }
 
   .customer-page .customer-site-header .brand-logo {
@@ -1250,6 +1263,7 @@
 }
 
 /* Tablet em modo retrato: mantém o rodapé e o chat no fim da tela. */
+
 @media screen and (min-width: 600px) and (max-width: 1024px) and (orientation: portrait) {
   .customer-page {
     display: flex;
@@ -1273,5 +1287,15 @@
   .customer-page .jesibot-fab {
     bottom: 16px;
     left: 16px;
+  }
+}
+
+@keyframes customer-button-shine {
+  0% {
+    transform: translateX(-150%) skewX(-18deg);
+  }
+
+  100% {
+    transform: translateX(260%) skewX(-18deg);
   }
 }

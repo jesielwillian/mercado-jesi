@@ -1,7 +1,6 @@
 /* Mercado Jesi | Área do cliente */
 import { translateErrorMessage } from "./error-translations.js";
 import { supabase, isSupabaseConfigured } from "./supabase.js";
-
 const $ = (selector, scope = document) => scope.querySelector(selector);
 const $$ = (selector, scope = document) => [
   ...scope.querySelectorAll(selector),
@@ -13,7 +12,6 @@ const feedback = $("#customer-auth-feedback");
 let currentUser = null;
 let currentCustomer = null;
 let accountLoadPromise = null;
-
 // Máscaras de telefone e CEP também funcionam nos campos desta página.
 function formatCustomerPhone(value) {
   let digits = String(value || "").replace(/\D/g, "");
@@ -57,7 +55,6 @@ document.addEventListener("input", (event) => {
   if (/cep|postal_code/i.test(`${input.name} ${input.id}`))
     input.value = formatCustomerCep(input.value);
 });
-
 const escapeHtml = (value) =>
   String(value ?? "").replace(
     /[&<>"']/g,
@@ -88,7 +85,6 @@ const statusLabels = {
   completed: "Concluído",
   cancelled: "Cancelado",
 };
-
 function setFeedback(element, message, isError = false) {
   if (!element) return;
   element.textContent = message;
@@ -161,7 +157,6 @@ function switchSection(name) {
     panel.hidden = !active;
   });
 }
-
 async function loadAccount(user) {
   if (accountLoadPromise && currentUser?.id === user.id)
     return accountLoadPromise;
@@ -184,7 +179,6 @@ async function loadAccountData(user) {
     );
     return;
   }
-
   const { data: customer, error } = await supabase
     .from("customers")
     .select("id,full_name,email,phone")
@@ -197,7 +191,6 @@ async function loadAccountData(user) {
     );
     return;
   }
-
   currentCustomer = customer;
   showDashboard();
   $("#customer-first-name").textContent = (
@@ -212,7 +205,6 @@ async function loadAccountData(user) {
   await syncPendingFavorites(customer.id);
   await Promise.all([loadOrders(), loadAddresses(), loadFavorites()]);
 }
-
 async function loadOrders() {
   const container = $("#customer-orders");
   container.innerHTML =
@@ -255,7 +247,6 @@ async function loadOrders() {
     })
     .join("");
 }
-
 async function loadAddresses() {
   const container = $("#customer-addresses");
   const { data, error } = await supabase
@@ -284,7 +275,6 @@ async function loadAddresses() {
     )
     .join("");
 }
-
 async function syncPendingFavorites(customerId) {
   const key = "mercado-jesi:pending-favorites:v1";
   try {
@@ -295,15 +285,18 @@ async function syncPendingFavorites(customerId) {
       customer_id: customerId,
       product_id: String(product_id),
     }));
-    const { error } = await supabase
-      .from("customer_favorites")
-      .upsert(rows, { onConflict: "customer_id,product_id", ignoreDuplicates: true });
+    const { error } = await supabase.from("customer_favorites").upsert(rows, {
+      onConflict: "customer_id,product_id",
+      ignoreDuplicates: true,
+    });
     if (!error) localStorage.removeItem(key);
   } catch (error) {
-    console.warn("Não foi possível sincronizar os favoritos salvos localmente:", error);
+    console.warn(
+      "Não foi possível sincronizar os favoritos salvos localmente:",
+      error,
+    );
   }
 }
-
 async function loadFavorites() {
   const container = $("#customer-favorites");
   const { data, error } = await supabase
@@ -336,7 +329,6 @@ async function loadFavorites() {
     })
     .join("");
 }
-
 $("#customer-login-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!isSupabaseConfigured || !supabase)
@@ -358,14 +350,14 @@ $("#customer-login-form").addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback(
       feedback,
-      translateErrorMessage(error.message) || "Não foi possível entrar. Confira seus dados.",
+      translateErrorMessage(error.message) ||
+        "Não foi possível entrar. Confira seus dados.",
       true,
     );
   } finally {
     setBusy(form, false);
   }
 });
-
 $("#customer-signup-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   if (!isSupabaseConfigured || !supabase)
@@ -403,14 +395,14 @@ $("#customer-signup-form").addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback(
       feedback,
-      translateErrorMessage(error.message) || "Não foi possível criar sua conta.",
+      translateErrorMessage(error.message) ||
+        "Não foi possível criar sua conta.",
       true,
     );
   } finally {
     setBusy(form, false);
   }
 });
-
 $("#forgot-password").addEventListener("click", async () => {
   if (!supabase)
     return setFeedback(
@@ -435,7 +427,6 @@ $("#forgot-password").addEventListener("click", async () => {
       : "Se o e-mail estiver cadastrado, você receberá as instruções de recuperação.",
   );
 });
-
 $("#customer-recovery-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -450,7 +441,8 @@ $("#customer-recovery-form").addEventListener("submit", async (event) => {
   if (error)
     return setFeedback(
       feedback,
-      translateErrorMessage(error.message) || "Não foi possível atualizar sua senha.",
+      translateErrorMessage(error.message) ||
+        "Não foi possível atualizar sua senha.",
       true,
     );
   form.reset();
@@ -459,7 +451,6 @@ $("#customer-recovery-form").addEventListener("submit", async (event) => {
   switchAuthTab("login");
   setFeedback(feedback, "Senha atualizada. Entre com sua nova senha.");
 });
-
 $("#customer-profile-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -480,7 +471,6 @@ $("#customer-profile-form").addEventListener("submit", async (event) => {
   }
   setBusy(form, false);
 });
-
 $("#customer-address-form").addEventListener("submit", async (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -519,14 +509,14 @@ $("#customer-address-form").addEventListener("submit", async (event) => {
   } catch (error) {
     setFeedback(
       target,
-      translateErrorMessage(error.message) || "Não foi possível salvar o endereço.",
+      translateErrorMessage(error.message) ||
+        "Não foi possível salvar o endereço.",
       true,
     );
   } finally {
     setBusy(form, false);
   }
 });
-
 $("#customer-addresses").addEventListener("click", async (event) => {
   const deleteButton = event.target.closest("[data-delete-address]");
   const defaultButton = event.target.closest("[data-default-address]");
@@ -558,13 +548,14 @@ $("#customer-addresses").addEventListener("click", async (event) => {
       .eq("customer_id", currentCustomer.id);
     setFeedback(
       target,
-      error ? translateErrorMessage(error.message) : "Endereço principal atualizado.",
+      error
+        ? translateErrorMessage(error.message)
+        : "Endereço principal atualizado.",
       Boolean(error),
     );
     if (!error) await loadAddresses();
   }
 });
-
 $("#customer-favorites").addEventListener("click", async (event) => {
   const button = event.target.closest("[data-remove-favorite]");
   if (!button) return;
@@ -575,12 +566,13 @@ $("#customer-favorites").addEventListener("click", async (event) => {
     .eq("customer_id", currentCustomer.id);
   setFeedback(
     $("#favorites-feedback"),
-    error ? translateErrorMessage(error.message) : "Produto removido dos favoritos.",
+    error
+      ? translateErrorMessage(error.message)
+      : "Produto removido dos favoritos.",
     Boolean(error),
   );
   if (!error) await loadFavorites();
 });
-
 $("#customer-orders").addEventListener("click", async (event) => {
   const button = event.target.closest("[data-repeat-order]");
   if (!button) return;
@@ -634,29 +626,28 @@ $("#customer-orders").addEventListener("click", async (event) => {
   } catch (error) {
     setFeedback(
       feedback,
-      translateErrorMessage(error.message) || "Não foi possível repetir este pedido.",
+      translateErrorMessage(error.message) ||
+        "Não foi possível repetir este pedido.",
       true,
     );
     button.disabled = false;
     button.textContent = "Comprar novamente";
   }
 });
-
 $("#customer-logout").addEventListener("click", async () => {
   const { error } = await supabase.auth.signOut();
-  if (error) return setFeedback(feedback, translateErrorMessage(error.message), true);
+  if (error)
+    return setFeedback(feedback, translateErrorMessage(error.message), true);
   currentUser = null;
   currentCustomer = null;
   showAuth("Você saiu da sua conta.");
 });
-
 $$("[data-auth-tab]").forEach((button) =>
   button.addEventListener("click", () => switchAuthTab(button.dataset.authTab)),
 );
 $$("[data-section]").forEach((button) =>
   button.addEventListener("click", () => switchSection(button.dataset.section)),
 );
-
 if (!isSupabaseConfigured || !supabase) {
   showAuth(
     "A conexão com o sistema está indisponível. Tente novamente mais tarde.",

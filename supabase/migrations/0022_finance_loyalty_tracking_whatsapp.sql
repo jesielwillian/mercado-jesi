@@ -107,7 +107,6 @@ create policy "Customer reads own loyalty account" on public.loyalty_accounts fo
 drop policy if exists "Customer reads own loyalty transactions" on public.loyalty_transactions;
 create policy "Customer reads own loyalty transactions" on public.loyalty_transactions for select using (exists(select 1 from public.loyalty_accounts a join public.customers c on c.id=a.customer_id where a.id=account_id and c.profile_id=auth.uid()));
 
-
 create or replace function public.redeem_loyalty_points(p_points integer)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare v_customer uuid; v_account uuid; v_balance integer; v_min integer; v_block integer; v_value numeric(12,2); v_credit numeric(12,2); v_id uuid;

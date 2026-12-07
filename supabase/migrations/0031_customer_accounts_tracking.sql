@@ -50,7 +50,6 @@ $$;
 revoke all on function public.link_my_customer_account() from public, anon;
 grant execute on function public.link_my_customer_account() to authenticated;
 
-
 -- Vincula automaticamente novos cadastros de compra a uma conta já confirmada
 -- quando o e-mail é exatamente o mesmo. Isso também cobre compras futuras.
 create or replace function public.link_customer_to_verified_auth_email()

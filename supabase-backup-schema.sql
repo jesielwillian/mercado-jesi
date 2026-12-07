@@ -1,6 +1,3 @@
-
-
-
 SET statement_timeout = 0;
 SET lock_timeout = 0;
 SET idle_in_transaction_session_timeout = 0;
@@ -12,38 +9,15 @@ SET xmloption = content;
 SET client_min_messages = warning;
 SET row_security = off;
 
-
 COMMENT ON SCHEMA "public" IS 'standard public schema';
-
-
 
 CREATE EXTENSION IF NOT EXISTS "pg_stat_statements" WITH SCHEMA "extensions";
 
-
-
-
-
-
 CREATE EXTENSION IF NOT EXISTS "pgcrypto" WITH SCHEMA "extensions";
-
-
-
-
-
 
 CREATE EXTENSION IF NOT EXISTS "supabase_vault" WITH SCHEMA "vault";
 
-
-
-
-
-
 CREATE EXTENSION IF NOT EXISTS "uuid-ossp" WITH SCHEMA "extensions";
-
-
-
-
-
 
 CREATE TYPE "public"."order_status" AS ENUM (
     'pending',
@@ -55,9 +29,7 @@ CREATE TYPE "public"."order_status" AS ENUM (
     'cancelled'
 );
 
-
 ALTER TYPE "public"."order_status" OWNER TO "postgres";
-
 
 CREATE TYPE "public"."payment_status" AS ENUM (
     'pending',
@@ -66,9 +38,7 @@ CREATE TYPE "public"."payment_status" AS ENUM (
     'refunded'
 );
 
-
 ALTER TYPE "public"."payment_status" OWNER TO "postgres";
-
 
 CREATE TYPE "public"."product_unit" AS ENUM (
     'un',
@@ -79,9 +49,7 @@ CREATE TYPE "public"."product_unit" AS ENUM (
     'pack'
 );
 
-
 ALTER TYPE "public"."product_unit" OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."apply_mercadopago_payment"("p_event_id" "text", "p_payment_id" "text", "p_order_id" "uuid", "p_status" "text", "p_amount" numeric, "p_currency" "text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -129,9 +97,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."apply_mercadopago_payment"("p_event_id" "text", "p_payment_id" "text", "p_order_id" "uuid", "p_status" "text", "p_amount" numeric, "p_currency" "text") OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."cancel_store_order"("p_order_id" "uuid", "p_reason" "text" DEFAULT 'Cancelado pela equipe'::"text") RETURNS "void"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -168,9 +134,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."cancel_store_order"("p_order_id" "uuid", "p_reason" "text") OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."close_cash_register"("p_register_id" "uuid", "p_closing_amount" numeric) RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -238,9 +202,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."close_cash_register"("p_register_id" "uuid", "p_closing_amount" numeric) OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."consume_checkout_rate_limit"("p_fingerprint" "text") RETURNS boolean
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -263,9 +225,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."consume_checkout_rate_limit"("p_fingerprint" "text") OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."create_store_order"("p_customer" "jsonb", "p_items" "jsonb", "p_fulfillment" "text", "p_payment_method" "text", "p_notes" "text" DEFAULT NULL::"text", "p_coupon_code" "text" DEFAULT NULL::"text") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -435,9 +395,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."create_store_order"("p_customer" "jsonb", "p_items" "jsonb", "p_fulfillment" "text", "p_payment_method" "text", "p_notes" "text", "p_coupon_code" "text") OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."current_app_role"() RETURNS "text"
     LANGUAGE "sql" STABLE SECURITY DEFINER
@@ -450,9 +408,7 @@ CREATE OR REPLACE FUNCTION "public"."current_app_role"() RETURNS "text"
     LIMIT 1;
 $$;
 
-
 ALTER FUNCTION "public"."current_app_role"() OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."finalize_pos_sale"("p_items" "jsonb", "p_payment_method" "text", "p_discount" numeric DEFAULT 0, "p_customer_name" "text" DEFAULT 'Consumidor final'::"text", "p_customer_phone" "text" DEFAULT ''::"text", "p_reference" "uuid" DEFAULT NULL::"uuid") RETURNS "jsonb"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -713,9 +669,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."finalize_pos_sale"("p_items" "jsonb", "p_payment_method" "text", "p_discount" numeric, "p_customer_name" "text", "p_customer_phone" "text", "p_reference" "uuid") OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."handle_new_user"() RETURNS "trigger"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -730,9 +684,7 @@ BEGIN
 END;
 $$;
 
-
 ALTER FUNCTION "public"."handle_new_user"() OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."is_staff"() RETURNS boolean
     LANGUAGE "sql" STABLE SECURITY DEFINER
@@ -746,9 +698,7 @@ CREATE OR REPLACE FUNCTION "public"."is_staff"() RETURNS boolean
     );
 $$;
 
-
 ALTER FUNCTION "public"."is_staff"() OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."manage_stock"("p_product_id" "uuid", "p_movement_type" "text", "p_quantity" numeric, "p_unit_cost" numeric DEFAULT NULL::numeric, "p_notes" "text" DEFAULT NULL::"text") RETURNS numeric
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -846,9 +796,7 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."manage_stock"("p_product_id" "uuid", "p_movement_type" "text", "p_quantity" numeric, "p_unit_cost" numeric, "p_notes" "text") OWNER TO "postgres";
-
 
 CREATE OR REPLACE FUNCTION "public"."open_cash_register"("p_opening_amount" numeric DEFAULT 0) RETURNS "uuid"
     LANGUAGE "plpgsql" SECURITY DEFINER
@@ -886,13 +834,11 @@ begin
 end;
 $$;
 
-
 ALTER FUNCTION "public"."open_cash_register"("p_opening_amount" numeric) OWNER TO "postgres";
 
 SET default_tablespace = '';
 
 SET default_table_access_method = "heap";
-
 
 CREATE TABLE IF NOT EXISTS "public"."addresses" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -910,9 +856,7 @@ CREATE TABLE IF NOT EXISTS "public"."addresses" (
     "created_at" timestamp with time zone DEFAULT "now"()
 );
 
-
 ALTER TABLE "public"."addresses" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."brands" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -920,9 +864,7 @@ CREATE TABLE IF NOT EXISTS "public"."brands" (
     "created_at" timestamp with time zone DEFAULT "now"()
 );
 
-
 ALTER TABLE "public"."brands" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."cash_registers" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -936,9 +878,7 @@ CREATE TABLE IF NOT EXISTS "public"."cash_registers" (
     CONSTRAINT "cash_registers_status_check" CHECK (("status" = ANY (ARRAY['open'::"text", 'closed'::"text"])))
 );
 
-
 ALTER TABLE "public"."cash_registers" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."cash_transactions" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -954,9 +894,7 @@ CREATE TABLE IF NOT EXISTS "public"."cash_transactions" (
     CONSTRAINT "cash_transactions_transaction_type_check" CHECK (("transaction_type" = ANY (ARRAY['sale'::"text", 'expense'::"text", 'withdrawal'::"text", 'deposit'::"text"])))
 );
 
-
 ALTER TABLE "public"."cash_transactions" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."categories" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -968,9 +906,7 @@ CREATE TABLE IF NOT EXISTS "public"."categories" (
     "created_at" timestamp with time zone DEFAULT "now"()
 );
 
-
 ALTER TABLE "public"."categories" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."checkout_rate_limits" (
     "fingerprint" "text" NOT NULL,
@@ -978,9 +914,7 @@ CREATE TABLE IF NOT EXISTS "public"."checkout_rate_limits" (
     "attempts" integer DEFAULT 0 NOT NULL
 );
 
-
 ALTER TABLE "public"."checkout_rate_limits" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."contact_messages" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -995,9 +929,7 @@ CREATE TABLE IF NOT EXISTS "public"."contact_messages" (
     CONSTRAINT "contact_messages_status_check" CHECK (("status" = ANY (ARRAY['new'::"text", 'read'::"text", 'replied'::"text", 'archived'::"text"])))
 );
 
-
 ALTER TABLE "public"."contact_messages" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."coupons" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1014,9 +946,7 @@ CREATE TABLE IF NOT EXISTS "public"."coupons" (
     CONSTRAINT "coupons_discount_value_check" CHECK (("discount_value" > (0)::numeric))
 );
 
-
 ALTER TABLE "public"."coupons" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."customers" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1027,9 +957,7 @@ CREATE TABLE IF NOT EXISTS "public"."customers" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
 );
 
-
 ALTER TABLE "public"."customers" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."expenses" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1043,9 +971,7 @@ CREATE TABLE IF NOT EXISTS "public"."expenses" (
     CONSTRAINT "expenses_amount_check" CHECK (("amount" > (0)::numeric))
 );
 
-
 ALTER TABLE "public"."expenses" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."inventory" (
     "product_id" "uuid" NOT NULL,
@@ -1054,9 +980,7 @@ CREATE TABLE IF NOT EXISTS "public"."inventory" (
     "updated_at" timestamp with time zone DEFAULT "now"()
 );
 
-
 ALTER TABLE "public"."inventory" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."order_items" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1072,9 +996,7 @@ CREATE TABLE IF NOT EXISTS "public"."order_items" (
     CONSTRAINT "order_items_unit_price_check" CHECK (("unit_price" >= (0)::numeric))
 );
 
-
 ALTER TABLE "public"."order_items" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."order_status_history" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1086,9 +1008,7 @@ CREATE TABLE IF NOT EXISTS "public"."order_status_history" (
     "created_at" timestamp with time zone DEFAULT "now"() NOT NULL
 );
 
-
 ALTER TABLE "public"."order_status_history" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."orders" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1116,9 +1036,7 @@ CREATE TABLE IF NOT EXISTS "public"."orders" (
     CONSTRAINT "orders_fulfillment_check" CHECK (("fulfillment" = ANY (ARRAY['delivery'::"text", 'pickup'::"text"])))
 );
 
-
 ALTER TABLE "public"."orders" OWNER TO "postgres";
-
 
 ALTER TABLE "public"."orders" ALTER COLUMN "order_number" ADD GENERATED ALWAYS AS IDENTITY (
     SEQUENCE NAME "public"."orders_order_number_seq"
@@ -1129,8 +1047,6 @@ ALTER TABLE "public"."orders" ALTER COLUMN "order_number" ADD GENERATED ALWAYS A
     CACHE 1
 );
 
-
-
 CREATE TABLE IF NOT EXISTS "public"."payment_webhook_events" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
     "provider" "text" NOT NULL,
@@ -1139,9 +1055,7 @@ CREATE TABLE IF NOT EXISTS "public"."payment_webhook_events" (
     "processed_at" timestamp with time zone DEFAULT "now"() NOT NULL
 );
 
-
 ALTER TABLE "public"."payment_webhook_events" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."payments" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1159,9 +1073,7 @@ CREATE TABLE IF NOT EXISTS "public"."payments" (
     CONSTRAINT "payments_method_check" CHECK (("method" = ANY (ARRAY['pix'::"text", 'cash'::"text", 'card'::"text", 'onsite_card'::"text", 'other'::"text"])))
 );
 
-
 ALTER TABLE "public"."payments" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."product_images" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1172,9 +1084,7 @@ CREATE TABLE IF NOT EXISTS "public"."product_images" (
     "created_at" timestamp with time zone DEFAULT "now"()
 );
 
-
 ALTER TABLE "public"."product_images" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."products" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1196,9 +1106,7 @@ CREATE TABLE IF NOT EXISTS "public"."products" (
     CONSTRAINT "products_price_check" CHECK (("price" >= (0)::numeric))
 );
 
-
 ALTER TABLE "public"."products" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."profiles" (
     "id" "uuid" NOT NULL,
@@ -1211,9 +1119,7 @@ CREATE TABLE IF NOT EXISTS "public"."profiles" (
     CONSTRAINT "profiles_role_check" CHECK (("role" = ANY (ARRAY['owner'::"text", 'admin'::"text", 'manager'::"text", 'customer'::"text"])))
 );
 
-
 ALTER TABLE "public"."profiles" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."stock_movements" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1227,9 +1133,7 @@ CREATE TABLE IF NOT EXISTS "public"."stock_movements" (
     CONSTRAINT "stock_movements_movement_type_check" CHECK (("movement_type" = ANY (ARRAY['in'::"text", 'out'::"text", 'adjustment'::"text", 'sale'::"text", 'return'::"text"])))
 );
 
-
 ALTER TABLE "public"."stock_movements" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."store_settings" (
     "id" boolean DEFAULT true NOT NULL,
@@ -1251,9 +1155,7 @@ CREATE TABLE IF NOT EXISTS "public"."store_settings" (
     CONSTRAINT "store_settings_id_check" CHECK (("id" = true))
 );
 
-
 ALTER TABLE "public"."store_settings" OWNER TO "postgres";
-
 
 CREATE TABLE IF NOT EXISTS "public"."suppliers" (
     "id" "uuid" DEFAULT "gen_random_uuid"() NOT NULL,
@@ -1266,402 +1168,234 @@ CREATE TABLE IF NOT EXISTS "public"."suppliers" (
     "created_at" timestamp with time zone DEFAULT "now"()
 );
 
-
 ALTER TABLE "public"."suppliers" OWNER TO "postgres";
-
 
 ALTER TABLE ONLY "public"."addresses"
     ADD CONSTRAINT "addresses_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."brands"
     ADD CONSTRAINT "brands_name_key" UNIQUE ("name");
-
-
 
 ALTER TABLE ONLY "public"."brands"
     ADD CONSTRAINT "brands_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."cash_registers"
     ADD CONSTRAINT "cash_registers_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."cash_transactions"
     ADD CONSTRAINT "cash_transactions_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."categories"
     ADD CONSTRAINT "categories_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."categories"
     ADD CONSTRAINT "categories_slug_key" UNIQUE ("slug");
 
-
-
 ALTER TABLE ONLY "public"."checkout_rate_limits"
     ADD CONSTRAINT "checkout_rate_limits_pkey" PRIMARY KEY ("fingerprint");
-
-
 
 ALTER TABLE ONLY "public"."contact_messages"
     ADD CONSTRAINT "contact_messages_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."coupons"
     ADD CONSTRAINT "coupons_code_key" UNIQUE ("code");
-
-
 
 ALTER TABLE ONLY "public"."coupons"
     ADD CONSTRAINT "coupons_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."customers"
     ADD CONSTRAINT "customers_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."customers"
     ADD CONSTRAINT "customers_profile_id_key" UNIQUE ("profile_id");
 
-
-
 ALTER TABLE ONLY "public"."expenses"
     ADD CONSTRAINT "expenses_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."inventory"
     ADD CONSTRAINT "inventory_pkey" PRIMARY KEY ("product_id");
 
-
-
 ALTER TABLE ONLY "public"."order_items"
     ADD CONSTRAINT "order_items_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."order_status_history"
     ADD CONSTRAINT "order_status_history_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."orders"
     ADD CONSTRAINT "orders_order_number_key" UNIQUE ("order_number");
-
-
 
 ALTER TABLE ONLY "public"."orders"
     ADD CONSTRAINT "orders_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."payment_webhook_events"
     ADD CONSTRAINT "payment_webhook_events_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."payment_webhook_events"
     ADD CONSTRAINT "payment_webhook_events_provider_event_id_key" UNIQUE ("provider", "event_id");
 
-
-
 ALTER TABLE ONLY "public"."payments"
     ADD CONSTRAINT "payments_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."product_images"
     ADD CONSTRAINT "product_images_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."products"
     ADD CONSTRAINT "products_barcode_key" UNIQUE ("barcode");
-
-
 
 ALTER TABLE ONLY "public"."products"
     ADD CONSTRAINT "products_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."products"
     ADD CONSTRAINT "products_sku_key" UNIQUE ("sku");
-
-
 
 ALTER TABLE ONLY "public"."products"
     ADD CONSTRAINT "products_slug_key" UNIQUE ("slug");
 
-
-
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."stock_movements"
     ADD CONSTRAINT "stock_movements_pkey" PRIMARY KEY ("id");
 
-
-
 ALTER TABLE ONLY "public"."store_settings"
     ADD CONSTRAINT "store_settings_pkey" PRIMARY KEY ("id");
-
-
 
 ALTER TABLE ONLY "public"."suppliers"
     ADD CONSTRAINT "suppliers_pkey" PRIMARY KEY ("id");
 
-
-
 CREATE INDEX "idx_addresses_customer" ON "public"."addresses" USING "btree" ("customer_id");
-
-
 
 CREATE INDEX "idx_cash_registers_status" ON "public"."cash_registers" USING "btree" ("status");
 
-
-
 CREATE INDEX "idx_cash_transactions_register" ON "public"."cash_transactions" USING "btree" ("cash_register_id");
-
-
 
 CREATE INDEX "idx_contact_messages_created" ON "public"."contact_messages" USING "btree" ("created_at" DESC);
 
-
-
 CREATE INDEX "idx_contact_messages_status" ON "public"."contact_messages" USING "btree" ("status");
-
-
 
 CREATE INDEX "idx_coupons_code" ON "public"."coupons" USING "btree" ("code");
 
-
-
 CREATE INDEX "idx_customers_profile" ON "public"."customers" USING "btree" ("profile_id");
-
-
 
 CREATE INDEX "idx_expenses_due_date" ON "public"."expenses" USING "btree" ("due_date");
 
-
-
 CREATE INDEX "idx_order_items_order" ON "public"."order_items" USING "btree" ("order_id");
-
-
 
 CREATE INDEX "idx_orders_created" ON "public"."orders" USING "btree" ("created_at" DESC);
 
-
-
 CREATE INDEX "idx_orders_customer" ON "public"."orders" USING "btree" ("customer_id");
-
-
 
 CREATE INDEX "idx_orders_status" ON "public"."orders" USING "btree" ("status");
 
-
-
 CREATE INDEX "idx_payments_order" ON "public"."payments" USING "btree" ("order_id");
-
-
 
 CREATE INDEX "idx_product_images_product" ON "public"."product_images" USING "btree" ("product_id");
 
-
-
 CREATE INDEX "idx_products_active" ON "public"."products" USING "btree" ("active");
-
-
 
 CREATE INDEX "idx_products_category" ON "public"."products" USING "btree" ("category_id");
 
-
-
 CREATE INDEX "idx_profiles_active" ON "public"."profiles" USING "btree" ("active");
-
-
 
 CREATE INDEX "idx_profiles_role" ON "public"."profiles" USING "btree" ("role");
 
-
-
 CREATE INDEX "idx_stock_movements_product" ON "public"."stock_movements" USING "btree" ("product_id");
-
-
 
 CREATE INDEX "idx_suppliers_active" ON "public"."suppliers" USING "btree" ("active");
 
-
-
 CREATE UNIQUE INDEX "orders_pos_reference_uidx" ON "public"."orders" USING "btree" ("pos_reference") WHERE ("pos_reference" IS NOT NULL);
-
-
 
 ALTER TABLE ONLY "public"."addresses"
     ADD CONSTRAINT "addresses_customer_id_fkey" FOREIGN KEY ("customer_id") REFERENCES "public"."customers"("id") ON DELETE CASCADE;
 
-
-
 ALTER TABLE ONLY "public"."cash_registers"
     ADD CONSTRAINT "cash_registers_closed_by_fkey" FOREIGN KEY ("closed_by") REFERENCES "public"."profiles"("id");
-
-
 
 ALTER TABLE ONLY "public"."cash_registers"
     ADD CONSTRAINT "cash_registers_opened_by_fkey" FOREIGN KEY ("opened_by") REFERENCES "public"."profiles"("id");
 
-
-
 ALTER TABLE ONLY "public"."cash_transactions"
     ADD CONSTRAINT "cash_transactions_cash_register_id_fkey" FOREIGN KEY ("cash_register_id") REFERENCES "public"."cash_registers"("id");
-
-
 
 ALTER TABLE ONLY "public"."cash_transactions"
     ADD CONSTRAINT "cash_transactions_created_by_fkey" FOREIGN KEY ("created_by") REFERENCES "public"."profiles"("id");
 
-
-
 ALTER TABLE ONLY "public"."cash_transactions"
     ADD CONSTRAINT "cash_transactions_order_id_fkey" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE SET NULL;
-
-
 
 ALTER TABLE ONLY "public"."customers"
     ADD CONSTRAINT "customers_profile_id_fkey" FOREIGN KEY ("profile_id") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
 
-
-
 ALTER TABLE ONLY "public"."expenses"
     ADD CONSTRAINT "expenses_created_by_fkey" FOREIGN KEY ("created_by") REFERENCES "public"."profiles"("id");
-
-
 
 ALTER TABLE ONLY "public"."inventory"
     ADD CONSTRAINT "inventory_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE CASCADE;
 
-
-
 ALTER TABLE ONLY "public"."order_items"
     ADD CONSTRAINT "order_items_order_id_fkey" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE CASCADE;
-
-
 
 ALTER TABLE ONLY "public"."order_items"
     ADD CONSTRAINT "order_items_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE SET NULL;
 
-
-
 ALTER TABLE ONLY "public"."order_status_history"
     ADD CONSTRAINT "order_status_history_changed_by_fkey" FOREIGN KEY ("changed_by") REFERENCES "public"."profiles"("id");
-
-
 
 ALTER TABLE ONLY "public"."order_status_history"
     ADD CONSTRAINT "order_status_history_order_id_fkey" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE CASCADE;
 
-
-
 ALTER TABLE ONLY "public"."orders"
     ADD CONSTRAINT "orders_customer_id_fkey" FOREIGN KEY ("customer_id") REFERENCES "public"."customers"("id") ON DELETE SET NULL;
-
-
 
 ALTER TABLE ONLY "public"."payments"
     ADD CONSTRAINT "payments_order_id_fkey" FOREIGN KEY ("order_id") REFERENCES "public"."orders"("id") ON DELETE CASCADE;
 
-
-
 ALTER TABLE ONLY "public"."product_images"
     ADD CONSTRAINT "product_images_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id") ON DELETE CASCADE;
-
-
 
 ALTER TABLE ONLY "public"."products"
     ADD CONSTRAINT "products_brand_id_fkey" FOREIGN KEY ("brand_id") REFERENCES "public"."brands"("id") ON DELETE SET NULL;
 
-
-
 ALTER TABLE ONLY "public"."products"
     ADD CONSTRAINT "products_category_id_fkey" FOREIGN KEY ("category_id") REFERENCES "public"."categories"("id") ON DELETE SET NULL;
-
-
 
 ALTER TABLE ONLY "public"."profiles"
     ADD CONSTRAINT "profiles_id_fkey" FOREIGN KEY ("id") REFERENCES "auth"."users"("id") ON DELETE CASCADE;
 
-
-
 ALTER TABLE ONLY "public"."stock_movements"
     ADD CONSTRAINT "stock_movements_created_by_fkey" FOREIGN KEY ("created_by") REFERENCES "public"."profiles"("id") ON DELETE SET NULL;
-
-
 
 ALTER TABLE ONLY "public"."stock_movements"
     ADD CONSTRAINT "stock_movements_product_id_fkey" FOREIGN KEY ("product_id") REFERENCES "public"."products"("id");
 
-
-
 ALTER TABLE ONLY "public"."store_settings"
     ADD CONSTRAINT "store_settings_updated_by_fkey" FOREIGN KEY ("updated_by") REFERENCES "public"."profiles"("id");
 
-
-
 CREATE POLICY "Public reads store settings" ON "public"."store_settings" FOR SELECT TO "authenticated", "anon" USING (true);
-
-
 
 CREATE POLICY "Staff inserts order status history" ON "public"."order_status_history" FOR INSERT WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "Staff manages store settings" ON "public"."store_settings" TO "authenticated" USING (("public"."current_app_role"() = ANY (ARRAY['owner'::"text", 'admin'::"text"]))) WITH CHECK (("public"."current_app_role"() = ANY (ARRAY['owner'::"text", 'admin'::"text"])));
-
-
 
 CREATE POLICY "Staff reads order status history" ON "public"."order_status_history" FOR SELECT USING ("public"."is_staff"());
 
-
-
 CREATE POLICY "Usuário pode consultar o próprio perfil" ON "public"."profiles" FOR SELECT TO "authenticated" USING (("auth"."uid"() = "id"));
-
-
 
 ALTER TABLE "public"."addresses" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."brands" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."cash_registers" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."cash_transactions" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."categories" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."checkout_rate_limits" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."contact_messages" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."coupons" ENABLE ROW LEVEL SECURITY;
-
 
 CREATE POLICY "customer_manage_own_addresses" ON "public"."addresses" TO "authenticated" USING ((EXISTS ( SELECT 1
    FROM "public"."customers" "c"
@@ -1669,600 +1403,248 @@ CREATE POLICY "customer_manage_own_addresses" ON "public"."addresses" TO "authen
    FROM "public"."customers" "c"
   WHERE (("c"."id" = "addresses"."customer_id") AND ("c"."profile_id" = ( SELECT "auth"."uid"() AS "uid"))))));
 
-
-
 CREATE POLICY "customer_read_own_order_items" ON "public"."order_items" FOR SELECT TO "authenticated" USING ((EXISTS ( SELECT 1
    FROM ("public"."orders" "o"
      JOIN "public"."customers" "c" ON (("c"."id" = "o"."customer_id")))
   WHERE (("o"."id" = "order_items"."order_id") AND ("c"."profile_id" = ( SELECT "auth"."uid"() AS "uid"))))));
 
-
-
 CREATE POLICY "customer_read_own_orders" ON "public"."orders" FOR SELECT TO "authenticated" USING ((EXISTS ( SELECT 1
    FROM "public"."customers" "c"
   WHERE (("c"."id" = "orders"."customer_id") AND ("c"."profile_id" = ( SELECT "auth"."uid"() AS "uid"))))));
-
-
 
 CREATE POLICY "customer_read_own_payments" ON "public"."payments" FOR SELECT TO "authenticated" USING ((EXISTS ( SELECT 1
    FROM ("public"."orders" "o"
      JOIN "public"."customers" "c" ON (("c"."id" = "o"."customer_id")))
   WHERE (("o"."id" = "payments"."order_id") AND ("c"."profile_id" = ( SELECT "auth"."uid"() AS "uid"))))));
 
-
-
 CREATE POLICY "customer_read_own_record" ON "public"."customers" FOR SELECT TO "authenticated" USING (("profile_id" = ( SELECT "auth"."uid"() AS "uid")));
-
-
 
 ALTER TABLE "public"."customers" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."expenses" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."inventory" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."order_items" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."order_status_history" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."orders" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."payment_webhook_events" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."payments" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."product_images" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."products" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."profiles" ENABLE ROW LEVEL SECURITY;
 
-
 CREATE POLICY "public_insert_contact_messages" ON "public"."contact_messages" FOR INSERT TO "authenticated", "anon" WITH CHECK (("status" = 'new'::"text"));
-
-
 
 CREATE POLICY "public_read_brands" ON "public"."brands" FOR SELECT TO "authenticated", "anon" USING (true);
 
-
-
 CREATE POLICY "public_read_categories" ON "public"."categories" FOR SELECT TO "authenticated", "anon" USING (("active" = true));
-
-
 
 CREATE POLICY "public_read_product_images" ON "public"."product_images" FOR SELECT TO "authenticated", "anon" USING ((EXISTS ( SELECT 1
    FROM "public"."products" "p"
   WHERE (("p"."id" = "product_images"."product_id") AND ("p"."active" = true)))));
 
-
-
 CREATE POLICY "public_read_products" ON "public"."products" FOR SELECT TO "authenticated", "anon" USING (("active" = true));
-
-
 
 CREATE POLICY "staff_insert_stock_movements" ON "public"."stock_movements" FOR INSERT TO "authenticated" WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_addresses" ON "public"."addresses" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_brands" ON "public"."brands" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_cash_registers" ON "public"."cash_registers" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_cash_transactions" ON "public"."cash_transactions" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_categories" ON "public"."categories" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_contact_messages" ON "public"."contact_messages" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_coupons" ON "public"."coupons" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_customers" ON "public"."customers" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_expenses" ON "public"."expenses" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_inventory" ON "public"."inventory" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_order_items" ON "public"."order_items" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_orders" ON "public"."orders" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_payments" ON "public"."payments" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_product_images" ON "public"."product_images" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_manage_products" ON "public"."products" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
-
-
 
 CREATE POLICY "staff_manage_suppliers" ON "public"."suppliers" TO "authenticated" USING ("public"."is_staff"()) WITH CHECK ("public"."is_staff"());
 
-
-
 CREATE POLICY "staff_read_stock_movements" ON "public"."stock_movements" FOR SELECT TO "authenticated" USING ("public"."is_staff"());
-
-
 
 ALTER TABLE "public"."stock_movements" ENABLE ROW LEVEL SECURITY;
 
-
 ALTER TABLE "public"."store_settings" ENABLE ROW LEVEL SECURITY;
-
 
 ALTER TABLE "public"."suppliers" ENABLE ROW LEVEL SECURITY;
 
-
-
-
 ALTER PUBLICATION "supabase_realtime" OWNER TO "postgres";
-
 
 GRANT USAGE ON SCHEMA "public" TO "postgres";
 GRANT USAGE ON SCHEMA "public" TO "anon";
 GRANT USAGE ON SCHEMA "public" TO "authenticated";
 GRANT USAGE ON SCHEMA "public" TO "service_role";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 REVOKE ALL ON FUNCTION "public"."apply_mercadopago_payment"("p_event_id" "text", "p_payment_id" "text", "p_order_id" "uuid", "p_status" "text", "p_amount" numeric, "p_currency" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."apply_mercadopago_payment"("p_event_id" "text", "p_payment_id" "text", "p_order_id" "uuid", "p_status" "text", "p_amount" numeric, "p_currency" "text") TO "service_role";
 
-
-
 REVOKE ALL ON FUNCTION "public"."cancel_store_order"("p_order_id" "uuid", "p_reason" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."cancel_store_order"("p_order_id" "uuid", "p_reason" "text") TO "service_role";
-
-
 
 REVOKE ALL ON FUNCTION "public"."close_cash_register"("p_register_id" "uuid", "p_closing_amount" numeric) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."close_cash_register"("p_register_id" "uuid", "p_closing_amount" numeric) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."close_cash_register"("p_register_id" "uuid", "p_closing_amount" numeric) TO "service_role";
 
-
-
 REVOKE ALL ON FUNCTION "public"."consume_checkout_rate_limit"("p_fingerprint" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."consume_checkout_rate_limit"("p_fingerprint" "text") TO "service_role";
 
-
-
 REVOKE ALL ON FUNCTION "public"."create_store_order"("p_customer" "jsonb", "p_items" "jsonb", "p_fulfillment" "text", "p_payment_method" "text", "p_notes" "text", "p_coupon_code" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."create_store_order"("p_customer" "jsonb", "p_items" "jsonb", "p_fulfillment" "text", "p_payment_method" "text", "p_notes" "text", "p_coupon_code" "text") TO "service_role";
-
-
 
 GRANT ALL ON FUNCTION "public"."current_app_role"() TO "anon";
 GRANT ALL ON FUNCTION "public"."current_app_role"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."current_app_role"() TO "service_role";
 
-
-
 REVOKE ALL ON FUNCTION "public"."finalize_pos_sale"("p_items" "jsonb", "p_payment_method" "text", "p_discount" numeric, "p_customer_name" "text", "p_customer_phone" "text", "p_reference" "uuid") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."finalize_pos_sale"("p_items" "jsonb", "p_payment_method" "text", "p_discount" numeric, "p_customer_name" "text", "p_customer_phone" "text", "p_reference" "uuid") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."finalize_pos_sale"("p_items" "jsonb", "p_payment_method" "text", "p_discount" numeric, "p_customer_name" "text", "p_customer_phone" "text", "p_reference" "uuid") TO "service_role";
-
-
 
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "anon";
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."handle_new_user"() TO "service_role";
 
-
-
 GRANT ALL ON FUNCTION "public"."is_staff"() TO "anon";
 GRANT ALL ON FUNCTION "public"."is_staff"() TO "authenticated";
 GRANT ALL ON FUNCTION "public"."is_staff"() TO "service_role";
-
-
 
 REVOKE ALL ON FUNCTION "public"."manage_stock"("p_product_id" "uuid", "p_movement_type" "text", "p_quantity" numeric, "p_unit_cost" numeric, "p_notes" "text") FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."manage_stock"("p_product_id" "uuid", "p_movement_type" "text", "p_quantity" numeric, "p_unit_cost" numeric, "p_notes" "text") TO "authenticated";
 GRANT ALL ON FUNCTION "public"."manage_stock"("p_product_id" "uuid", "p_movement_type" "text", "p_quantity" numeric, "p_unit_cost" numeric, "p_notes" "text") TO "service_role";
 
-
-
 REVOKE ALL ON FUNCTION "public"."open_cash_register"("p_opening_amount" numeric) FROM PUBLIC;
 GRANT ALL ON FUNCTION "public"."open_cash_register"("p_opening_amount" numeric) TO "authenticated";
 GRANT ALL ON FUNCTION "public"."open_cash_register"("p_opening_amount" numeric) TO "service_role";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 GRANT ALL ON TABLE "public"."addresses" TO "anon";
 GRANT ALL ON TABLE "public"."addresses" TO "authenticated";
 GRANT ALL ON TABLE "public"."addresses" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."brands" TO "anon";
 GRANT ALL ON TABLE "public"."brands" TO "authenticated";
 GRANT ALL ON TABLE "public"."brands" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."cash_registers" TO "anon";
 GRANT ALL ON TABLE "public"."cash_registers" TO "authenticated";
 GRANT ALL ON TABLE "public"."cash_registers" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."cash_transactions" TO "anon";
 GRANT ALL ON TABLE "public"."cash_transactions" TO "authenticated";
 GRANT ALL ON TABLE "public"."cash_transactions" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."categories" TO "anon";
 GRANT ALL ON TABLE "public"."categories" TO "authenticated";
 GRANT ALL ON TABLE "public"."categories" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."checkout_rate_limits" TO "anon";
 GRANT ALL ON TABLE "public"."checkout_rate_limits" TO "authenticated";
 GRANT ALL ON TABLE "public"."checkout_rate_limits" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."contact_messages" TO "anon";
 GRANT ALL ON TABLE "public"."contact_messages" TO "authenticated";
 GRANT ALL ON TABLE "public"."contact_messages" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."coupons" TO "anon";
 GRANT ALL ON TABLE "public"."coupons" TO "authenticated";
 GRANT ALL ON TABLE "public"."coupons" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."customers" TO "anon";
 GRANT ALL ON TABLE "public"."customers" TO "authenticated";
 GRANT ALL ON TABLE "public"."customers" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."expenses" TO "anon";
 GRANT ALL ON TABLE "public"."expenses" TO "authenticated";
 GRANT ALL ON TABLE "public"."expenses" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."inventory" TO "anon";
 GRANT ALL ON TABLE "public"."inventory" TO "authenticated";
 GRANT ALL ON TABLE "public"."inventory" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."order_items" TO "anon";
 GRANT ALL ON TABLE "public"."order_items" TO "authenticated";
 GRANT ALL ON TABLE "public"."order_items" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."order_status_history" TO "anon";
 GRANT ALL ON TABLE "public"."order_status_history" TO "authenticated";
 GRANT ALL ON TABLE "public"."order_status_history" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."orders" TO "anon";
 GRANT ALL ON TABLE "public"."orders" TO "authenticated";
 GRANT ALL ON TABLE "public"."orders" TO "service_role";
-
-
 
 GRANT ALL ON SEQUENCE "public"."orders_order_number_seq" TO "anon";
 GRANT ALL ON SEQUENCE "public"."orders_order_number_seq" TO "authenticated";
 GRANT ALL ON SEQUENCE "public"."orders_order_number_seq" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."payment_webhook_events" TO "anon";
 GRANT ALL ON TABLE "public"."payment_webhook_events" TO "authenticated";
 GRANT ALL ON TABLE "public"."payment_webhook_events" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."payments" TO "anon";
 GRANT ALL ON TABLE "public"."payments" TO "authenticated";
 GRANT ALL ON TABLE "public"."payments" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."product_images" TO "anon";
 GRANT ALL ON TABLE "public"."product_images" TO "authenticated";
 GRANT ALL ON TABLE "public"."product_images" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."products" TO "anon";
 GRANT ALL ON TABLE "public"."products" TO "authenticated";
 GRANT ALL ON TABLE "public"."products" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."profiles" TO "anon";
 GRANT ALL ON TABLE "public"."profiles" TO "authenticated";
 GRANT ALL ON TABLE "public"."profiles" TO "service_role";
-
-
 
 GRANT ALL ON TABLE "public"."stock_movements" TO "anon";
 GRANT ALL ON TABLE "public"."stock_movements" TO "authenticated";
 GRANT ALL ON TABLE "public"."stock_movements" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."store_settings" TO "anon";
 GRANT ALL ON TABLE "public"."store_settings" TO "authenticated";
 GRANT ALL ON TABLE "public"."store_settings" TO "service_role";
 
-
-
 GRANT ALL ON TABLE "public"."suppliers" TO "anon";
 GRANT ALL ON TABLE "public"."suppliers" TO "authenticated";
 GRANT ALL ON TABLE "public"."suppliers" TO "service_role";
-
-
-
-
-
-
-
-
 
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON SEQUENCES TO "postgres";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON SEQUENCES TO "anon";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON SEQUENCES TO "authenticated";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON SEQUENCES TO "service_role";
 
-
-
-
-
-
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON FUNCTIONS TO "postgres";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON FUNCTIONS TO "anon";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON FUNCTIONS TO "authenticated";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON FUNCTIONS TO "service_role";
 
-
-
-
-
-
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON TABLES TO "postgres";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON TABLES TO "anon";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON TABLES TO "authenticated";
 ALTER DEFAULT PRIVILEGES FOR ROLE "postgres" IN SCHEMA "public" GRANT ALL ON TABLES TO "service_role";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

@@ -24,10 +24,7 @@ const ERROR_TRANSLATIONS = [
     /user not found|user does not exist/gi,
     "Não encontramos uma conta com esses dados.",
   ],
-  [
-    /password.*required|email.*required/gi,
-    "Preencha seu e-mail e sua senha.",
-  ],
+  [/password.*required|email.*required/gi, "Preencha seu e-mail e sua senha."],
   [
     /user already registered|already registered/gi,
     "Já existe uma conta cadastrada com este e-mail.",
@@ -194,7 +191,6 @@ export function translateErrorMessage(
   }
   return message;
 }
-
 // Proteção adicional: traduz mensagens técnicas que algum módulo possa inserir
 // diretamente no DOM, sem alterar mensagens técnicas do console.
 if (typeof document !== "undefined") {
@@ -207,16 +203,25 @@ if (typeof document !== "undefined") {
       const value = String(node.nodeValue || "").trim();
       if (!value) continue;
       const translated = translateErrorMessage(value, value);
-      if (translated !== value) node.nodeValue = node.nodeValue.replace(value, translated);
+      if (translated !== value)
+        node.nodeValue = node.nodeValue.replace(value, translated);
     }
   };
   const startVisibleErrorTranslation = () => {
     translateVisibleErrors();
     const observer = new MutationObserver(() => translateVisibleErrors());
-    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+      characterData: true,
+    });
   };
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", startVisibleErrorTranslation, { once: true });
+    document.addEventListener(
+      "DOMContentLoaded",
+      startVisibleErrorTranslation,
+      { once: true },
+    );
   } else {
     startVisibleErrorTranslation();
   }
