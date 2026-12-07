@@ -59,46 +59,76 @@ const selectedOrderIds = new Set(),
           timeStyle: "short",
         }).format(new Date(v))
       : "—";
-function buildFullAddress(a = {}) {
-  if (typeof a === "string")
-    return [a, "Cândido Mota", "SP", "Brasil"].filter(Boolean).join(", ");
+function normalizeAddressParts(address) {
+  if (typeof address === "string") {
+    const raw = address.trim();
+    return {
+      streetLine: raw,
+      city: "Cândido Mota",
+      state: "São Paulo",
+      postalCode: "",
+      neighborhood: "",
+      country: "Brasil",
+    };
+  }
+  const a = address || {};
+  return {
+    streetLine: [a.street, a.number].filter(Boolean).join(", "),
+    city: a.city || "Cândido Mota",
+    state: a.state || "São Paulo",
+    postalCode: String(a.postal_code || "").trim(),
+    neighborhood: a.neighborhood || "",
+    country: "Brasil",
+  };
+}
+function buildFullAddress(address = {}) {
+  const a = normalizeAddressParts(address);
   return [
-    a.street,
-    a.number,
+    a.streetLine,
     a.complement,
     a.neighborhood,
     a.city,
     a.state,
-    a.postal_code,
-    "Brasil",
+    a.postalCode,
+    a.country,
   ]
     .filter(Boolean)
     .join(", ");
 }
+function buildGeocodeQueries(address) {
+  const a = normalizeAddressParts(address);
+  const cityState = [a.city, a.state, a.country].filter(Boolean).join(", ");
+  const streetCity = [a.streetLine, a.neighborhood, cityState]
+    .filter(Boolean)
+    .join(", ");
+  const streetWithoutNumber = a.streetLine.replace(/,\s*\d+\s*$/, "");
+  const streetOnly = [streetWithoutNumber, cityState]
+    .filter(Boolean)
+    .join(", ");
+  const postal = [a.postalCode, cityState].filter(Boolean).join(", ");
+  return [
+    buildFullAddress(address),
+    streetCity,
+    streetOnly,
+    postal,
+  ].filter((value, index, list) => value && list.indexOf(value) === index);
+}
 async function geocodeAddress(address) {
-  const key = String(address || "").trim().toLocaleLowerCase("pt-BR");
-  if (!key) return null;
+  const queries = buildGeocodeQueries(address);
+  if (!queries.length) return null;
+  const key = queries.join("|").toLocaleLowerCase("pt-BR");
   if (geocodeCache.has(key)) return geocodeCache.get(key);
 
   const request = (async () => {
-    const queries = [
-      String(address).trim(),
-      String(address)
-        .replace(/\b\d{5}-?\d{3}\b/g, "")
-        .replace(/\b(casa|fundos|apartamento|apto|bloco)\s*[^,]*/gi, "")
-        .replace(/\s*,\s*,/g, ",")
-        .trim(),
-    ].filter((value, index, list) => value && list.indexOf(value) === index);
-
-    // Primeiro tenta o Nominatim; se estiver indisponível ou não encontrar,
-    // usa Photon sem o parâmetro lang=pt (que pode gerar HTTP 400).
     for (const query of queries) {
+      // Nominatim: usa countrycodes (ISO 3166-1 alpha-2), nunca "country=Brasil".
       try {
         const url = new URL("https://nominatim.openstreetmap.org/search");
         url.search = new URLSearchParams({
           format: "jsonv2",
           limit: "1",
           countrycodes: "br",
+          addressdetails: "1",
           q: query,
         }).toString();
         const response = await fetch(url, {
@@ -107,37 +137,47 @@ async function geocodeAddress(address) {
         if (response.ok) {
           const results = await response.json();
           const point = results?.[0];
-          if (point && Number.isFinite(Number(point.lon)) && Number.isFinite(Number(point.lat))) {
+          if (
+            point &&
+            Number.isFinite(Number(point.lon)) &&
+            Number.isFinite(Number(point.lat))
+          ) {
+            console.info("Endereço localizado pelo Nominatim:", query);
             return `${point.lon},${point.lat}`;
           }
+        } else {
+          console.warn(`Nominatim HTTP ${response.status} para:`, query);
         }
       } catch (error) {
-        console.warn("Nominatim indisponível; tentando Photon:", error);
+        console.warn("Nominatim indisponível:", error);
       }
 
+      // Photon é fallback; sem parâmetro de idioma opcional para evitar HTTP 400.
       try {
         const url = new URL("https://photon.komoot.io/api/");
         url.search = new URLSearchParams({ q: query, limit: "1" }).toString();
         const response = await fetch(url, {
           headers: { Accept: "application/geo+json" },
         });
-        if (!response.ok) {
-          console.warn(`Photon respondeu HTTP ${response.status}`);
-          continue;
-        }
-        const data = await response.json();
-        const coordinates = data?.features?.[0]?.geometry?.coordinates;
-        if (
-          Array.isArray(coordinates) &&
-          Number.isFinite(Number(coordinates[0])) &&
-          Number.isFinite(Number(coordinates[1]))
-        ) {
-          return `${coordinates[0]},${coordinates[1]}`;
+        if (response.ok) {
+          const data = await response.json();
+          const coordinates = data?.features?.[0]?.geometry?.coordinates;
+          if (
+            Array.isArray(coordinates) &&
+            Number.isFinite(Number(coordinates[0])) &&
+            Number.isFinite(Number(coordinates[1]))
+          ) {
+            console.info("Endereço localizado pelo Photon:", query);
+            return `${coordinates[0]},${coordinates[1]}`;
+          }
+        } else {
+          console.warn(`Photon HTTP ${response.status} para:`, query);
         }
       } catch (error) {
-        console.warn("Erro ao localizar endereço no Photon:", error);
+        console.warn("Photon indisponível:", error);
       }
     }
+    console.warn("Nenhum serviço encontrou o endereço:", queries);
     return null;
   })();
 
@@ -157,28 +197,42 @@ async function calculateRouteDistance(from, to) {
   if (routeCache.has(key)) return routeCache.get(key);
   const request = (async () => {
     try {
-      const start = await geocodeAddress(from),
-        end = await geocodeAddress(to);
-      if (!start || !end) return null;
+      const [start, end] = await Promise.all([
+        geocodeAddress(from),
+        geocodeAddress(to),
+      ]);
+      if (!start || !end) {
+        console.warn("Rota não calculada: coordenadas ausentes.", {
+          lojaEncontrada: Boolean(start),
+          clienteEncontrado: Boolean(end),
+        });
+        return null;
+      }
       const response = await fetch(
         `https://router.project-osrm.org/route/v1/driving/${start};${end}?overview=false`,
         { headers: { Accept: "application/json" } },
       );
       if (!response.ok) throw new Error(`Roteamento: HTTP ${response.status}`);
-      const result = await response.json(),
-        meters = result.routes?.[0]?.distance;
-      return Number.isFinite(meters) ? meters : null;
+      const result = await response.json();
+      const meters = result.code === "Ok" ? result.routes?.[0]?.distance : null;
+      if (!Number.isFinite(meters)) {
+        console.warn("OSRM não encontrou uma rota:", result.code || result);
+        return null;
+      }
+      return meters;
     } catch (error) {
       console.warn("Erro ao calcular distância da rota:", error);
       return null;
     }
   })();
   routeCache.set(key, request);
-  return await request;
+  const result = await request;
+  if (result == null) routeCache.delete(key);
+  return result;
 }
 function formatRouteDistance(meters) {
   return meters == null
-    ? "Não foi possível calcular a rota"
+    ? "Não foi possível localizar os endereços ou calcular a rota"
     : meters < 1000
       ? `${Math.round(meters)} m`
       : `${(meters / 1000).toLocaleString("pt-BR", { maximumFractionDigits: 1 })} km`;
@@ -190,10 +244,10 @@ async function showOrderRouteDistance(order) {
     element.textContent = "Distância indisponível";
     return;
   }
-  element.textContent = "Calculando distância pela rota...";
+  element.textContent = "Localizando endereços e calculando rota...";
   const meters = await calculateRouteDistance(
     STORE_ADDRESS,
-    buildFullAddress(order.delivery_address),
+    order.delivery_address,
   );
   if (!element.isConnected) return;
   element.textContent = formatRouteDistance(meters);
