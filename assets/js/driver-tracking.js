@@ -447,51 +447,46 @@ $("#driver-password-toggle")?.addEventListener("click", () => {
 });
 
 $("#driver-forgot-password")?.addEventListener("click", () => {
-  message(
-    "#driver-auth-message",
-    "Para redefinir sua senha, entre em contato com o administrador da loja.",
-    "info",
-  );
+  $("#driver-login-form")?.classList.add("driver-hidden");
+  $("#driver-request-password-form")?.classList.remove("driver-hidden");
+  $("#driver-request-phone")?.focus();
+  message("#driver-auth-message", "Informe o telefone cadastrado para solicitar uma nova senha.");
 });
-$("#driver-recovery-form")?.addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const password = $("#driver-new-password").value;
-  if (password !== $("#driver-confirm-password").value) {
-    message("#driver-auth-message", "As senhas não coincidem.", "error");
-    return;
-  }
-  const { error } = await supabase.auth.updateUser({ password });
-  if (error) return message("#driver-auth-message", error.message, "error");
-  await supabase.auth.signOut();
-  $("#driver-recovery-form").classList.add("driver-hidden");
-  $("#driver-login-form").classList.remove("driver-hidden");
-  message("#driver-auth-message", "Senha atualizada. Entre com sua nova senha.", "success");
-});
+
 $("#driver-back-login")?.addEventListener("click", () => {
-  $("#driver-recovery-form").classList.add("driver-hidden");
-  $("#driver-login-form").classList.remove("driver-hidden");
+  $("#driver-request-password-form")?.classList.add("driver-hidden");
+  $("#driver-login-form")?.classList.remove("driver-hidden");
+  message("#driver-auth-message", "");
 });
-let passwordRecoveryMode = false;
-if (supabase) supabase.auth.onAuthStateChange((event) => {
-  if (event === "PASSWORD_RECOVERY") {
-    passwordRecoveryMode = true;
-    $("#driver-login-form").classList.add("driver-hidden");
-    $("#driver-recovery-form").classList.remove("driver-hidden");
-    message("#driver-auth-message", "Defina uma nova senha para sua conta.");
+
+$("#driver-request-password-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabase || !isSupabaseConfigured) {
+    return message("#driver-auth-message", "O sistema de recuperação não está disponível no momento.", "error");
   }
-});
-
-$("#driver-forgot-password")?.addEventListener("click", () => {
-  message(
-    "#driver-auth-message",
-    "Para redefinir sua senha, entre em contato com o administrador da loja.",
-    "info",
-  );
-});
-
-// Recuperação para contas com e-mail fictício: o administrador gera uma senha temporária.
-$("#driver-forgot-password")?.addEventListener("click", () => {
-  message("#driver-auth-message", "Para recuperar o acesso, solicite uma senha temporária ao administrador da loja.", "info");
+  const phone = $("#driver-request-phone").value.trim();
+  const button = $("#driver-request-password-submit");
+  const original = button.innerHTML;
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando…';
+  message("#driver-auth-message", "Enviando sua solicitação…");
+  try {
+    const { data, error } = await supabase.functions.invoke("request-delivery-password", {
+      body: { phone },
+    });
+    if (error || data?.error) {
+      throw new Error(data?.error || error?.message || "Não foi possível enviar a solicitação.");
+    }
+    $("#driver-request-password-form").reset();
+    $("#driver-request-password-form").classList.add("driver-hidden");
+    $("#driver-login-form").classList.remove("driver-hidden");
+    message("#driver-auth-message", "Se os dados corresponderem a uma conta ativa, sua solicitação foi registrada. O administrador foi avisado; aguarde o contato.", "success");
+  } catch (error) {
+    message("#driver-auth-message", error.message || "Não foi possível enviar a solicitação. Tente novamente.", "error");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
 });
 
 function requiresDeliveryPasswordChange(user) {

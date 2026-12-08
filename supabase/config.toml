@@ -34,3 +34,13 @@ verify_jwt = false
 
 [functions.verify-order-lookup-code]
 verify_jwt = false
+
+[functions.request-delivery-password]
+# Endpoint público para solicitar recuperação sem sessão; valida telefone e usa service role internamente.
+verify_jwt = false
+
+
+[functions.reset-delivery-password]
+# A função valida o Bearer token e a permissão de administrador internamente.
+# Desativar a validação do gateway permite que o preflight OPTIONS seja tratado.
+verify_jwt = false

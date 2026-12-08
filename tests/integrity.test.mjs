@@ -34,7 +34,7 @@ test('processador WhatsApp não expõe token no frontend',()=>{
 test('service worker não intercepta o painel administrativo',()=>{
   const sw=read('sw.js');
   assert.match(sw,/url\.pathname\.startsWith\('\/admin\/'\)/);
-  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v12'/);
+  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v13'/);
   assert.match(sw,/fetch\(request, \{ cache: 'no-store' \}\)/);
 });
 
@@ -200,4 +200,25 @@ test('área do cliente separa autenticação do painel após login e usa verde s
   assert.match(account,/document\.body\.classList\.remove\("customer-authenticated"\)/);
   assert.match(css,/customer-page\.customer-authenticated \.customer-auth-card/);
   assert.match(css,/--customer-green: #648E73/);
+});
+
+
+test('recuperação de senha dos entregadores está integrada e protegida',()=>{
+  const config=read('supabase/config.toml');
+  const requestFn=read('supabase/functions/request-delivery-password/index.ts');
+  const resetFn=read('supabase/functions/reset-delivery-password/index.ts');
+  const driver=read('assets/js/driver-tracking.js');
+  const admin=read('assets/js/drivers-admin.js');
+  const migration=read('supabase/migrations/0040_delivery_password_requests.sql');
+  assert.match(config,/\[functions\.request-delivery-password\][\s\S]*?verify_jwt = false/);
+  assert.match(config,/\[functions\.reset-delivery-password\][\s\S]*?verify_jwt = false/);
+  assert.match(requestFn,/delivery_password_requests/);
+  assert.match(requestFn,/api\.resend\.com\/emails/);
+  assert.match(resetFn,/admin\.auth\.getUser\(token\)/);
+  assert.match(resetFn,/delivery_password_change_required: true/);
+  assert.match(resetFn,/delivery_password_change_required: false/);
+  assert.match(driver,/request-delivery-password/);
+  assert.match(driver,/showForcedPasswordForm/);
+  assert.match(admin,/Autorizar e gerar senha/);
+  assert.match(migration,/delivery_password_requests/);
 });
