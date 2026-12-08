@@ -402,11 +402,45 @@ $("#driver-forgot-password")?.addEventListener("click", async () => {
     $("#driver-email").focus();
     return;
   }
+
   const button = $("#driver-forgot-password");
+  const originalText = button.textContent;
   button.disabled = true;
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
-  button.disabled = false;
-  message("#driver-auth-message", error ? error.message : "Enviamos um link de recuperação para seu e-mail. Confira também a caixa de spam.", error ? "error" : "success");
+
+  try {
+    // Retorna para a página real do painel do entregador após a recuperação.
+    const redirectTo = new URL("/entregador.html", window.location.origin).toString();
+    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+
+    if (error) {
+      console.error("[Mercado Jesi] Falha ao solicitar recuperação de senha:", error);
+      const status = Number(error.status || error.statusCode || 0);
+      message(
+        "#driver-auth-message",
+        status >= 500
+          ? "O Supabase não conseguiu enviar o e-mail de recuperação no momento. Verifique a configuração SMTP e os logs de Auth no painel do Supabase e tente novamente."
+          : (error.message || "Não foi possível solicitar a recuperação. Confira o e-mail e tente novamente."),
+        "error"
+      );
+      return;
+    }
+
+    message(
+      "#driver-auth-message",
+      "Se este e-mail estiver cadastrado, enviaremos um link de recuperação. Confira também a caixa de spam.",
+      "success"
+    );
+  } catch (error) {
+    console.error("[Mercado Jesi] Erro inesperado na recuperação de senha:", error);
+    message(
+      "#driver-auth-message",
+      "Não foi possível conectar ao serviço de recuperação. Verifique sua conexão e tente novamente.",
+      "error"
+    );
+  } finally {
+    button.disabled = false;
+    button.textContent = originalText;
+  }
 });
 $("#driver-recovery-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
