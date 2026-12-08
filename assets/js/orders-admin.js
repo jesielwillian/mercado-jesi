@@ -68,20 +68,35 @@ function normalizePostalCode(value = "") {
 function normalizeAddressParts(address) {
   if (typeof address === "string") {
     const raw = address.trim();
+    const parts = raw.split(",").map((part) => part.trim()).filter(Boolean);
+    const streetIndex = parts.findIndex((part) =>
+      /^(rua|r\\.?|avenida|av\\.?|travessa|tv\\.?|alameda|rodovia|estrada|praça|praca)\\s+/i.test(part)
+    );
+    const streetPart = streetIndex >= 0 ? parts[streetIndex] : (parts[0] || raw);
+    const numberPart = streetIndex >= 0 && /^\\d+[a-zA-Z]?$/.test(parts[streetIndex + 1] || "")
+      ? parts[streetIndex + 1] : "";
+    const postalMatch = raw.match(/\\b\\d{5}-?\\d{3}\\b/);
+    const neighborhood = parts.find((part) =>
+      /parque|jardim|vila|centro|bairro|residencial/i.test(part) &&
+      !/c[aâ]ndido\\s+mota/i.test(part)
+    ) || "";
+    const complement = parts.find((part) =>
+      /casa|fundos|apartamento|apto|bloco|sala/i.test(part)
+    ) || "";
     return {
-      streetLine: raw.split(",")[0]?.trim() || raw,
-      complement: "",
+      streetLine: [streetPart, numberPart].filter(Boolean).join(", "),
+      complement,
       city: "Cândido Mota",
       state: "São Paulo",
-      postalCode: "",
-      neighborhood: "",
+      postalCode: normalizePostalCode(postalMatch?.[0] || ""),
+      neighborhood,
       country: "Brasil",
     };
   }
   const a = address || {};
   return {
-    streetLine: [a.street, a.number].filter(Boolean).join(", "),
-    complement: a.complement || "",
+    streetLine: [a.street || a.street_name, a.number].filter(Boolean).join(", "),
+    complement: a.complement || a.address_complement || "",
     city: a.city || "Cândido Mota",
     state: a.state || "São Paulo",
     postalCode: normalizePostalCode(a.postal_code || a.postalCode || a.zip_code || a.cep || ""),
@@ -120,39 +135,47 @@ function normalizeStreetName(value = "") {
 function addressCandidateMatches(candidate, address) {
   const expected = normalizeAddressParts(address);
   const city = normalizeAddressText(expected.city);
-  const street = normalizeStreetName(expected.streetLine.replace(/,\s*\d+\s*$/, ""));
+  const street = normalizeStreetName(expected.streetLine.replace(/,\\s*\\d+\\s*$/, ""));
   const neighborhood = normalizeAddressText(expected.neighborhood);
-  const postalCode = String(expected.postalCode || "").replace(/\D/g, "");
-  const fields = candidate || {};
-
-  // Os provedores variam os nomes dos campos conforme o tipo de resultado.
-  const cityValues = [
+  const postalCode = String(expected.postalCode || "").replace(/\\D/g, "");
+  const fields = candidate?.address || candidate?.properties || candidate || {};
+  const displayName = normalizeAddressText(
+    [candidate?.display_name, candidate?.name, fields?.name, fields?.street].filter(Boolean).join(" ")
+  );
+  const values = (...items) => items.filter(Boolean).map(normalizeAddressText);
+  const cityValues = values(
     fields.city, fields.town, fields.village, fields.municipality,
     fields.county, fields.city_district, fields.district, fields.state_district,
-  ].filter(Boolean).map(normalizeAddressText);
-  const displayName = normalizeAddressText(candidate?.display_name || candidate?.name || "");
-  const cityMatches = cityValues.some((value) => value === city || value.includes(city) || city.includes(value)) ||
-    (displayName && displayName.includes(city));
+    fields.locality
+  );
+  const cityMatches =
+    cityValues.some((value) => value === city || value.includes(city) || city.includes(value)) ||
+    displayName.includes(city);
   if (!cityMatches) return false;
 
-  const roadValue = fields.road || fields.street || fields.pedestrian ||
-    fields.residential || fields.name || "";
-  const candidateRoad = normalizeStreetName(roadValue);
-  const roadMatches = Boolean(street && candidateRoad &&
-    (candidateRoad === street || candidateRoad.includes(street) || street.includes(candidateRoad)));
+  const roadValues = values(
+    fields.road, fields.street, fields.pedestrian, fields.residential,
+    fields.name, fields.street_name
+  ).map(normalizeStreetName);
+  const roadMatches = Boolean(street && roadValues.some((value) =>
+    value && (value === street || value.includes(street) || street.includes(value))
+  ));
   const displayStreetMatches = Boolean(street && displayName.includes(street));
   if (street && !roadMatches && !displayStreetMatches) return false;
 
   const candidateNeighborhood = normalizeAddressText(
-    fields.suburb || fields.neighbourhood || fields.neighborhood || fields.quarter || "",
+    fields.suburb || fields.neighbourhood || fields.neighborhood || fields.quarter || ""
   );
   if (neighborhood && candidateNeighborhood &&
       !candidateNeighborhood.includes(neighborhood) && !neighborhood.includes(candidateNeighborhood)) {
     return false;
   }
-
-  const candidatePostal = String(fields.postcode || fields.postalcode || "").replace(/\D/g, "");
+  const candidatePostal = String(fields.postcode || fields.postalcode || "").replace(/\\D/g, "");
   if (postalCode && candidatePostal && candidatePostal !== postalCode) return false;
+  const expectedState = normalizeAddressText(expected.state);
+  const candidateState = normalizeAddressText(fields.state || "");
+  if (candidateState && expectedState && !candidateState.includes(expectedState) &&
+      !expectedState.includes(candidateState) && candidateState !== "sp") return false;
   return true;
 }
 
@@ -191,7 +214,7 @@ async function geocodeAddress(address) {
         if (response.ok) {
           const results = await response.json();
           const point = results?.find((item) =>
-            addressCandidateMatches(item?.address, address)
+            addressCandidateMatches(item, address)
           );
           if (point && Number.isFinite(Number(point.lon)) && Number.isFinite(Number(point.lat))) {
             console.info("Endereço validado pelo Nominatim:", query);
@@ -206,12 +229,12 @@ async function geocodeAddress(address) {
 
       try {
         const url = new URL("https://photon.komoot.io/api/");
-        url.search = new URLSearchParams({ q: query, limit: "5" }).toString();
+        url.search = new URLSearchParams({ q: query, limit: "10", lang: "pt" }).toString();
         const response = await fetch(url, { headers: { Accept: "application/geo+json" } });
         if (response.ok) {
           const data = await response.json();
           const feature = data?.features?.find((item) =>
-            addressCandidateMatches(item?.properties, address)
+            addressCandidateMatches(item, address)
           );
           const coordinates = feature?.geometry?.coordinates;
           if (Array.isArray(coordinates) && Number.isFinite(Number(coordinates[0])) && Number.isFinite(Number(coordinates[1]))) {
@@ -225,7 +248,10 @@ async function geocodeAddress(address) {
         console.warn("Photon indisponível:", error);
       }
     }
-    console.warn("Nenhum resultado correspondeu à rua e cidade informadas:", queries);
+    console.warn("Nenhum resultado de geocodificação passou pela validação do endereço.", {
+      consultas: queries,
+      endereco: buildFullAddress(address),
+    });
     return null;
   })();
 
@@ -607,7 +633,22 @@ async function loadOrders() {
 }
 function formatAddress(a) {
   if (!a) return "Não informado";
-  if (typeof a === "string") return escapeHTML(a);
+  if (typeof a === "string") {
+    const parts = a.split(",").map((part) => part.trim()).filter(Boolean);
+    const streetIndex = parts.findIndex((part) =>
+      /^(rua|r\\.?|avenida|av\\.?|travessa|tv\\.?|alameda|rodovia|estrada|praça|praca)\\s+/i.test(part)
+    );
+    if (streetIndex < 0) return escapeHTML(a);
+    const street = parts[streetIndex];
+    const number = parts.slice(0, streetIndex).find((part) => /^\\d+[a-zA-Z]?$/.test(part)) ||
+      (/^\\d+[a-zA-Z]?$/.test(parts[streetIndex + 1] || "") ? parts[streetIndex + 1] : "");
+    const complement = parts.find((part) => /casa|fundos|apartamento|apto|bloco|sala/i.test(part)) || "";
+    const neighborhood = parts.find((part) => /parque|jardim|vila|centro|residencial/i.test(part)) || "";
+    const postal = normalizePostalCode((a.match(/\\b\\d{5}-?\\d{3}\\b/) || [])[0] || "");
+    const formatted = [ [street, number].filter(Boolean).join(", "), complement,
+      neighborhood, "Cândido Mota - SP", postal ].filter(Boolean).join(", ");
+    return escapeHTML(formatted);
+  }
   if (typeof a !== "object") return "Não informado";
 
   const street = String(a.street || a.street_name || "").trim();
