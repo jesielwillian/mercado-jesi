@@ -222,9 +222,9 @@ body.driver-page {
   color: var(--green);
   display: grid;
   font-size: 17px;
-  height: 42px;
+  height: 48px;
   place-items: center;
-  width: 42px;
+  width: 48px;
 }
 
 .driver-section-heading h2,
