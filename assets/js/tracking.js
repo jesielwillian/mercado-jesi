@@ -191,10 +191,29 @@ savedCodeList?.addEventListener("click", async (event) => {
           "Não foi possível atualizar a lista neste dispositivo.";
     }
   }
-  if (useButton && form) {
-    storageSet(ACTIVE_TRACKING_CODE_KEY, useButton.dataset.useSavedCode);
-    form.elements.tracking_code.value = useButton.dataset.useSavedCode;
-    form.requestSubmit();
+  if (useButton) {
+    const code = String(useButton.dataset.useSavedCode || "").trim();
+    const trackingInput = form?.elements?.tracking_code;
+
+    if (!form || !trackingInput || !code) {
+      if (savedCodeFeedback) {
+        savedCodeFeedback.textContent =
+          "Não foi possível abrir este pedido. Atualize a página e tente novamente.";
+      }
+      return;
+    }
+
+    storageSet(ACTIVE_TRACKING_CODE_KEY, code);
+    trackingInput.value = code;
+
+    // Dispara o mesmo fluxo do formulário sem depender da validação nativa
+    // que pode impedir requestSubmit em códigos antigos já salvos.
+    form.dispatchEvent(new Event("submit", {
+      bubbles: true,
+      cancelable: true,
+    }));
+
+    result?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 });
 const labels = {
