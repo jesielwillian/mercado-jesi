@@ -229,7 +229,7 @@ async function geocodeAddress(address) {
 
       try {
         const url = new URL("https://photon.komoot.io/api/");
-        url.search = new URLSearchParams({ q: query, limit: "10", lang: "pt" }).toString();
+        url.search = new URLSearchParams({ q: query, limit: "5" }).toString();
         const response = await fetch(url, { headers: { Accept: "application/geo+json" } });
         if (response.ok) {
           const data = await response.json();
@@ -242,7 +242,11 @@ async function geocodeAddress(address) {
             return `${coordinates[0]},${coordinates[1]}`;
           }
         } else {
-          console.warn(`Photon HTTP ${response.status} para:`, query);
+          const responseBody = await response.text().catch(() => "");
+          console.warn(`Photon HTTP ${response.status} para:`, query, {
+            resposta: responseBody.slice(0, 500),
+            url: url.toString(),
+          });
         }
       } catch (error) {
         console.warn("Photon indisponível:", error);
