@@ -335,6 +335,27 @@ async function geocodeAddress(value) {
     throw error;
   }
 }
+const STORE_ROUTE_COORDINATES = "-50.39234372582268,-22.750718532309993";
+async function routeDistanceFromStore(destinationAddress) {
+  if (!destinationAddress) return null;
+  try {
+    const destination = await geocodeAddress(destinationAddress);
+    if (!destination) return null;
+    const response = await fetch(
+      `https://router.project-osrm.org/route/v1/driving/${STORE_ROUTE_COORDINATES};${destination.coordinates}?overview=false&alternatives=false&steps=false`,
+      { headers: { Accept: "application/json" } },
+    );
+    if (!response.ok) throw new Error(`OSRM HTTP ${response.status}`);
+    const result = await response.json();
+    if (result.code !== "Ok" || !result.routes?.length) return null;
+    const meters = Number(result.routes[0].distance);
+    if (!Number.isFinite(meters) || meters < 0) return null;
+    return { meters, approximate: destination.approximate };
+  } catch (error) {
+    console.warn("Erro ao calcular rota da loja até o cliente:", error);
+    return null;
+  }
+}
 async function routeDistanceFromGps(location, destinationAddress) {
   if (!location || !destinationAddress) return null;
   const latitude = Number(location.latitude),
@@ -437,7 +458,7 @@ export async function mountDeliveryTrackingAdmin({
     notify("Supabase não está configurado.");
     return;
   }
-  content.innerHTML = `<section class="panel gps-admin-panel" style="padding:22px"><div class="panel-heading"><div><h2>Entregas e rastreamento</h2><p>Pedidos, produtos, distância por ruas da localização atual do entregador até o cliente e posições GPS.</p></div><button class="gps-refresh-button" id="gps-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar posições</button></div><p id="gps-message" role="status">Carregando entregas...</p><div class="table-wrap"><table class="orders-table"><thead><tr><th>Pedido</th><th>Produtos</th><th>Entregador</th><th>Status</th><th>Última atualização GPS</th><th>Distância até o cliente</th><th>Mapa do entregador</th></tr></thead><tbody id="gps-rows"></tbody></table></div><p style="color:var(--muted);font-size:.85rem;margin-top:14px">A distância é calculada pela rota de ruas entre a posição GPS atual do entregador e o endereço do cliente. O cálculo é atualizado a cada 15 segundos e depende de uma posição GPS recente com precisão de até ${MAX_GPS_ACCURACY} metros.</p></section>`;
+  content.innerHTML = `<section class="panel gps-admin-panel" style="padding:22px"><div class="panel-heading"><div><h2>Entregas e rastreamento</h2><p>Compare a rota da loja até o cliente com a distância da posição GPS atual do entregador.</p></div><button class="gps-refresh-button" id="gps-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar posições</button></div><p id="gps-message" role="status">Carregando entregas...</p><div class="table-wrap"><table class="orders-table"><thead><tr><th>Pedido</th><th>Produtos</th><th>Entregador</th><th>Status</th><th>Última atualização GPS</th><th>Distância loja → cliente</th><th>Distância entregador → cliente</th><th>Mapa do entregador</th></tr></thead><tbody id="gps-rows"></tbody></table></div><p style="color:var(--muted);font-size:.85rem;margin-top:14px">“Loja → cliente” usa o mesmo ponto de origem do cálculo exibido nos detalhes do pedido. “Entregador → cliente” usa a posição GPS atual do entregador e é atualizado a cada 15 segundos; depende de GPS recente com precisão de até ${MAX_GPS_ACCURACY} metros.</p></section>`;
   const msg = content.querySelector("#gps-message"),
     body = content.querySelector("#gps-rows"),
     refresh = content.querySelector("#gps-refresh");
@@ -561,7 +582,7 @@ export async function mountDeliveryTrackingAdmin({
               : latest
                 ? `<span style="color:var(--muted);font-size:.82rem">${Number(latest.accuracy_m) > MAX_GPS_ACCURACY ? "GPS impreciso" : "GPS desatualizado"}</span>`
                 : '<span style="color:var(--muted);font-size:.82rem">Aguardando GPS</span>';
-          return `<tr><td><strong>#${esc(order.order_number ?? "—")}</strong></td><td>${productsHTML}</td><td>${esc(order.assigned_courier || "Entregador")}</td><td>${esc(statusLabels[order.status] || order.status || "—")}</td><td>${esc(dateLabel)}</td><td data-distance-order="${esc(order.id)}">Calculando...</td><td>${mapHTML}</td></tr>`;
+          return `<tr><td><strong>#${esc(order.order_number ?? "—")}</strong></td><td>${productsHTML}</td><td>${esc(order.assigned_courier || "Entregador")}</td><td>${esc(statusLabels[order.status] || order.status || "—")}</td><td>${esc(dateLabel)}</td><td data-store-distance-order="${esc(order.id)}">Calculando...</td><td data-distance-order="${esc(order.id)}">Calculando...</td><td>${mapHTML}</td></tr>`;
         })
         .join("");
       for (const order of orders) {
@@ -570,9 +591,20 @@ export async function mountDeliveryTrackingAdmin({
           `[data-distance-order="${CSS.escape(String(order.id))}"]`,
         );
         if (!cell) continue;
+        const storeCell = body.querySelector(
+          `[data-store-distance-order="${CSS.escape(String(order.id))}"]`,
+        );
         if (!order.delivery_address) {
           cell.textContent = "Endereço do cliente não informado";
+          if (storeCell) storeCell.textContent = "Endereço não informado";
           continue;
+        }
+        const destinationAddress = addressText(order.delivery_address);
+        if (storeCell) {
+          storeCell.textContent = "Calculando rota da loja...";
+          const storeResult = await routeDistanceFromStore(destinationAddress);
+          if (!destroyed && storeCell.isConnected)
+            storeCell.textContent = formatDistance(storeResult);
         }
         const currentLocation = locationByOrder.get(order.id);
         if (!currentLocation) {
@@ -580,10 +612,7 @@ export async function mountDeliveryTrackingAdmin({
           continue;
         }
         cell.textContent = "Calculando rota a partir do GPS...";
-        const result = await routeDistanceFromGps(
-          currentLocation,
-          addressText(order.delivery_address),
-        );
+        const result = await routeDistanceFromGps(currentLocation, destinationAddress);
         if (!destroyed && cell.isConnected) {
           const distance = formatDistance(result);
           cell.textContent = result
@@ -599,7 +628,7 @@ export async function mountDeliveryTrackingAdmin({
         msg.textContent =
           "Não foi possível consultar as entregas. Verifique as permissões do Supabase.";
         body.innerHTML =
-          '<tr><td colspan="7" style="text-align:center;padding:20px">Erro ao carregar entregas.</td></tr>';
+          '<tr><td colspan="8" style="text-align:center;padding:20px">Erro ao carregar entregas.</td></tr>';
         notify("Erro ao carregar entregas e rastreamento.");
       }
     } finally {
