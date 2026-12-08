@@ -258,10 +258,6 @@ async function resolveAddressCoordinates(address) {
   return getKnownAddressCoordinates(address) || await geocodeAddress(address);
 }
 
-async function resolveAddressCoordinates(address) {
-  return getKnownAddressCoordinates(address) || await geocodeAddress(address);
-}
-
 async function calculateRouteDistance(from, to) {
   if (!from || !to) return null;
   const key = `${from}|${to}`;
