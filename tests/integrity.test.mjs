@@ -210,10 +210,11 @@ test('recuperação de senha dos entregadores está integrada e protegida',()=>{
   const driver=read('assets/js/driver-tracking.js');
   const admin=read('assets/js/drivers-admin.js');
   const migration=read('supabase/migrations/0040_delivery_password_requests.sql');
+  const historyMigration=read('supabase/migrations/0041_delivery_password_history.sql');
   assert.match(config,/\[functions\.request-delivery-password\][\s\S]*?verify_jwt = false/);
   assert.match(config,/\[functions\.reset-delivery-password\][\s\S]*?verify_jwt = false/);
   assert.match(requestFn,/delivery_password_requests/);
-  assert.match(requestFn,/api\.resend\.com\/emails/);
+  assert.doesNotMatch(requestFn,/api\.resend\.com\/emails/);
   assert.match(resetFn,/admin\.auth\.getUser\(token\)/);
   assert.match(resetFn,/delivery_password_change_required: true/);
   assert.match(resetFn,/delivery_password_change_required: false/);
@@ -221,4 +222,8 @@ test('recuperação de senha dos entregadores está integrada e protegida',()=>{
   assert.match(driver,/showForcedPasswordForm/);
   assert.match(admin,/Autorizar e gerar senha/);
   assert.match(migration,/delivery_password_requests/);
+  assert.match(historyMigration,/delivery_password_credentials/);
+  assert.match(resetFn,/action === "recover"/);
+  assert.match(admin,/data-recover-password/);
+  assert.match(admin,/Histórico de senhas temporárias/);
 });

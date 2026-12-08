@@ -81,6 +81,31 @@ Deno.serve(async (req) => {
       return json({ error: "Somente Proprietário ou Administrador ativo pode gerenciar o acesso dos entregadores." }, 403);
     }
 
+    if (action === "recover" || action === "mark_sent") {
+      const requestId = String(body?.request_id || "").trim();
+      if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId)) {
+        return json({ error: "Solicitação inválida." }, 400);
+      }
+      if (action === "recover") {
+        const { data: saved, error: savedError } = await admin
+          .from("delivery_password_credentials")
+          .select("temporary_password")
+          .eq("request_id", requestId)
+          .maybeSingle();
+        if (savedError || !saved?.temporary_password) {
+          return json({ error: "A senha temporária não está disponível para recuperação." }, 404);
+        }
+        return json({ ok: true, temporary_password: saved.temporary_password });
+      }
+      const { error: sentError } = await admin
+        .from("delivery_password_requests")
+        .update({ status: "completed", completed_at: new Date().toISOString() })
+        .eq("id", requestId)
+        .in("status", ["approved", "completed"]);
+      if (sentError) return json({ error: "Não foi possível registrar o envio da senha." }, 500);
+      return json({ ok: true, completed: true });
+    }
+
     const targetId = String(body?.user_id || "").trim();
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId)) {
       return json({ error: "Entregador inválido." }, 400);
@@ -132,6 +157,13 @@ Deno.serve(async (req) => {
     }
 
     if (requestId) {
+      const { error: credentialError } = await admin
+        .from("delivery_password_credentials")
+        .upsert({ request_id: requestId, delivery_id: targetId, temporary_password: temporaryPassword, generated_by: actorUser.id }, { onConflict: "request_id" });
+      if (credentialError) {
+        console.error("Falha ao guardar senha temporária para recuperação:", credentialError);
+        return json({ error: "A senha foi gerada, mas não foi possível guardá-la para consulta posterior. Não feche esta janela; tente novamente." }, 500);
+      }
       const { error: resolveError } = await admin
         .from("delivery_password_requests")
         .update({ status: "approved", resolved_at: new Date().toISOString(), resolved_by: actorUser.id })

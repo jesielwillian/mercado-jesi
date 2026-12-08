@@ -26,6 +26,11 @@ export async function mountDriversAdmin({ content } = {}) {
         <div class="table-wrap"><table class="orders-table"><thead><tr><th>ENTREGADOR</th><th>TELEFONE</th><th>SOLICITADO EM</th><th>AÇÃO</th></tr></thead><tbody id="drivers-request-rows"></tbody></table></div>
       </section>
       <section class="panel drivers-admin-panel" style="margin-top:20px">
+        <div class="panel-heading"><div><h3>Histórico de senhas temporárias</h3><p>As solicitações autorizadas continuam aqui. Você pode recuperar a senha mesmo depois de fechar a janela e marcar quando terminar de enviá-la.</p></div><button class="secondary-button" type="button" id="drivers-history-refresh"><i class="fa-solid fa-rotate"></i> Atualizar histórico</button></div>
+        <div id="drivers-history-feedback" class="drivers-admin-feedback" role="status" aria-live="polite">Carregando histórico…</div>
+        <div class="table-wrap"><table class="orders-table"><thead><tr><th>ENTREGADOR</th><th>SOLICITADO EM</th><th>SITUAÇÃO</th><th>AÇÃO</th></tr></thead><tbody id="drivers-history-rows"></tbody></table></div>
+      </section>
+      <section class="panel drivers-admin-panel" style="margin-top:20px">
         <div class="panel-heading"><div><h3>Equipe de entregas</h3><p>Perfis com função de entregador no Mercado Jesi.</p></div></div>
         <div id="drivers-feedback" class="drivers-admin-feedback" role="status" aria-live="polite">Carregando entregadores…</div>
         <div class="table-wrap"><table class="orders-table"><thead><tr><th>ENTREGADOR</th><th>TELEFONE</th><th>SITUAÇÃO</th><th>PAINEL</th></tr></thead><tbody id="drivers-rows"></tbody></table></div>
@@ -71,6 +76,30 @@ export async function mountDriversAdmin({ content } = {}) {
       </tr>`).join("") || '<tr><td colspan="4" class="drivers-admin-empty">Nenhuma solicitação pendente.</td></tr>';
   };
 
+  const loadHistory = async () => {
+    const feedback = $("#drivers-history-feedback");
+    const rows = $("#drivers-history-rows");
+    feedback.textContent = "Consultando histórico…";
+    rows.innerHTML = "";
+    const { data, error } = await supabase.from("delivery_password_requests")
+      .select("id,delivery_id,delivery_name,requested_at,status,resolved_at,completed_at")
+      .in("status", ["approved", "completed"])
+      .order("resolved_at", { ascending: false });
+    if (error) {
+      feedback.textContent = `Não foi possível carregar o histórico: ${translateErrorMessage(error.message)}`;
+      return;
+    }
+    const list = data || [];
+    feedback.textContent = list.length ? `${list.length} solicitação(ões) no histórico.` : "Nenhuma solicitação autorizada ainda.";
+    rows.innerHTML = list.map((item) => `
+      <tr>
+        <td><strong>${esc(item.delivery_name || "Entregador")}</strong></td>
+        <td>${esc(dateLabel(item.requested_at))}</td>
+        <td><span class="drivers-admin-status ${item.status === "completed" ? "active" : "inactive"}">${item.status === "completed" ? "Envio confirmado" : "Aguardando envio"}</span></td>
+        <td><button class="secondary-button" type="button" data-recover-password="${esc(item.id)}" data-driver-name="${esc(item.delivery_name || "Entregador")}"><i class="fa-solid fa-key"></i> Recuperar senha</button>${item.status !== "completed" ? ` <button class="drivers-admin-primary" type="button" data-mark-sent="${esc(item.id)}"><i class="fa-solid fa-check"></i> Marcar como enviada</button>` : ""}</td>
+      </tr>`).join("") || '<tr><td colspan="4" class="drivers-admin-empty">Nenhuma solicitação no histórico.</td></tr>';
+  };
+
   const loadDrivers = async () => {
     const feedback = $("#drivers-feedback");
     const rows = $("#drivers-rows");
@@ -96,8 +125,9 @@ export async function mountDriversAdmin({ content } = {}) {
       </tr>`).join("") || '<tr><td colspan="4" class="drivers-admin-empty">Nenhum perfil de entregador encontrado.</td></tr>';
   };
 
-  const refresh = async () => { await Promise.all([loadRequests(), loadDrivers()]); };
+  const refresh = async () => { await Promise.all([loadRequests(), loadHistory(), loadDrivers()]); };
   $("#drivers-refresh").addEventListener("click", refresh);
+  $("#drivers-history-refresh").addEventListener("click", loadHistory);
   requestRows.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-approve-request]");
     if (!button || button.disabled) return;
@@ -111,6 +141,7 @@ export async function mountDriversAdmin({ content } = {}) {
       if (error || data?.error || !data?.temporary_password) throw new Error(data?.error || error?.message || "Não foi possível gerar a senha temporária.");
       $("#driver-temp-password").value = data.temporary_password;
       $("#driver-password-title").textContent = `Senha de ${button.dataset.driverName}`;
+      $("#driver-password-description").textContent = "A senha temporária foi salva no histórico. Você poderá recuperá-la mesmo se fechar esta janela.";
       dialog.hidden = false;
       dialog.style.display = "flex";
       await refresh();
@@ -120,6 +151,42 @@ export async function mountDriversAdmin({ content } = {}) {
       button.innerHTML = original;
     }
   });
+  $("#drivers-history-rows").addEventListener("click", async (event) => {
+    const recover = event.target.closest("[data-recover-password]");
+    const markSent = event.target.closest("[data-mark-sent]");
+    if (recover && !recover.disabled) {
+      recover.disabled = true;
+      try {
+        const { data, error } = await supabase.functions.invoke("reset-delivery-password", {
+          body: { action: "recover", request_id: recover.dataset.recoverPassword },
+        });
+        if (error || data?.error || !data?.temporary_password) throw new Error(data?.error || error?.message || "Não foi possível recuperar a senha.");
+        $("#driver-temp-password").value = data.temporary_password;
+        $("#driver-password-title").textContent = `Senha de ${recover.dataset.driverName}`;
+        $("#driver-password-description").textContent = "Esta é a senha temporária salva para esta solicitação. Copie e envie ao entregador.";
+        dialog.hidden = false;
+        dialog.style.display = "flex";
+      } catch (err) {
+        $("#drivers-history-feedback").textContent = err.message || "Não foi possível recuperar a senha.";
+      } finally { recover.disabled = false; }
+      return;
+    }
+    if (markSent && !markSent.disabled) {
+      if (!window.confirm("Confirma que você já enviou a senha temporária ao entregador?")) return;
+      markSent.disabled = true;
+      try {
+        const { data, error } = await supabase.functions.invoke("reset-delivery-password", {
+          body: { action: "mark_sent", request_id: markSent.dataset.markSent },
+        });
+        if (error || data?.error) throw new Error(data?.error || error?.message || "Não foi possível atualizar a solicitação.");
+        await loadHistory();
+      } catch (err) {
+        $("#drivers-history-feedback").textContent = err.message || "Não foi possível atualizar a solicitação.";
+        markSent.disabled = false;
+      }
+    }
+  });
+
   const closeDialog = () => { dialog.hidden = true; dialog.style.display = "none"; $("#driver-temp-password").value = ""; };
   $("#driver-password-close").addEventListener("click", closeDialog);
   dialog.addEventListener("click", (event) => { if (event.target === dialog) closeDialog(); });
