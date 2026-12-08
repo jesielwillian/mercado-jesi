@@ -126,7 +126,6 @@ function showTrackingReceipt({
   state = "success",
   checkout_url = "",
 }) {
-  if (!order_number) return;
   document.querySelector("#order-tracking-receipt")?.remove();
   const overlay = document.createElement("div");
   overlay.id = "order-tracking-receipt";
@@ -149,6 +148,9 @@ function showTrackingReceipt({
       ? `<a class="receipt-btn receipt-payment" href="${escapeHtml(checkout_url)}"><i class="fa-solid fa-credit-card"></i> Continuar pagamento</a>`
       : "",
     icon = state === "failure" ? "fa-circle-exclamation" : "fa-check";
+  const orderNumberMarkup = order_number
+    ? `<div class="receipt-order"><span>Número do pedido</span><strong>#${escapeHtml(order_number)}</strong></div>`
+    : "";
   const trackingCodeMarkup = tracking_code
     ? `<div class="receipt-code"><div class="receipt-code-label"><i class="fa-solid fa-location-dot"></i> Código de rastreamento</div><strong id="receipt-tracking-code">${escapeHtml(tracking_code)}</strong><button class="receipt-copy" type="button" data-copy-tracking><i class="fa-regular fa-copy"></i><span>Copiar código</span></button></div><p class="receipt-hint"><i class="fa-solid fa-shield-halved"></i><span>Você pode copiar este código ou recuperar seus pedidos depois em Meus pedidos, confirmando o telefone usado na compra.</span></p>`
     : `<p class="receipt-hint"><i class="fa-solid fa-circle-info"></i><span>Seu pedido foi registrado. Você também pode acompanhar a compra em Meus pedidos usando o telefone informado no checkout.</span></p>`;
@@ -190,7 +192,7 @@ function showTrackingReceipt({
 @keyframes receiptEnter{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:420px){#order-tracking-receipt{padding:10px}#order-tracking-receipt .receipt-card{padding:17px;max-height:calc(100dvh - 20px)}}
 @media(prefers-reduced-motion:reduce){#order-tracking-receipt,#order-tracking-receipt *{animation:none!important;transition:none!important}}
-</style><section class="receipt-card"><button class="receipt-close" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button><div class="receipt-brand"><i class="fa-solid fa-basket-shopping"></i> MERCADO JESI</div><div class="receipt-success ${state === "failure" ? "warning" : ""}"><i class="fa-solid ${icon}"></i></div><h2 id="tracking-receipt-title">${escapeHtml(heading)}</h2><p class="receipt-description">${escapeHtml(description)}</p><div class="receipt-order"><span>Número do pedido</span><strong>#${escapeHtml(order_number)}</strong></div>${trackingCodeMarkup}<div class="receipt-actions">${paymentAction}<a class="receipt-btn receipt-primary" href="./rastreamento.html"><i class="fa-solid fa-map-location-dot"></i> Acompanhar pedido</a><button class="receipt-btn receipt-shopping" type="button" data-continue-shopping><i class="fa-solid fa-cart-plus"></i> Continuar comprando</button></div><p class="receipt-footer">MERCADO JESI · SUA COMPRA, NOSSA PRIORIDADE</p></section>`;
+</style><section class="receipt-card"><button class="receipt-close" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button><div class="receipt-brand"><i class="fa-solid fa-basket-shopping"></i> MERCADO JESI</div><div class="receipt-success ${state === "failure" ? "warning" : ""}"><i class="fa-solid ${icon}"></i></div><h2 id="tracking-receipt-title">${escapeHtml(heading)}</h2><p class="receipt-description">${escapeHtml(description)}</p>${orderNumberMarkup}${trackingCodeMarkup}<div class="receipt-actions">${paymentAction}<a class="receipt-btn receipt-primary" href="./rastreamento.html"><i class="fa-solid fa-map-location-dot"></i> Acompanhar pedido</a><button class="receipt-btn receipt-shopping" type="button" data-continue-shopping><i class="fa-solid fa-cart-plus"></i> Continuar comprando</button></div><p class="receipt-footer">MERCADO JESI · SUA COMPRA, NOSSA PRIORIDADE</p></section>`;
   document.body.appendChild(overlay);
   const close = () => overlay.remove();
   overlay.querySelector(".receipt-close").addEventListener("click", close);
@@ -831,11 +833,17 @@ function openCheckout() {
 function showCheckoutReturn() {
   const params = new URLSearchParams(location.search);
   const rawState = String(
-    params.get("checkout") || params.get("collection_status") || params.get("status") || "",
+    params.get("checkout") ||
+      params.get("collection_status") ||
+      params.get("payment_status") ||
+      params.get("status") ||
+      "",
   ).toLowerCase();
+
   const stateMap = {
     success: "success",
     approved: "success",
+    accredited: "success",
     authorized: "success",
     pending: "pending",
     in_process: "pending",
@@ -845,7 +853,19 @@ function showCheckoutReturn() {
     cancelled: "failure",
     canceled: "failure",
   };
-  const state = stateMap[rawState];
+
+  // O Mercado Pago pode retornar parâmetros diferentes conforme o meio de pagamento.
+  // Se houver identificador de pagamento, mas nenhum status explícito, nunca presumimos
+  // aprovação: mostramos uma confirmação de recebimento/consulta pendente.
+  const hasGatewayReturn = [
+    "payment_id",
+    "collection_id",
+    "merchant_order_id",
+    "external_reference",
+    "preference_id",
+  ].some((key) => params.has(key));
+
+  const state = stateMap[rawState] || (hasGatewayReturn ? "pending" : null);
   if (!state) return;
 
   if (state === "success") {
@@ -860,47 +880,54 @@ function showCheckoutReturn() {
     );
   } catch {}
 
-  const requestedOrder = params.get("order");
+  const requestedOrder =
+    params.get("order") ||
+    params.get("order_number") ||
+    params.get("external_reference") ||
+    "";
   let matchingTracking = tracking;
-  if (requestedOrder && tracking && String(tracking.order_number) !== String(requestedOrder)) {
+
+  if (
+    requestedOrder &&
+    tracking &&
+    String(tracking.order_number) !== String(requestedOrder)
+  ) {
     matchingTracking = null;
   }
+
   if (!matchingTracking) {
     try {
-      const activeCode = localStorage.getItem("mercado_jesi_active_tracking_code");
       const savedOrders = JSON.parse(
         localStorage.getItem("mercado_jesi_tracking_orders") || "[]",
       );
       if (Array.isArray(savedOrders)) {
         matchingTracking = requestedOrder
           ? savedOrders.find(
-              (item) => String(item?.order_number) === String(requestedOrder),
+              (item) =>
+                String(item?.order_number) === String(requestedOrder) ||
+                String(item?.order_id) === String(requestedOrder),
             ) || null
-          : savedOrders.find((item) => item?.tracking_code === activeCode) || null;
+          : null;
       }
     } catch {}
   }
 
-  const number = requestedOrder || matchingTracking?.order_number || "";
-  if (number) {
-    showTrackingReceipt({
-      ...(matchingTracking || {}),
-      order_number: number,
-      tracking_code: matchingTracking?.tracking_code || "",
-      state,
-      checkout_url: state === "success" ? "" : matchingTracking?.checkout_url || "",
-    });
-  } else {
-    const messages = {
-      success: "Compra realizada com sucesso! Seu pagamento foi aprovado.",
-      pending: "Pedido recebido! Seu pagamento está aguardando confirmação.",
-      failure: "O pagamento não foi concluído. Se precisar, entre em contato com o Mercado Jesi.",
-    };
-    notify(messages[state]);
-  }
+  const number =
+    matchingTracking?.order_number ||
+    (requestedOrder && /^\d+$/.test(requestedOrder) ? requestedOrder : "");
 
-  // Remove os parâmetros do gateway para impedir que a confirmação reapareça
-  // ao atualizar a página ou navegar pelo histórico.
+  // Sempre mostra a confirmação em modal, mesmo se o navegador não tiver
+  // preservado o localStorage ou se o gateway não devolver o número do pedido.
+  showTrackingReceipt({
+    ...(matchingTracking || {}),
+    order_number: number,
+    tracking_code: matchingTracking?.tracking_code || "",
+    state,
+    checkout_url:
+      state === "success" ? "" : matchingTracking?.checkout_url || "",
+  });
+
+  // Limpa os parâmetros somente depois de abrir a confirmação.
   history.replaceState({}, document.title, location.pathname + location.hash);
 }
 
