@@ -21,7 +21,7 @@ export async function mountDriversAdmin({ content } = {}) {
         <article><span class="drivers-stat-icon is-active"><i class="fa-solid fa-key"></i></span><div><small>Solicitações pendentes</small><strong id="drivers-pending">—</strong></div></article>
       </section>
       <section class="panel drivers-admin-panel">
-        <div class="panel-heading"><div><h3>Solicitações de nova senha</h3><p>Quando um entregador esquece a senha, a solicitação aparece aqui e também é enviada ao e-mail do administrador.</p></div><button class="secondary-button" type="button" id="drivers-refresh"><i class="fa-solid fa-rotate"></i> Atualizar</button></div>
+        <div class="panel-heading"><div><h3>Solicitações de nova senha</h3><p>As solicitações ficam registradas aqui no painel. Use Atualizar para consultar novos pedidos; não é necessário configurar e-mail.</p></div><button class="secondary-button" type="button" id="drivers-refresh"><i class="fa-solid fa-rotate"></i> Atualizar</button></div>
         <div id="drivers-requests-feedback" class="drivers-admin-feedback" role="status" aria-live="polite">Carregando solicitações…</div>
         <div class="table-wrap"><table class="orders-table"><thead><tr><th>ENTREGADOR</th><th>TELEFONE</th><th>SOLICITADO EM</th><th>AÇÃO</th></tr></thead><tbody id="drivers-request-rows"></tbody></table></div>
       </section>
