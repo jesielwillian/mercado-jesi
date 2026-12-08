@@ -4833,6 +4833,43 @@ body.dashboard-body .suppliers-admin .suppliers-actions>button.suppliers-danger:
   transform: translateY(-1px) !important;
 }
 
+/* Checkboxes compactos e consistentes em Configurações e Pedidos */
+.dashboard-body .ba-form input[type="checkbox"],
+.dashboard-body .orders-admin input.orders-select-order {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 12px !important;
+  height: 12px !important;
+  min-width: 12px !important;
+  min-height: 12px !important;
+  max-width: 12px !important;
+  max-height: 12px !important;
+  flex: 0 0 12px !important;
+  margin: 0 2px 0 0 !important;
+  padding: 0 !important;
+  border: 1px solid #a9c0b1 !important;
+  border-radius: 3px !important;
+  background-color: #fff !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+  background-size: 9px 9px !important;
+  box-shadow: 0 1px 3px rgba(35, 72, 52, .08) !important;
+  cursor: pointer !important;
+  transform: none !important;
+}
+
+.dashboard-body .ba-form input[type="checkbox"]:checked,
+.dashboard-body .orders-admin input.orders-select-order:checked {
+  border-color: #648e73 !important;
+  background-color: #648e73 !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.2 8.3 6.5 11.5 12.9 4.8' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+}
+
+.dashboard-body .ba-form label:has(input[type="checkbox"]) {
+  align-items: center;
+  gap: 7px;
+}
+
 /* PADRÃO GLOBAL DE CANTOS — MODAIS DO PAINEL ADMINISTRATIVO */
 
 .dashboard-body [role="dialog"],

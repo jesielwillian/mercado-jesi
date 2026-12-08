@@ -138,13 +138,13 @@ function showTrackingReceipt({
         ? "Pedido registrado"
         : state === "pending"
           ? "Pedido recebido!"
-          : "Compra recebida!",
+          : "Compra realizada com sucesso!",
     description =
       state === "failure"
         ? "O pagamento não foi concluído. Seu pedido continua registrado. Você pode tentar novamente ou entrar em contato com a loja."
         : state === "pending"
-          ? "Seu pedido foi registrado e aguarda a confirmação do pagamento. Guarde seu código para acompanhar tudo."
-          : "Seu pedido foi registrado com sucesso! Agora você pode acompanhar cada etapa da entrega.",
+          ? "Recebemos seu pedido! O pagamento ainda está em análise ou aguardando confirmação. Guarde seu código para acompanhar tudo."
+          : "Obrigado por comprar no Mercado Jesi! Seu pagamento foi aprovado e seu pedido já está confirmado. Você pode acompanhar cada etapa da entrega pelo nosso site.",
     paymentAction = checkout_url
       ? `<a class="receipt-btn receipt-payment" href="${escapeHtml(checkout_url)}"><i class="fa-solid fa-credit-card"></i> Continuar pagamento</a>`
       : "",
@@ -822,36 +822,79 @@ function openCheckout() {
   });
 }
 function showCheckoutReturn() {
-  const params = new URLSearchParams(location.search),
-    state = params.get("checkout"),
-    number = params.get("order");
+  const params = new URLSearchParams(location.search);
+  const rawState = String(
+    params.get("checkout") || params.get("collection_status") || params.get("status") || "",
+  ).toLowerCase();
+  const stateMap = {
+    success: "success",
+    approved: "success",
+    authorized: "success",
+    pending: "pending",
+    in_process: "pending",
+    in_mediation: "pending",
+    failure: "failure",
+    rejected: "failure",
+    cancelled: "failure",
+    canceled: "failure",
+  };
+  const state = stateMap[rawState];
   if (!state) return;
+
   if (state === "success") {
     cart = [];
     renderCart();
   }
+
   let tracking = null;
   try {
     tracking = JSON.parse(
       localStorage.getItem("mercado_jesi_tracking") || "null",
     );
   } catch {}
-  if (tracking && String(tracking.order_number) === String(number || "")) {
+
+  const requestedOrder = params.get("order");
+  let matchingTracking = tracking;
+  if (requestedOrder && tracking && String(tracking.order_number) !== String(requestedOrder)) {
+    matchingTracking = null;
+  }
+  if (!matchingTracking) {
+    try {
+      const activeCode = localStorage.getItem("mercado_jesi_active_tracking_code");
+      const savedOrders = JSON.parse(
+        localStorage.getItem("mercado_jesi_tracking_orders") || "[]",
+      );
+      if (Array.isArray(savedOrders)) {
+        matchingTracking = requestedOrder
+          ? savedOrders.find(
+              (item) => String(item?.order_number) === String(requestedOrder),
+            ) || null
+          : savedOrders.find((item) => item?.tracking_code === activeCode) || null;
+      }
+    } catch {}
+  }
+
+  if (matchingTracking?.tracking_code && matchingTracking?.order_number) {
     showTrackingReceipt({
-      ...tracking,
+      ...matchingTracking,
       state,
-      checkout_url: state === "success" ? "" : tracking.checkout_url || "",
+      checkout_url: state === "success" ? "" : matchingTracking.checkout_url || "",
     });
   } else {
+    const number = requestedOrder || matchingTracking?.order_number || "";
     const messages = {
-      success: `Pagamento recebido para o pedido #${number || ""}.`,
-      pending: `Pagamento pendente para o pedido #${number || ""}.`,
-      failure: `O pagamento do pedido #${number || ""} não foi concluído. Se necessário, fale com o mercado.`,
+      success: `Compra realizada com sucesso! Pagamento aprovado para o pedido #${number}.`,
+      pending: `Pedido #${number} recebido. O pagamento está aguardando confirmação.`,
+      failure: `O pagamento do pedido #${number} não foi concluído. Se necessário, fale com o mercado.`,
     };
-    notify(messages[state] || "Retorno do pagamento recebido.");
+    notify(messages[state]);
   }
+
+  // Remove os parâmetros do gateway para impedir que a confirmação reapareça
+  // ao atualizar a página ou navegar pelo histórico.
   history.replaceState({}, document.title, location.pathname + location.hash);
 }
+
 loadStoreSettings();
 loadProducts();
 renderCart();
