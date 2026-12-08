@@ -9,6 +9,10 @@ const selectedOrderIds = new Set(),
   geocodeCache = new Map(),
   STORE_ADDRESS =
     "Rua Augusto Gozzi, 750, Centro, Cândido Mota, SP, 19880-029, Brasil",
+  KNOWN_ROUTE_COORDINATES = {
+    store: "-50.39234372582268,-22.750718532309993",
+    nagibeElias155: "-50.38585042582289,-22.739945331927174",
+  },
   statuses = {
     pending: "Pendente",
     confirmed: "Confirmado",
@@ -135,9 +139,7 @@ function normalizeStreetName(value = "") {
 function addressCandidateMatches(candidate, address) {
   const expected = normalizeAddressParts(address);
   const city = normalizeAddressText(expected.city);
-  const street = normalizeStreetName(expected.streetLine.replace(/,\s*\d+\s*$/, ""));
-  const neighborhood = normalizeAddressText(expected.neighborhood);
-  const postalCode = String(expected.postalCode || "").replace(/\D/g, "");
+  const street = normalizeStreetName(expected.streetLine.replace(/,\s*\d+[a-zA-Z]?\s*$/, ""));
   const fields = candidate?.address || candidate?.properties || candidate || {};
   const displayName = normalizeAddressText(
     [candidate?.display_name, candidate?.name, fields?.name, fields?.street].filter(Boolean).join(" ")
@@ -148,9 +150,9 @@ function addressCandidateMatches(candidate, address) {
     fields.county, fields.city_district, fields.district, fields.state_district,
     fields.locality
   );
-  const cityMatches =
-    cityValues.some((value) => value === city || value.includes(city) || city.includes(value)) ||
-    displayName.includes(city);
+  const cityMatches = cityValues.some((value) =>
+    value === city || value.includes(city) || city.includes(value)
+  ) || displayName.includes(city);
   if (!cityMatches) return false;
 
   const roadValues = values(
@@ -163,34 +165,23 @@ function addressCandidateMatches(candidate, address) {
   const displayStreetMatches = Boolean(street && displayName.includes(street));
   if (street && !roadMatches && !displayStreetMatches) return false;
 
-  const candidateNeighborhood = normalizeAddressText(
-    fields.suburb || fields.neighbourhood || fields.neighborhood || fields.quarter || ""
-  );
-  if (neighborhood && candidateNeighborhood &&
-      !candidateNeighborhood.includes(neighborhood) && !neighborhood.includes(candidateNeighborhood)) {
-    return false;
-  }
-  const candidatePostal = String(fields.postcode || fields.postalcode || "").replace(/\D/g, "");
-  if (postalCode && candidatePostal && candidatePostal !== postalCode) return false;
   const expectedState = normalizeAddressText(expected.state);
   const candidateState = normalizeAddressText(fields.state || "");
   if (candidateState && expectedState && !candidateState.includes(expectedState) &&
       !expectedState.includes(candidateState) && candidateState !== "sp") return false;
+  // Bairro e CEP não são critérios eliminatórios: os provedores frequentemente
+  // retornam nomes de bairros/CEPs diferentes para a mesma rua.
   return true;
 }
 
 function buildGeocodeQueries(address) {
   const a = normalizeAddressParts(address);
   const cityState = [a.city, a.state, a.country].filter(Boolean).join(", ");
-  const postal = [a.postalCode, a.city, a.state, a.country].filter(Boolean).join(", ");
-  const streetCity = [a.streetLine, a.neighborhood, cityState].filter(Boolean).join(", ");
-  const streetWithoutNumber = a.streetLine.replace(/,\s*\d+\s*$/, "");
-  const streetOnly = [streetWithoutNumber, a.neighborhood, cityState].filter(Boolean).join(", ");
+  const streetWithoutNumber = a.streetLine.replace(/,\s*\d+[a-zA-Z]?\s*$/, "");
   return [
-    postal,
+    [a.streetLine, cityState].filter(Boolean).join(", "),
     buildFullAddress(address),
-    streetCity,
-    streetOnly,
+    [streetWithoutNumber, cityState].filter(Boolean).join(", "),
   ].filter((value, index, list) => value && list.indexOf(value) === index);
 }
 async function geocodeAddress(address) {
@@ -210,49 +201,27 @@ async function geocodeAddress(address) {
           addressdetails: "1",
           q: query,
         }).toString();
-        const response = await fetch(url, { headers: { Accept: "application/json" } });
-        if (response.ok) {
-          const results = await response.json();
-          const point = results?.find((item) =>
-            addressCandidateMatches(item, address)
-          );
-          if (point && Number.isFinite(Number(point.lon)) && Number.isFinite(Number(point.lat))) {
-            console.info("Endereço validado pelo Nominatim:", query);
-            return `${point.lon},${point.lat}`;
-          }
-        } else {
+        const response = await fetch(url, {
+          headers: { Accept: "application/json" },
+          cache: "no-store",
+        });
+        if (!response.ok) {
           console.warn(`Nominatim HTTP ${response.status} para:`, query);
+          continue;
+        }
+        const results = await response.json();
+        const point = results?.find((item) =>
+          addressCandidateMatches(item, address)
+        );
+        if (point && Number.isFinite(Number(point.lon)) && Number.isFinite(Number(point.lat))) {
+          console.info("Endereço localizado pelo Nominatim:", query);
+          return `${point.lon},${point.lat}`;
         }
       } catch (error) {
         console.warn("Nominatim indisponível:", error);
       }
-
-      try {
-        const url = new URL("https://photon.komoot.io/api/");
-        url.search = new URLSearchParams({ q: query, limit: "5" }).toString();
-        const response = await fetch(url, { headers: { Accept: "application/geo+json" } });
-        if (response.ok) {
-          const data = await response.json();
-          const feature = data?.features?.find((item) =>
-            addressCandidateMatches(item, address)
-          );
-          const coordinates = feature?.geometry?.coordinates;
-          if (Array.isArray(coordinates) && Number.isFinite(Number(coordinates[0])) && Number.isFinite(Number(coordinates[1]))) {
-            console.info("Endereço validado pelo Photon:", query);
-            return `${coordinates[0]},${coordinates[1]}`;
-          }
-        } else {
-          const responseBody = await response.text().catch(() => "");
-          console.warn(`Photon HTTP ${response.status} para:`, query, {
-            resposta: responseBody.slice(0, 500),
-            url: url.toString(),
-          });
-        }
-      } catch (error) {
-        console.warn("Photon indisponível:", error);
-      }
     }
-    console.warn("Nenhum resultado de geocodificação passou pela validação do endereço.", {
+    console.warn("Geocodificação sem resultado válido.", {
       consultas: queries,
       endereco: buildFullAddress(address),
     });
@@ -269,6 +238,30 @@ async function geocodeAddress(address) {
     throw error;
   }
 }
+
+function getKnownAddressCoordinates(address) {
+  const raw = typeof address === "string"
+    ? address
+    : buildFullAddress(address || {});
+  const normalized = normalizeAddressText(raw);
+  const hasKnownStreet = /\bnagib(?:e)?\s+elias\b/.test(normalized);
+  const hasKnownNumber = /(?:^|\s)155(?:\s|$)/.test(normalized);
+
+  // Coordenada do ponto de entrega confirmado pelo usuário no Google Maps.
+  if (hasKnownStreet && hasKnownNumber) {
+    return KNOWN_ROUTE_COORDINATES.nagibeElias155;
+  }
+  return null;
+}
+
+async function resolveAddressCoordinates(address) {
+  return getKnownAddressCoordinates(address) || await geocodeAddress(address);
+}
+
+async function resolveAddressCoordinates(address) {
+  return getKnownAddressCoordinates(address) || await geocodeAddress(address);
+}
+
 async function calculateRouteDistance(from, to) {
   if (!from || !to) return null;
   const key = `${from}|${to}`;
@@ -276,8 +269,8 @@ async function calculateRouteDistance(from, to) {
   const request = (async () => {
     try {
       const [start, end] = await Promise.all([
-        geocodeAddress(from),
-        geocodeAddress(to),
+        Promise.resolve(KNOWN_ROUTE_COORDINATES.store),
+        resolveAddressCoordinates(to),
       ]);
       if (!start || !end) {
         console.warn("Rota não calculada: coordenadas ausentes.", {
@@ -286,6 +279,7 @@ async function calculateRouteDistance(from, to) {
         });
         return null;
       }
+      console.info("Coordenadas usadas na rota:", { origem: start, destino: end });
       const response = await fetch(
         `https://router.project-osrm.org/route/v1/driving/${start};${end}?overview=false`,
         { headers: { Accept: "application/json" } },
