@@ -70,15 +70,15 @@ function normalizeAddressParts(address) {
     const raw = address.trim();
     const parts = raw.split(",").map((part) => part.trim()).filter(Boolean);
     const streetIndex = parts.findIndex((part) =>
-      /^(rua|r\\.?|avenida|av\\.?|travessa|tv\\.?|alameda|rodovia|estrada|praça|praca)\\s+/i.test(part)
+      /^(rua|r\.?|avenida|av\.?|travessa|tv\.?|alameda|rodovia|estrada|praça|praca)\s+/i.test(part)
     );
     const streetPart = streetIndex >= 0 ? parts[streetIndex] : (parts[0] || raw);
-    const numberPart = streetIndex >= 0 && /^\\d+[a-zA-Z]?$/.test(parts[streetIndex + 1] || "")
+    const numberPart = streetIndex >= 0 && /^\d+[a-zA-Z]?$/.test(parts[streetIndex + 1] || "")
       ? parts[streetIndex + 1] : "";
-    const postalMatch = raw.match(/\\b\\d{5}-?\\d{3}\\b/);
+    const postalMatch = raw.match(/\b\d{5}-?\d{3}\b/);
     const neighborhood = parts.find((part) =>
       /parque|jardim|vila|centro|bairro|residencial/i.test(part) &&
-      !/c[aâ]ndido\\s+mota/i.test(part)
+      !/c[aâ]ndido\s+mota/i.test(part)
     ) || "";
     const complement = parts.find((part) =>
       /casa|fundos|apartamento|apto|bloco|sala/i.test(part)
@@ -135,9 +135,9 @@ function normalizeStreetName(value = "") {
 function addressCandidateMatches(candidate, address) {
   const expected = normalizeAddressParts(address);
   const city = normalizeAddressText(expected.city);
-  const street = normalizeStreetName(expected.streetLine.replace(/,\\s*\\d+\\s*$/, ""));
+  const street = normalizeStreetName(expected.streetLine.replace(/,\s*\d+\s*$/, ""));
   const neighborhood = normalizeAddressText(expected.neighborhood);
-  const postalCode = String(expected.postalCode || "").replace(/\\D/g, "");
+  const postalCode = String(expected.postalCode || "").replace(/\D/g, "");
   const fields = candidate?.address || candidate?.properties || candidate || {};
   const displayName = normalizeAddressText(
     [candidate?.display_name, candidate?.name, fields?.name, fields?.street].filter(Boolean).join(" ")
@@ -170,7 +170,7 @@ function addressCandidateMatches(candidate, address) {
       !candidateNeighborhood.includes(neighborhood) && !neighborhood.includes(candidateNeighborhood)) {
     return false;
   }
-  const candidatePostal = String(fields.postcode || fields.postalcode || "").replace(/\\D/g, "");
+  const candidatePostal = String(fields.postcode || fields.postalcode || "").replace(/\D/g, "");
   if (postalCode && candidatePostal && candidatePostal !== postalCode) return false;
   const expectedState = normalizeAddressText(expected.state);
   const candidateState = normalizeAddressText(fields.state || "");
@@ -640,15 +640,15 @@ function formatAddress(a) {
   if (typeof a === "string") {
     const parts = a.split(",").map((part) => part.trim()).filter(Boolean);
     const streetIndex = parts.findIndex((part) =>
-      /^(rua|r\\.?|avenida|av\\.?|travessa|tv\\.?|alameda|rodovia|estrada|praça|praca)\\s+/i.test(part)
+      /^(rua|r\.?|avenida|av\.?|travessa|tv\.?|alameda|rodovia|estrada|praça|praca)\s+/i.test(part)
     );
     if (streetIndex < 0) return escapeHTML(a);
     const street = parts[streetIndex];
-    const number = parts.slice(0, streetIndex).find((part) => /^\\d+[a-zA-Z]?$/.test(part)) ||
-      (/^\\d+[a-zA-Z]?$/.test(parts[streetIndex + 1] || "") ? parts[streetIndex + 1] : "");
+    const number = parts.slice(0, streetIndex).find((part) => /^\d+[a-zA-Z]?$/.test(part)) ||
+      (/^\d+[a-zA-Z]?$/.test(parts[streetIndex + 1] || "") ? parts[streetIndex + 1] : "");
     const complement = parts.find((part) => /casa|fundos|apartamento|apto|bloco|sala/i.test(part)) || "";
     const neighborhood = parts.find((part) => /parque|jardim|vila|centro|residencial/i.test(part)) || "";
-    const postal = normalizePostalCode((a.match(/\\b\\d{5}-?\\d{3}\\b/) || [])[0] || "");
+    const postal = normalizePostalCode((a.match(/\b\d{5}-?\d{3}\b/) || [])[0] || "");
     const formatted = [ [street, number].filter(Boolean).join(", "), complement,
       neighborhood, "Cândido Mota - SP", postal ].filter(Boolean).join(", ");
     return escapeHTML(formatted);
