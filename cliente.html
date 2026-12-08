@@ -91,10 +91,11 @@
                          <input autocomplete="email" maxlength="254" name="email" placeholder="voce@email.com"
                               required="" type="email" />
                     </label>
-                    <label>
+                    <label class="customer-password-field">
                          Senha
                          <input autocomplete="current-password" minlength="8" name="password" placeholder="Sua senha"
                               required="" type="password" />
+                         <button class="customer-password-toggle" type="button" data-toggle-password aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                     </label>
                     <button class="customer-primary-button" type="submit">
                          <i class="fa-solid fa-right-to-bracket">
@@ -121,10 +122,11 @@
                          <input autocomplete="email" maxlength="254" name="email" placeholder="voce@email.com"
                               required="" type="email" />
                     </label>
-                    <label>
+                    <label class="customer-password-field">
                          Senha
                          <input autocomplete="new-password" minlength="8" name="password"
                               placeholder="Mínimo de 8 caracteres" required="" type="password" />
+                         <button class="customer-password-toggle" type="button" data-toggle-password aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                     </label>
                     <button class="customer-primary-button" type="submit">
                          <i class="fa-solid fa-user-plus">
@@ -138,15 +140,17 @@
                     </p>
                </form>
                <form class="customer-form" hidden="" id="customer-recovery-form">
-                    <label>
+                    <label class="customer-password-field">
                          Nova senha
                          <input autocomplete="new-password" minlength="8" name="password"
                               placeholder="Mínimo de 8 caracteres" required="" type="password" />
+                         <button class="customer-password-toggle" type="button" data-toggle-password aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                     </label>
-                    <label>
+                    <label class="customer-password-field">
                          Confirmar nova senha
                          <input autocomplete="new-password" minlength="8" name="password_confirm"
                               placeholder="Digite a senha novamente" required="" type="password" />
+                         <button class="customer-password-toggle" type="button" data-toggle-password aria-label="Mostrar senha" aria-pressed="false"><i class="fa-solid fa-eye" aria-hidden="true"></i></button>
                     </label>
                     <button class="customer-primary-button" type="submit">
                          <i class="fa-solid fa-lock">

@@ -9,6 +9,20 @@ const CART_STORAGE_KEY = "mercado-jesi:cart:v1";
 const authCard = $("#customer-auth-card");
 const dashboard = $("#customer-dashboard");
 const feedback = $("#customer-auth-feedback");
+
+// Alterna a visibilidade das senhas sem alterar o valor digitado.
+document.addEventListener("click", (event) => {
+  const toggle = event.target.closest("[data-toggle-password]");
+  if (!toggle) return;
+  const label = toggle.closest("label");
+  const input = label?.querySelector('input[type="password"], input[type="text"]');
+  if (!input) return;
+  const show = input.type === "password";
+  input.type = show ? "text" : "password";
+  toggle.setAttribute("aria-label", show ? "Ocultar senha" : "Mostrar senha");
+  toggle.setAttribute("aria-pressed", String(show));
+  toggle.innerHTML = `<i class="fa-solid fa-eye${show ? "-slash" : ""}" aria-hidden="true"></i>`;
+});
 let currentUser = null;
 let currentCustomer = null;
 let accountLoadPromise = null;

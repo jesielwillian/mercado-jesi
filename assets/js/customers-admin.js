@@ -1,6 +1,7 @@
 /* Mercado Jesi | customers-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
+import { formatBrazilPhone } from "./phone-mask.js";
 let content;
 let notify;
 let customers = [];
@@ -103,7 +104,7 @@ function renderRows() {
         <tr>
           <td><strong>${escapeHTML(customer.full_name)}</strong></td>
           <td>${escapeHTML(customer.email || "—")}</td>
-          <td>${escapeHTML(customer.phone || "—")}</td>
+          <td>${escapeHTML(formatBrazilPhone(customer.phone) || "—")}</td>
           <td>${formatDate(customer.created_at)}</td>
           <td>
             <div class="customers-actions">
@@ -142,7 +143,7 @@ function render() {
           </div>
           <div class="customers-field">
             <label for="customer-phone">Telefone</label>
-            <input id="customer-phone" name="phone" type="tel" maxlength="30" placeholder="(00) 00000-0000">
+            <input id="customer-phone" name="phone" type="tel" maxlength="15" inputmode="tel" autocomplete="tel" placeholder="(00) 00000-0000">
           </div>
           <div class="customers-form-actions">
             <button class="customers-btn customers-primary" type="submit">Salvar cliente</button>
@@ -191,7 +192,7 @@ function openForm(customer = null) {
   if (customer) {
     form.elements.full_name.value = customer.full_name || "";
     form.elements.email.value = customer.email || "";
-    form.elements.phone.value = customer.phone || "";
+    form.elements.phone.value = formatBrazilPhone(customer.phone || "");
   }
   panel.hidden = false;
   panel.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -227,7 +228,7 @@ async function showDetails(id) {
     <div class="customers-heading">
       <div>
         <h3>${escapeHTML(customer.full_name)}</h3>
-        <p>${escapeHTML(customer.email || "Sem e-mail")} · ${escapeHTML(customer.phone || "Sem telefone")}</p>
+        <p>${escapeHTML(customer.email || "Sem e-mail")} · ${escapeHTML(formatBrazilPhone(customer.phone) || "Sem telefone")}</p>
       </div>
       <button class="customers-btn customers-secondary" data-action="close-details">Fechar</button>
     </div>

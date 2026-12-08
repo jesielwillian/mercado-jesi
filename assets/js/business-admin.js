@@ -1,3 +1,4 @@
+import { formatBrazilPhone } from "./phone-mask.js";
 /* Mercado Jesi | business-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
@@ -860,6 +861,7 @@ export function mountUsersAdmin({ content, notify }) {
     const ownPhone = String(
       ownProfile?.phone || currentAuthUser?.phone || "",
     ).trim();
+    const formattedOwnPhone = formatBrazilPhone(ownPhone);
     const email = currentAuthUser?.email || "";
     root.innerHTML = `
       <div class="ba-head"><h2>Usuários e permissões</h2><span class="ba-muted">${records.length} perfis</span></div>
@@ -894,7 +896,7 @@ export function mountUsersAdmin({ content, notify }) {
           </div>
           <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px">
             <label class="ba-field"><span>Nome completo</span><input name="full_name" type="text" maxlength="120" autocomplete="name" placeholder="Digite seu nome" value="${esc(ownName)}" required></label>
-            <label class="ba-field"><span>Telefone</span><input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(00) 00000-0000" value="${esc(ownPhone)}"></label>
+            <label class="ba-field"><span>Telefone</span><input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="(00) 00000-0000" value="${esc(formattedOwnPhone)}"></label>
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:12px">
             <span class="ba-muted" style="font-size:12px">E-mail da conta: ${esc(email || "não disponível")}</span>
@@ -914,7 +916,7 @@ export function mountUsersAdmin({ content, notify }) {
                 (isSelf ? String(currentAuthUser?.phone || "").trim() : "");
               return `
           <tr>
-            <td>${esc(displayName)}</td><td>${esc(displayPhone || "Não informado")}</td>
+            <td>${esc(displayName)}</td><td>${esc(formatBrazilPhone(displayPhone) || "Não informado")}</td>
             <td>${esc({ owner: "Proprietário", admin: "Administrador", manager: "Gerente", employee: "Funcionário", operator: "Operador / Caixa", delivery: "Entregador", customer: "Cliente" }[u.role] || u.role || "Não definido")}${isSelf ? '<small class="ba-muted" style="display:block;margin-top:4px">Sua conta</small>' : ""}</td>
             <td><span class="ba-status ${u.active ? "" : "off"}">${u.active ? "Ativo" : "Inativo"}</span></td>
             <td>${date(u.created_at)}</td>
@@ -1054,7 +1056,7 @@ export function mountUsersAdmin({ content, notify }) {
       if (!panel || !form) return;
       form.elements.user_id.value = target.id;
       form.elements.full_name.value = target.full_name || "";
-      form.elements.phone.value = target.phone || "";
+      form.elements.phone.value = formatBrazilPhone(target.phone || "");
       form.elements.role.value = target.role || "employee";
       root.querySelector("[data-create-panel]").hidden = true;
       panel.hidden = false;
