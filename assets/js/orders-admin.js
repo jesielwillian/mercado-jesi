@@ -59,11 +59,18 @@ const selectedOrderIds = new Set(),
           timeStyle: "short",
         }).format(new Date(v))
       : "—";
+function normalizePostalCode(value = "") {
+  const digits = String(value).replace(/\D/g, "").slice(0, 8);
+  return digits.length === 8
+    ? `${digits.slice(0, 5)}-${digits.slice(5)}`
+    : String(value || "").trim();
+}
 function normalizeAddressParts(address) {
   if (typeof address === "string") {
     const raw = address.trim();
     return {
-      streetLine: raw,
+      streetLine: raw.split(",")[0]?.trim() || raw,
+      complement: "",
       city: "Cândido Mota",
       state: "São Paulo",
       postalCode: "",
@@ -74,9 +81,10 @@ function normalizeAddressParts(address) {
   const a = address || {};
   return {
     streetLine: [a.street, a.number].filter(Boolean).join(", "),
+    complement: a.complement || "",
     city: a.city || "Cândido Mota",
     state: a.state || "São Paulo",
-    postalCode: String(a.postal_code || "").trim(),
+    postalCode: normalizePostalCode(a.postal_code || ""),
     neighborhood: a.neighborhood || "",
     country: "Brasil",
   };
@@ -95,22 +103,48 @@ function buildFullAddress(address = {}) {
     .filter(Boolean)
     .join(", ");
 }
+function normalizeAddressText(value = "") {
+  return String(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLocaleLowerCase("pt-BR")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+function addressCandidateMatches(candidate, address) {
+  const expected = normalizeAddressParts(address);
+  const city = normalizeAddressText(expected.city);
+  const street = normalizeAddressText(expected.streetLine.replace(/,\s*\d+\s*$/, ""));
+  const neighborhood = normalizeAddressText(expected.neighborhood);
+  const fields = candidate || {};
+  const candidateCity = normalizeAddressText(
+    fields.city || fields.town || fields.village || fields.municipality || "",
+  );
+  const candidateRoad = normalizeAddressText(
+    fields.road || fields.street || fields.name || "",
+  );
+  const candidateNeighborhood = normalizeAddressText(
+    fields.suburb || fields.neighbourhood || fields.neighborhood || fields.district || "",
+  );
+
+  // Não aceita resultados de outra cidade ou de outra rua.
+  if (!candidateCity || !candidateCity.includes(city)) return false;
+  if (street && (!candidateRoad || !(candidateRoad.includes(street) || street.includes(candidateRoad)))) return false;
+  if (neighborhood && candidateNeighborhood && !candidateNeighborhood.includes(neighborhood) && !neighborhood.includes(candidateNeighborhood)) return false;
+  return true;
+}
 function buildGeocodeQueries(address) {
   const a = normalizeAddressParts(address);
   const cityState = [a.city, a.state, a.country].filter(Boolean).join(", ");
-  const streetCity = [a.streetLine, a.neighborhood, cityState]
-    .filter(Boolean)
-    .join(", ");
+  const postal = [a.postalCode, a.city, a.state, a.country].filter(Boolean).join(", ");
+  const streetCity = [a.streetLine, a.neighborhood, cityState].filter(Boolean).join(", ");
   const streetWithoutNumber = a.streetLine.replace(/,\s*\d+\s*$/, "");
-  const streetOnly = [streetWithoutNumber, cityState]
-    .filter(Boolean)
-    .join(", ");
-  const postal = [a.postalCode, cityState].filter(Boolean).join(", ");
+  const streetOnly = [streetWithoutNumber, a.neighborhood, cityState].filter(Boolean).join(", ");
   return [
+    postal,
     buildFullAddress(address),
     streetCity,
     streetOnly,
-    postal,
   ].filter((value, index, list) => value && list.indexOf(value) === index);
 }
 async function geocodeAddress(address) {
@@ -121,28 +155,23 @@ async function geocodeAddress(address) {
 
   const request = (async () => {
     for (const query of queries) {
-      // Nominatim: usa countrycodes (ISO 3166-1 alpha-2), nunca "country=Brasil".
       try {
         const url = new URL("https://nominatim.openstreetmap.org/search");
         url.search = new URLSearchParams({
           format: "jsonv2",
-          limit: "1",
+          limit: "5",
           countrycodes: "br",
           addressdetails: "1",
           q: query,
         }).toString();
-        const response = await fetch(url, {
-          headers: { Accept: "application/json" },
-        });
+        const response = await fetch(url, { headers: { Accept: "application/json" } });
         if (response.ok) {
           const results = await response.json();
-          const point = results?.[0];
-          if (
-            point &&
-            Number.isFinite(Number(point.lon)) &&
-            Number.isFinite(Number(point.lat))
-          ) {
-            console.info("Endereço localizado pelo Nominatim:", query);
+          const point = results?.find((item) =>
+            addressCandidateMatches(item?.address, address)
+          );
+          if (point && Number.isFinite(Number(point.lon)) && Number.isFinite(Number(point.lat))) {
+            console.info("Endereço validado pelo Nominatim:", query);
             return `${point.lon},${point.lat}`;
           }
         } else {
@@ -152,22 +181,18 @@ async function geocodeAddress(address) {
         console.warn("Nominatim indisponível:", error);
       }
 
-      // Photon é fallback; sem parâmetro de idioma opcional para evitar HTTP 400.
       try {
         const url = new URL("https://photon.komoot.io/api/");
-        url.search = new URLSearchParams({ q: query, limit: "1" }).toString();
-        const response = await fetch(url, {
-          headers: { Accept: "application/geo+json" },
-        });
+        url.search = new URLSearchParams({ q: query, limit: "5" }).toString();
+        const response = await fetch(url, { headers: { Accept: "application/geo+json" } });
         if (response.ok) {
           const data = await response.json();
-          const coordinates = data?.features?.[0]?.geometry?.coordinates;
-          if (
-            Array.isArray(coordinates) &&
-            Number.isFinite(Number(coordinates[0])) &&
-            Number.isFinite(Number(coordinates[1]))
-          ) {
-            console.info("Endereço localizado pelo Photon:", query);
+          const feature = data?.features?.find((item) =>
+            addressCandidateMatches(item?.properties, address)
+          );
+          const coordinates = feature?.geometry?.coordinates;
+          if (Array.isArray(coordinates) && Number.isFinite(Number(coordinates[0])) && Number.isFinite(Number(coordinates[1]))) {
+            console.info("Endereço validado pelo Photon:", query);
             return `${coordinates[0]},${coordinates[1]}`;
           }
         } else {
@@ -177,7 +202,7 @@ async function geocodeAddress(address) {
         console.warn("Photon indisponível:", error);
       }
     }
-    console.warn("Nenhum serviço encontrou o endereço:", queries);
+    console.warn("Nenhum resultado correspondeu à rua e cidade informadas:", queries);
     return null;
   })();
 
@@ -560,13 +585,18 @@ async function loadOrders() {
 function formatAddress(a) {
   if (!a) return "Não informado";
   if (typeof a === "string") return escapeHTML(a);
-  if (typeof a === "object")
-    return (
-      Object.values(a)
-        .filter((v) => v !== null && v !== "")
-        .map(escapeHTML)
-        .join(", ") || "Não informado"
-    );
+  if (typeof a === "object") {
+    const parts = [
+      a.city,
+      a.state,
+      a.number,
+      a.street,
+      a.complement,
+      normalizePostalCode(a.postal_code || ""),
+      a.neighborhood,
+    ].filter((value) => value !== null && value !== undefined && String(value).trim() !== "");
+    return parts.map(escapeHTML).join(", ") || "Não informado";
+  }
   return "Não informado";
 }
 function openDetails(id) {
