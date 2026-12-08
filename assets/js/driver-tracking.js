@@ -318,6 +318,50 @@ async function loadDeliveries({ showUpdated = false } = {}) {
   return true;
 }
 async function showSession(user) {
+  if (user?.user_metadata?.must_change_password === true) {
+    $("#driver-panel").classList.add("driver-hidden");
+    $("#driver-auth-card").classList.remove("driver-hidden");
+    $("#driver-login-form").classList.add("driver-hidden");
+    let form = $("#driver-temporary-password-form");
+    if (!form) {
+      form = document.createElement("form");
+      form.id = "driver-temporary-password-form";
+      form.className = "driver-form";
+      form.innerHTML = `
+        <div class="driver-section-heading"><div class="driver-heading-icon"><i class="fa-solid fa-shield-halved"></i></div><div><span class="driver-eyebrow">PRIMEIRO ACESSO</span><h2>Crie sua senha pessoal</h2><p>Por segurança, a senha temporária precisa ser substituída antes de acessar suas entregas.</p></div></div>
+        <label class="driver-field"><span>Nova senha</span><input id="driver-temporary-new" type="password" minlength="8" autocomplete="new-password" required placeholder="Mínimo de 8 caracteres"></label>
+        <label class="driver-field"><span>Confirme a nova senha</span><input id="driver-temporary-confirm" type="password" minlength="8" autocomplete="new-password" required placeholder="Digite novamente"></label>
+        <button class="driver-btn primary" type="submit"><i class="fa-solid fa-lock"></i> Salvar minha senha</button>`;
+      $("#driver-auth-message").before(form);
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const nextPassword = $("#driver-temporary-new").value;
+        if (nextPassword.length < 8) return message("#driver-auth-message", "A senha precisa ter pelo menos 8 caracteres.", "error");
+        if (nextPassword !== $("#driver-temporary-confirm").value) return message("#driver-auth-message", "As senhas não coincidem.", "error");
+        const submit = form.querySelector('button[type="submit"]');
+        submit.disabled = true;
+        try {
+          const { data: updated, error } = await supabase.auth.updateUser({ password: nextPassword, data: { ...(user.user_metadata || {}), must_change_password: false } });
+          if (error) throw error;
+          form.remove();
+          $("#driver-login-form").classList.remove("driver-hidden");
+          $("#driver-password").value = "";
+          message("#driver-auth-message", "Senha pessoal cadastrada com sucesso. Acessando suas entregas…", "success");
+          await showSession(updated.user || { ...user, user_metadata: { ...(user.user_metadata || {}), must_change_password: false } });
+        } catch (error) {
+          message("#driver-auth-message", error.message || "Não foi possível atualizar sua senha.", "error");
+        } finally {
+          submit.disabled = false;
+        }
+      });
+    }
+    form.classList.remove("driver-hidden");
+    message("#driver-auth-message", "Você está usando uma senha temporária. Crie sua senha pessoal para continuar.", "info");
+    return;
+  }
+  const pendingForm = $("#driver-temporary-password-form");
+  if (pendingForm) pendingForm.remove();
+  $("#driver-login-form").classList.remove("driver-hidden");
   $("#driver-auth-card").classList.add("driver-hidden");
   $("#driver-panel").classList.remove("driver-hidden");
   const { data: profile } = await supabase

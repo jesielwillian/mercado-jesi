@@ -15,7 +15,7 @@ function generateTemporaryPassword() {
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (req.method !== "POST") return json({ error: "Método não permitido." }, 405);
-
+}
   try {
     const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
     if (!token) return json({ error: "Faça login novamente para continuar." }, 401);
@@ -53,6 +53,11 @@ Deno.serve(async (req) => {
       return json({ error: "Somente Proprietário ou Administrador pode gerenciar o acesso dos entregadores." }, 403);
     }
 
+    const body = await req.json();
+    const targetId = String(body.user_id || "").trim();
+    const password = String(body.password || "");
+    const forcePasswordChange = body.force_password_change === true;
+
     const targetId = String(body.user_id || "").trim();
     if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetId)) {
       return json({ error: "Entregador inválido." }, 400);
@@ -68,12 +73,36 @@ Deno.serve(async (req) => {
     const { error: updateError } = await admin.auth.admin.updateUserById(targetId, {
       password: temporaryPassword,
       app_metadata: { ...targetAuth.user.app_metadata, delivery_password_change_required: true },
+    const { data: target, error: targetError } = await admin
+      .from("profiles")
+      .select("id,role,active")
+      .eq("id", targetId)
+      .maybeSingle();
+
+    if (targetError || !target || target.role !== "delivery") {
+      return json({ error: "Perfil de entregador não encontrado." }, 404);
+    }
+    if (!target.active) {
+      return json({ error: "Este entregador está inativo. Ative o cadastro antes de redefinir a senha." }, 409);
+    }
+
+    const { data: currentAuthUser, error: currentAuthError } = await admin.auth.admin.getUserById(targetId);
+    if (currentAuthError || !currentAuthUser?.user) {
+      return json({ error: "Não foi possível localizar a conta de autenticação do entregador." }, 404);
+    }
+
+    const { error: updateError } = await admin.auth.admin.updateUserById(targetId, {
+      password,
+      user_metadata: { ...(currentAuthUser.user.user_metadata || {}), must_change_password: forcePasswordChange },
     });
     if (updateError) {
       console.error("reset-delivery-password: temporary credential update failed", updateError);
       return json({ error: "O Supabase não conseguiu gerar o acesso temporário. Tente novamente." }, 400);
     }
+
     return json({ ok: true, user_id: targetId, temporary_password: temporaryPassword });
+
+    return json({ ok: true, user_id: targetId, must_change_password: forcePasswordChange });
   } catch (error) {
     console.error("reset-delivery-password", error);
     return json({ error: "Ocorreu um erro ao gerenciar o acesso. Tente novamente." }, 500);
