@@ -1183,7 +1183,7 @@ export function mountSettingsAdmin({ content, notify }) {
         ${field("CNPJ / documento", "document", s.document || "")}
         ${field("E-mail", "email", s.email || "", "email")}
         ${field("Telefone", "phone", s.phone || "")}
-        ${field("WhatsApp", "whatsapp", s.whatsapp || "")}
+        ${field("WhatsApp", "whatsapp", s.whatsapp || "", "tel", 'inputmode="numeric" autocomplete="tel" maxlength="15" data-whatsapp-mask="true"')}
         ${field("Endereço", "address", s.address || "")}
         <label class="wide">Horário de funcionamento<textarea name="opening_hours">${esc(s.opening_hours || "")}</textarea></label>
         ${field("Taxa de entrega (R$)", "delivery_fee", s.delivery_fee ?? 0, "text", 'inputmode="decimal" data-currency-mask="true" placeholder="0,00"')}
@@ -1192,6 +1192,26 @@ export function mountSettingsAdmin({ content, notify }) {
         <label><span><input type="checkbox" name="pickup_enabled" ${s.pickup_enabled === false ? "" : "checked"} style="width:auto;min-height:auto"> Retirada habilitada</span></label>
         <div class="ba-actions wide"><button class="ba-btn" type="submit">Salvar configurações</button></div>
       </form></section>`;
+    const whatsappInput = root.querySelector('[name="whatsapp"]');
+    const formatWhatsapp = (value) => {
+      const digits = String(value || "").replace(/\D/g, "").slice(0, 11);
+      if (!digits) return "";
+      if (digits.length <= 2) return `(${digits}`;
+      if (digits.length <= 7) return `(${digits.slice(0, 2)}) ${digits.slice(2)}`;
+      return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
+    };
+    whatsappInput.value = formatWhatsapp(whatsappInput.value);
+    whatsappInput.addEventListener("input", () => {
+      const position = whatsappInput.selectionStart;
+      const before = whatsappInput.value.slice(0, position).replace(/\D/g, "").length;
+      whatsappInput.value = formatWhatsapp(whatsappInput.value);
+      let next = 0, seen = 0;
+      while (next < whatsappInput.value.length && seen < before) {
+        if (/\d/.test(whatsappInput.value[next])) seen++;
+        next++;
+      }
+      whatsappInput.setSelectionRange(next, next);
+    });
     root
       .querySelector('[data-form="settings"]')
       .addEventListener("submit", async (e) => {

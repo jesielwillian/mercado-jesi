@@ -114,15 +114,23 @@
                                    </i>
                                    <input autocomplete="current-password" id="driver-password"
                                         placeholder="Digite sua senha" required="" type="password" />
+                                   <button aria-label="Mostrar senha" aria-pressed="false" class="driver-password-toggle"
+                                        id="driver-password-toggle" type="button"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
                               </div>
                          </label>
                          <div class="driver-form-action">
+                              <button class="driver-forgot-link" id="driver-forgot-password" type="button">Esqueceu a senha?</button>
                               <button class="driver-btn primary" id="driver-login" type="submit">
                                    <i class="fa-solid fa-right-to-bracket">
                                    </i>
                                    Entrar no painel
                               </button>
                          </div>
+                    </form>
+                    <form class="driver-form driver-recovery-form driver-hidden" id="driver-recovery-form">
+                         <label class="driver-field"><span>Nova senha</span><div class="driver-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input autocomplete="new-password" id="driver-new-password" minlength="8" required type="password" placeholder="Mínimo de 8 caracteres" /></div></label>
+                         <label class="driver-field"><span>Confirmar nova senha</span><div class="driver-input-wrap"><i class="fa-solid fa-lock" aria-hidden="true"></i><input autocomplete="new-password" id="driver-confirm-password" minlength="8" required type="password" placeholder="Repita a nova senha" /></div></label>
+                         <div class="driver-form-action"><button class="driver-btn primary" type="submit">Salvar nova senha</button><button class="driver-forgot-link" id="driver-back-login" type="button">Voltar ao login</button></div>
                     </form>
                     <p class="driver-message" hidden="" id="driver-auth-message" role="status">
                     </p>

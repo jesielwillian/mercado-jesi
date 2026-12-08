@@ -12,7 +12,7 @@ const isSupabaseConfigured =
           storageKey: "mercado-jesi-driver-auth",
           persistSession: true,
           autoRefreshToken: true,
-          detectSessionInUrl: false,
+          detectSessionInUrl: true,
         },
       })
     : null,
@@ -387,8 +387,56 @@ $("#driver-logout").addEventListener("click", async () => {
   $("#driver-password").value = "";
   message("#driver-auth-message", "Você saiu da sua conta.");
 });
+const passwordInput = $("#driver-password");
+$("#driver-password-toggle")?.addEventListener("click", () => {
+  const visible = passwordInput.type === "password";
+  passwordInput.type = visible ? "text" : "password";
+  $("#driver-password-toggle").setAttribute("aria-pressed", String(visible));
+  $("#driver-password-toggle").setAttribute("aria-label", visible ? "Ocultar senha" : "Mostrar senha");
+  $("#driver-password-toggle i").className = visible ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
+});
+$("#driver-forgot-password")?.addEventListener("click", async () => {
+  const email = $("#driver-email").value.trim();
+  if (!email) {
+    message("#driver-auth-message", "Informe seu e-mail para receber o link de recuperação.", "error");
+    $("#driver-email").focus();
+    return;
+  }
+  const button = $("#driver-forgot-password");
+  button.disabled = true;
+  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.href.split("#")[0] });
+  button.disabled = false;
+  message("#driver-auth-message", error ? error.message : "Enviamos um link de recuperação para seu e-mail. Confira também a caixa de spam.", error ? "error" : "success");
+});
+$("#driver-recovery-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = $("#driver-new-password").value;
+  if (password !== $("#driver-confirm-password").value) {
+    message("#driver-auth-message", "As senhas não coincidem.", "error");
+    return;
+  }
+  const { error } = await supabase.auth.updateUser({ password });
+  if (error) return message("#driver-auth-message", error.message, "error");
+  await supabase.auth.signOut();
+  $("#driver-recovery-form").classList.add("driver-hidden");
+  $("#driver-login-form").classList.remove("driver-hidden");
+  message("#driver-auth-message", "Senha atualizada. Entre com sua nova senha.", "success");
+});
+$("#driver-back-login")?.addEventListener("click", () => {
+  $("#driver-recovery-form").classList.add("driver-hidden");
+  $("#driver-login-form").classList.remove("driver-hidden");
+});
+let passwordRecoveryMode = false;
+if (supabase) supabase.auth.onAuthStateChange((event) => {
+  if (event === "PASSWORD_RECOVERY") {
+    passwordRecoveryMode = true;
+    $("#driver-login-form").classList.add("driver-hidden");
+    $("#driver-recovery-form").classList.remove("driver-hidden");
+    message("#driver-auth-message", "Defina uma nova senha para sua conta.");
+  }
+});
 if (supabase)
   supabase.auth.getSession().then(({ data }) => {
-    if (data.session?.user) showSession(data.session.user);
+    if (data.session?.user && !passwordRecoveryMode) showSession(data.session.user);
   });
 window.addEventListener("pagehide", stopBrowserWatch);

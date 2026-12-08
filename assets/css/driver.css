@@ -1129,3 +1129,33 @@ body.driver-page {
   color: #ae3737 !important;
   transform: translateY(-2px) !important;
 }
+
+.driver-password-toggle {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  color: #718078;
+  cursor: pointer;
+  display: inline-flex;
+  flex: 0 0 28px;
+  font-size: 14px;
+  justify-content: center;
+  padding: 5px;
+}
+
+.driver-password-toggle:hover,
+.driver-forgot-link:hover { color: var(--green-dark, #176b43); }
+
+.driver-forgot-link {
+  background: transparent;
+  border: 0;
+  color: #64756b;
+  cursor: pointer;
+  display: block;
+  font: 700 10px Nunito, sans-serif;
+  margin: 10px 0 0 auto;
+  padding: 4px 0;
+}
+
+.driver-recovery-form { margin-top: 16px; }
+.driver-hidden { display: none !important; }
