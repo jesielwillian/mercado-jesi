@@ -126,7 +126,7 @@ function showTrackingReceipt({
   state = "success",
   checkout_url = "",
 }) {
-  if (!order_number || !tracking_code) return;
+  if (!order_number) return;
   document.querySelector("#order-tracking-receipt")?.remove();
   const overlay = document.createElement("div");
   overlay.id = "order-tracking-receipt";
@@ -149,6 +149,9 @@ function showTrackingReceipt({
       ? `<a class="receipt-btn receipt-payment" href="${escapeHtml(checkout_url)}"><i class="fa-solid fa-credit-card"></i> Continuar pagamento</a>`
       : "",
     icon = state === "failure" ? "fa-circle-exclamation" : "fa-check";
+  const trackingCodeMarkup = tracking_code
+    ? `<div class="receipt-code"><div class="receipt-code-label"><i class="fa-solid fa-location-dot"></i> Código de rastreamento</div><strong id="receipt-tracking-code">${escapeHtml(tracking_code)}</strong><button class="receipt-copy" type="button" data-copy-tracking><i class="fa-regular fa-copy"></i><span>Copiar código</span></button></div><p class="receipt-hint"><i class="fa-solid fa-shield-halved"></i><span>Você pode copiar este código ou recuperar seus pedidos depois em Meus pedidos, confirmando o telefone usado na compra.</span></p>`
+    : `<p class="receipt-hint"><i class="fa-solid fa-circle-info"></i><span>Seu pedido foi registrado. Você também pode acompanhar a compra em Meus pedidos usando o telefone informado no checkout.</span></p>`;
   overlay.innerHTML = `<style>
 #order-tracking-receipt{position:fixed;inset:0;z-index:10050;display:grid;place-items:center;padding:14px;background:rgba(8,18,13,.65);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:receiptFade .2s ease}
 #order-tracking-receipt *{box-sizing:border-box}
@@ -187,7 +190,7 @@ function showTrackingReceipt({
 @keyframes receiptEnter{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:420px){#order-tracking-receipt{padding:10px}#order-tracking-receipt .receipt-card{padding:17px;max-height:calc(100dvh - 20px)}}
 @media(prefers-reduced-motion:reduce){#order-tracking-receipt,#order-tracking-receipt *{animation:none!important;transition:none!important}}
-</style><section class="receipt-card"><button class="receipt-close" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button><div class="receipt-brand"><i class="fa-solid fa-basket-shopping"></i> MERCADO JESI</div><div class="receipt-success ${state === "failure" ? "warning" : ""}"><i class="fa-solid ${icon}"></i></div><h2 id="tracking-receipt-title">${escapeHtml(heading)}</h2><p class="receipt-description">${escapeHtml(description)}</p><div class="receipt-order"><span>Número do pedido</span><strong>#${escapeHtml(order_number)}</strong></div><div class="receipt-code"><div class="receipt-code-label"><i class="fa-solid fa-location-dot"></i> Código de rastreamento</div><strong id="receipt-tracking-code">${escapeHtml(tracking_code)}</strong><button class="receipt-copy" type="button" data-copy-tracking><i class="fa-regular fa-copy"></i><span>Copiar código</span></button></div><p class="receipt-hint"><i class="fa-solid fa-shield-halved"></i><span>Você pode copiar este código ou recuperar seus pedidos depois em Meus pedidos, confirmando o telefone usado na compra.</span></p><div class="receipt-actions">${paymentAction}<a class="receipt-btn receipt-primary" href="./rastreamento.html"><i class="fa-solid fa-map-location-dot"></i> Acompanhar pedido</a><button class="receipt-btn receipt-shopping" type="button" data-continue-shopping><i class="fa-solid fa-cart-plus"></i> Continuar comprando</button></div><p class="receipt-footer">MERCADO JESI · SUA COMPRA, NOSSA PRIORIDADE</p></section>`;
+</style><section class="receipt-card"><button class="receipt-close" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button><div class="receipt-brand"><i class="fa-solid fa-basket-shopping"></i> MERCADO JESI</div><div class="receipt-success ${state === "failure" ? "warning" : ""}"><i class="fa-solid ${icon}"></i></div><h2 id="tracking-receipt-title">${escapeHtml(heading)}</h2><p class="receipt-description">${escapeHtml(description)}</p><div class="receipt-order"><span>Número do pedido</span><strong>#${escapeHtml(order_number)}</strong></div>${trackingCodeMarkup}<div class="receipt-actions">${paymentAction}<a class="receipt-btn receipt-primary" href="./rastreamento.html"><i class="fa-solid fa-map-location-dot"></i> Acompanhar pedido</a><button class="receipt-btn receipt-shopping" type="button" data-continue-shopping><i class="fa-solid fa-cart-plus"></i> Continuar comprando</button></div><p class="receipt-footer">MERCADO JESI · SUA COMPRA, NOSSA PRIORIDADE</p></section>`;
   document.body.appendChild(overlay);
   const close = () => overlay.remove();
   overlay.querySelector(".receipt-close").addEventListener("click", close);
@@ -206,6 +209,10 @@ function showTrackingReceipt({
     if (event.target === overlay) close();
   });
   const copyButton = overlay.querySelector("[data-copy-tracking]");
+  if (!copyButton) {
+    overlay.querySelector(".receipt-close").focus();
+    return;
+  }
   copyButton.addEventListener("click", async () => {
     const label = copyButton.querySelector("span");
     try {
@@ -874,18 +881,20 @@ function showCheckoutReturn() {
     } catch {}
   }
 
-  if (matchingTracking?.tracking_code && matchingTracking?.order_number) {
+  const number = requestedOrder || matchingTracking?.order_number || "";
+  if (number) {
     showTrackingReceipt({
-      ...matchingTracking,
+      ...(matchingTracking || {}),
+      order_number: number,
+      tracking_code: matchingTracking?.tracking_code || "",
       state,
-      checkout_url: state === "success" ? "" : matchingTracking.checkout_url || "",
+      checkout_url: state === "success" ? "" : matchingTracking?.checkout_url || "",
     });
   } else {
-    const number = requestedOrder || matchingTracking?.order_number || "";
     const messages = {
-      success: `Compra realizada com sucesso! Pagamento aprovado para o pedido #${number}.`,
-      pending: `Pedido #${number} recebido. O pagamento está aguardando confirmação.`,
-      failure: `O pagamento do pedido #${number} não foi concluído. Se necessário, fale com o mercado.`,
+      success: "Compra realizada com sucesso! Seu pagamento foi aprovado.",
+      pending: "Pedido recebido! Seu pagamento está aguardando confirmação.",
+      failure: "O pagamento não foi concluído. Se precisar, entre em contato com o Mercado Jesi.",
     };
     notify(messages[state]);
   }
