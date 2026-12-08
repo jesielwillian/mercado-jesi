@@ -84,8 +84,8 @@ function normalizeAddressParts(address) {
     complement: a.complement || "",
     city: a.city || "Cândido Mota",
     state: a.state || "São Paulo",
-    postalCode: normalizePostalCode(a.postal_code || ""),
-    neighborhood: a.neighborhood || "",
+    postalCode: normalizePostalCode(a.postal_code || a.postalCode || a.zip_code || a.cep || ""),
+    neighborhood: a.neighborhood || a.district || a.suburb || "",
     country: "Brasil",
   };
 }
@@ -111,28 +111,51 @@ function normalizeAddressText(value = "") {
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 }
+function normalizeStreetName(value = "") {
+  return normalizeAddressText(value).replace(
+    /^(rua|r|avenida|av|travessa|tv|alameda|rodovia|estrada|praca)\s+/,
+    "",
+  );
+}
 function addressCandidateMatches(candidate, address) {
   const expected = normalizeAddressParts(address);
   const city = normalizeAddressText(expected.city);
-  const street = normalizeAddressText(expected.streetLine.replace(/,\s*\d+\s*$/, ""));
+  const street = normalizeStreetName(expected.streetLine.replace(/,\s*\d+\s*$/, ""));
   const neighborhood = normalizeAddressText(expected.neighborhood);
+  const postalCode = String(expected.postalCode || "").replace(/\D/g, "");
   const fields = candidate || {};
-  const candidateCity = normalizeAddressText(
-    fields.city || fields.town || fields.village || fields.municipality || "",
-  );
-  const candidateRoad = normalizeAddressText(
-    fields.road || fields.street || fields.name || "",
-  );
-  const candidateNeighborhood = normalizeAddressText(
-    fields.suburb || fields.neighbourhood || fields.neighborhood || fields.district || "",
-  );
 
-  // Não aceita resultados de outra cidade ou de outra rua.
-  if (!candidateCity || !candidateCity.includes(city)) return false;
-  if (street && (!candidateRoad || !(candidateRoad.includes(street) || street.includes(candidateRoad)))) return false;
-  if (neighborhood && candidateNeighborhood && !candidateNeighborhood.includes(neighborhood) && !neighborhood.includes(candidateNeighborhood)) return false;
+  // Os provedores variam os nomes dos campos conforme o tipo de resultado.
+  const cityValues = [
+    fields.city, fields.town, fields.village, fields.municipality,
+    fields.county, fields.city_district, fields.district, fields.state_district,
+  ].filter(Boolean).map(normalizeAddressText);
+  const displayName = normalizeAddressText(candidate?.display_name || candidate?.name || "");
+  const cityMatches = cityValues.some((value) => value === city || value.includes(city) || city.includes(value)) ||
+    (displayName && displayName.includes(city));
+  if (!cityMatches) return false;
+
+  const roadValue = fields.road || fields.street || fields.pedestrian ||
+    fields.residential || fields.name || "";
+  const candidateRoad = normalizeStreetName(roadValue);
+  const roadMatches = Boolean(street && candidateRoad &&
+    (candidateRoad === street || candidateRoad.includes(street) || street.includes(candidateRoad)));
+  const displayStreetMatches = Boolean(street && displayName.includes(street));
+  if (street && !roadMatches && !displayStreetMatches) return false;
+
+  const candidateNeighborhood = normalizeAddressText(
+    fields.suburb || fields.neighbourhood || fields.neighborhood || fields.quarter || "",
+  );
+  if (neighborhood && candidateNeighborhood &&
+      !candidateNeighborhood.includes(neighborhood) && !neighborhood.includes(candidateNeighborhood)) {
+    return false;
+  }
+
+  const candidatePostal = String(fields.postcode || fields.postalcode || "").replace(/\D/g, "");
+  if (postalCode && candidatePostal && candidatePostal !== postalCode) return false;
   return true;
 }
+
 function buildGeocodeQueries(address) {
   const a = normalizeAddressParts(address);
   const cityState = [a.city, a.state, a.country].filter(Boolean).join(", ");
@@ -585,19 +608,23 @@ async function loadOrders() {
 function formatAddress(a) {
   if (!a) return "Não informado";
   if (typeof a === "string") return escapeHTML(a);
-  if (typeof a === "object") {
-    const parts = [
-      a.city,
-      a.state,
-      a.number,
-      a.street,
-      a.complement,
-      normalizePostalCode(a.postal_code || ""),
-      a.neighborhood,
-    ].filter((value) => value !== null && value !== undefined && String(value).trim() !== "");
-    return parts.map(escapeHTML).join(", ") || "Não informado";
-  }
-  return "Não informado";
+  if (typeof a !== "object") return "Não informado";
+
+  const street = String(a.street || a.street_name || "").trim();
+  const number = String(a.number || "").trim();
+  const streetLine = [street, number].filter(Boolean).join(", ");
+  const complement = String(a.complement || a.address_complement || "").trim();
+  const neighborhood = String(a.neighborhood || a.district || a.suburb || "").trim();
+  const city = String(a.city || "Cândido Mota").trim();
+  const rawState = String(a.state || "SP").trim();
+  const state = /^(sp|são paulo|sao paulo)$/i.test(rawState) ? "SP" : rawState;
+  const postalCode = normalizePostalCode(
+    a.postal_code || a.postalCode || a.zip_code || a.cep || "",
+  );
+  const cityState = [city, state].filter(Boolean).join(" - ");
+  const parts = [streetLine, complement, neighborhood, cityState, postalCode]
+    .filter((value) => value && String(value).trim());
+  return parts.map(escapeHTML).join(", ") || "Não informado";
 }
 function openDetails(id) {
   const o = orders.find((x) => x.id === id);
@@ -614,7 +641,7 @@ function openDetails(id) {
         }[payment.method] || payment.method) +
         ` · ${{ pending: "Pendente", paid: "Pago", failed: "Falhou", refunded: "Estornado" }[payment.status] || payment.status}`
       : "Não informado";
-  root.innerHTML = `<div class="order-modal-backdrop" data-modal-backdrop><section class="order-modal" role="dialog" aria-modal="true" aria-label="Detalhes do pedido"><div class="order-modal-header"><h3><i class="fa-solid fa-receipt" style="color:#176b43;margin-right:8px" aria-hidden="true"></i>Pedido #${escapeHTML(o.order_number)}</h3><button type="button" class="order-modal-close" data-close-modal aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div><div class="order-detail-grid"><div class="order-detail-item"><small><i class="fa-solid fa-user" aria-hidden="true"></i>Cliente</small><strong>${escapeHTML(o.customer_name)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-phone" aria-hidden="true"></i>Telefone</small><strong>${escapeHTML(formatPhone(o.customer_phone))}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Data do pedido</small><strong>${formatDate(o.created_at)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>Modalidade</small><strong>${o.fulfillment === "delivery" ? "Entrega" : "Retirada"}</strong></div><div class="order-detail-item" style="grid-column:1/-1"><small><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Endereço de entrega</small><strong>${formatAddress(o.delivery_address)}</strong></div>${o.fulfillment === "delivery" ? `<div class="order-detail-item" style="grid-column:1/-1"><small><i class="fa-solid fa-route" aria-hidden="true"></i>Distância da loja até o cliente</small><strong class="order-route-distance" id="order-route-distance"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>Calculando distância pela rota...</strong></div>` : ""}<div class="order-detail-item" style="grid-column:1/-1"><small><i class="fa-solid fa-note-sticky" aria-hidden="true"></i>Observações</small><strong>${escapeHTML(o.notes || "Nenhuma observação")}</strong></div></div><div class="order-detail-grid" style="margin-top:12px"><div class="order-detail-item"><small><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Pagamento</small><strong>${escapeHTML(paymentLabel)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-truck-fast" aria-hidden="true"></i>Entregador</small><strong>${escapeHTML(o.assigned_courier || "Não atribuído")}</strong></div></div>${o.fulfillment === "delivery" ? `<section class="order-delivery-card"><div class="order-delivery-head"><span class="order-delivery-icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span><div><strong>Dados da entrega própria</strong><small>Responsável e orientações para a entrega</small></div></div><div class="order-delivery-fields"><label class="order-delivery-field"><i class="fa-solid fa-user" aria-hidden="true"></i><input data-courier-name type="text" maxlength="120" placeholder="Nome do entregador" aria-label="Nome do entregador" value="${escapeHTML(o.assigned_courier || "")}"></label><label class="order-delivery-field"><i class="fa-solid fa-phone" aria-hidden="true"></i><input data-courier-phone type="tel" maxlength="15" placeholder="Telefone do entregador" aria-label="Telefone do entregador" value="${escapeHTML(formatPhone(o.courier_phone || "").replace("Não informado", ""))}"></label><label class="order-delivery-field"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><textarea data-delivery-notes rows="2" maxlength="1000" placeholder="Instruções da entrega" aria-label="Instruções da entrega">${escapeHTML(o.delivery_notes || "")}</textarea></label><button type="button" class="order-delivery-save" data-save-delivery="${escapeHTML(o.id)}"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Salvar dados da entrega</button></div></section>` : ""}${(o.payments || []).some((p) => p.payment_channel === "onsite" && p.status !== "paid") ? `<button type="button" class="orders-btn orders-btn-primary" data-mark-onsite-paid="${escapeHTML(o.id)}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Confirmar cartão recebido na entrega</button>` : ""}<h4><i class="fa-solid fa-basket-shopping" style="color:#176b43;margin-right:7px" aria-hidden="true"></i>Itens do pedido</h4><table class="order-items"><tbody>${items.length ? items.map((i) => `<tr><td><strong>${escapeHTML(i.product_name)}</strong><small>${Number(i.quantity).toLocaleString("pt-BR")} ${escapeHTML(i.unit)}</small></td><td>${money(i.line_total)}</td></tr>`).join("") : "<tr><td>Nenhum item encontrado.</td></tr>"}</tbody></table><div class="order-detail-grid" style="margin-top:18px"><div class="order-detail-item"><small><i class="fa-solid fa-calculator" aria-hidden="true"></i>Subtotal</small><strong>${money(o.subtotal)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-truck" aria-hidden="true"></i>Taxa de entrega</small><strong>${money(o.delivery_fee)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-tag" aria-hidden="true"></i>Desconto</small><strong>${money(o.discount)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-wallet" aria-hidden="true"></i>Total</small><strong>${money(o.total)}</strong></div></div><label class="order-status-control"><strong><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Atualizar status do pedido</strong><select data-status-id="${escapeHTML(o.id)}">${Object.entries(
+  root.innerHTML = `<div class="order-modal-backdrop" data-modal-backdrop><section class="order-modal" role="dialog" aria-modal="true" aria-label="Detalhes do pedido"><div class="order-modal-header"><h3><i class="fa-solid fa-receipt" style="color:#176b43;margin-right:8px" aria-hidden="true"></i>Pedido #${escapeHTML(o.order_number)}</h3><button type="button" class="order-modal-close" data-close-modal aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button></div><div class="order-detail-grid"><div class="order-detail-item"><small><i class="fa-solid fa-user" aria-hidden="true"></i>Cliente</small><strong>${escapeHTML(o.customer_name)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-phone" aria-hidden="true"></i>Telefone</small><strong>${escapeHTML(formatPhone(o.customer_phone))}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-calendar-days" aria-hidden="true"></i>Data do pedido</small><strong>${formatDate(o.created_at)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>Modalidade</small><strong>${o.fulfillment === "delivery" ? "Entrega" : "Retirada"}</strong></div><div class="order-detail-item" style="grid-column:1/-1"><small><i class="fa-solid fa-location-dot" aria-hidden="true"></i>Local de entrega</small><strong>${formatAddress(o.delivery_address)}</strong></div>${o.fulfillment === "delivery" ? `<div class="order-detail-item" style="grid-column:1/-1"><small><i class="fa-solid fa-route" aria-hidden="true"></i>Distância da loja até o cliente</small><strong class="order-route-distance" id="order-route-distance"><i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>Calculando distância pela rota...</strong></div>` : ""}<div class="order-detail-item" style="grid-column:1/-1"><small><i class="fa-solid fa-note-sticky" aria-hidden="true"></i>Observações</small><strong>${escapeHTML(o.notes || "Nenhuma observação")}</strong></div></div><div class="order-detail-grid" style="margin-top:12px"><div class="order-detail-item"><small><i class="fa-solid fa-credit-card" aria-hidden="true"></i>Pagamento</small><strong>${escapeHTML(paymentLabel)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-truck-fast" aria-hidden="true"></i>Entregador</small><strong>${escapeHTML(o.assigned_courier || "Não atribuído")}</strong></div></div>${o.fulfillment === "delivery" ? `<section class="order-delivery-card"><div class="order-delivery-head"><span class="order-delivery-icon"><i class="fa-solid fa-truck-fast" aria-hidden="true"></i></span><div><strong>Dados da entrega própria</strong><small>Responsável e orientações para a entrega</small></div></div><div class="order-delivery-fields"><label class="order-delivery-field"><i class="fa-solid fa-user" aria-hidden="true"></i><input data-courier-name type="text" maxlength="120" placeholder="Nome do entregador" aria-label="Nome do entregador" value="${escapeHTML(o.assigned_courier || "")}"></label><label class="order-delivery-field"><i class="fa-solid fa-phone" aria-hidden="true"></i><input data-courier-phone type="tel" maxlength="15" placeholder="Telefone do entregador" aria-label="Telefone do entregador" value="${escapeHTML(formatPhone(o.courier_phone || "").replace("Não informado", ""))}"></label><label class="order-delivery-field"><i class="fa-solid fa-clipboard-list" aria-hidden="true"></i><textarea data-delivery-notes rows="2" maxlength="1000" placeholder="Instruções da entrega" aria-label="Instruções da entrega">${escapeHTML(o.delivery_notes || "")}</textarea></label><button type="button" class="order-delivery-save" data-save-delivery="${escapeHTML(o.id)}"><i class="fa-solid fa-floppy-disk" aria-hidden="true"></i>Salvar dados da entrega</button></div></section>` : ""}${(o.payments || []).some((p) => p.payment_channel === "onsite" && p.status !== "paid") ? `<button type="button" class="orders-btn orders-btn-primary" data-mark-onsite-paid="${escapeHTML(o.id)}"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Confirmar cartão recebido na entrega</button>` : ""}<h4><i class="fa-solid fa-basket-shopping" style="color:#176b43;margin-right:7px" aria-hidden="true"></i>Itens do pedido</h4><table class="order-items"><tbody>${items.length ? items.map((i) => `<tr><td><strong>${escapeHTML(i.product_name)}</strong><small>${Number(i.quantity).toLocaleString("pt-BR")} ${escapeHTML(i.unit)}</small></td><td>${money(i.line_total)}</td></tr>`).join("") : "<tr><td>Nenhum item encontrado.</td></tr>"}</tbody></table><div class="order-detail-grid" style="margin-top:18px"><div class="order-detail-item"><small><i class="fa-solid fa-calculator" aria-hidden="true"></i>Subtotal</small><strong>${money(o.subtotal)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-truck" aria-hidden="true"></i>Taxa de entrega</small><strong>${money(o.delivery_fee)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-tag" aria-hidden="true"></i>Desconto</small><strong>${money(o.discount)}</strong></div><div class="order-detail-item"><small><i class="fa-solid fa-wallet" aria-hidden="true"></i>Total</small><strong>${money(o.total)}</strong></div></div><label class="order-status-control"><strong><i class="fa-solid fa-arrows-rotate" aria-hidden="true"></i> Atualizar status do pedido</strong><select data-status-id="${escapeHTML(o.id)}">${Object.entries(
     statuses,
   )
     .map(
