@@ -8,7 +8,7 @@ const selectedOrderIds = new Set(),
   routeCache = new Map(),
   geocodeCache = new Map(),
   STORE_ADDRESS =
-    "Rua Augusto Gozzi, 750, Centro, Cândido Mota, SP, 19880-029, Brasil",
+    "Rua Augusto Gozzi, 750, Centro, Cândido Mota, SP, 19880-000, Brasil",
   KNOWN_ROUTE_COORDINATES = {
     store: "-50.39234372582268,-22.750718532309993",
     nagibeElias155: "-50.38585042582289,-22.739945331927174",

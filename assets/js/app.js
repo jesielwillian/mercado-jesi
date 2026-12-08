@@ -495,7 +495,7 @@ function openCheckout() {
       ? '<option value="pickup">Retirar na loja</option>'
       : "",
   ].join("");
-  root.innerHTML = `<section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><div class="checkout-head"><div><span class="eyebrow">MERCADO JESI</span><h2 id="checkout-title">Finalizar pedido</h2></div><button type="button" class="checkout-close" aria-label="Fechar">×</button></div><form id="store-checkout-form" class="checkout-form"><div class="checkout-section"><h3>Seus dados</h3><div class="checkout-fields"><label>Nome completo<input name="name" autocomplete="name" maxlength="120" required></label><label>Telefone<input name="phone" type="tel" autocomplete="tel" placeholder="(00) 00000-0000" required></label><label class="checkout-wide">E-mail para receber o rastreamento (opcional)<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@email.com"></label></div></div><div class="checkout-section"><h3>Como deseja receber?</h3><label class="checkout-wide">Recebimento<select name="fulfillment" id="checkout-fulfillment" required>${deliveryOptions}</select></label><div id="checkout-address" class="checkout-fields"><label>CEP<input name="postal_code" inputmode="numeric" maxlength="9" placeholder="00000-000"></label><label>Rua / Avenida<input name="street" autocomplete="street-address" maxlength="160" required></label><label>Número<input name="number" maxlength="20" required></label><label>Complemento<input name="complement" maxlength="100"></label><label>Bairro<input name="neighborhood" maxlength="100" required></label><label>Cidade<input name="city" maxlength="100" required></label><label>Estado (UF)<input name="state" maxlength="2" placeholder="SP"></label></div><p class="checkout-shipping" id="checkout-shipping-note"></p></div><div class="checkout-section"><h3>Cupom de desconto</h3><label class="checkout-wide">Código do cupom<input name="coupon_code" maxlength="40" autocomplete="off" placeholder="Ex.:BEMVINDO"></label></div><div class="checkout-section"><h3>Forma de pagamento</h3><div class="checkout-payment"><label><input type="radio" name="payment_method" value="pix" checked> Pix pelo Mercado Pago</label><label><input type="radio" name="payment_method" value="card"> Cartão de crédito pelo Mercado Pago</label><label><input type="radio" name="payment_method" value="onsite_card"> Cartão presencial (entrega ou retirada)</label></div></div><label class="checkout-wide">Observações (opcional)<textarea name="notes" rows="2" maxlength="1000" placeholder="Referência,preferência ou instrução para a entrega"></textarea></label><div class="checkout-total"><span>Total estimado</span><strong id="checkout-total"></strong></div><p class="checkout-error" id="checkout-error" role="alert"></p><button class="primary-button checkout-submit" type="submit">Confirmar pedido</button><small class="checkout-privacy"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>O preço e a disponibilidade serão confirmados pelo sistema antes de registrar o pedido.</span></small></form></section>`;
+  root.innerHTML = `<section class="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title"><div class="checkout-head"><div><span class="eyebrow">MERCADO JESI</span><h2 id="checkout-title">Finalizar pedido</h2></div><button type="button" class="checkout-close" aria-label="Fechar">×</button></div><form id="store-checkout-form" class="checkout-form"><div class="checkout-section"><h3>Seus dados</h3><div class="checkout-fields"><label>Nome completo<input name="name" autocomplete="name" maxlength="120" required></label><label>Telefone<input name="phone" type="tel" autocomplete="tel" placeholder="(11) 99999-9999" required></label><label class="checkout-wide">E-mail para receber o rastreamento (opcional)<input name="email" type="email" autocomplete="email" maxlength="254" placeholder="voce@email.com"></label></div></div><div class="checkout-section"><h3>Como deseja receber?</h3><label class="checkout-wide">Recebimento<select name="fulfillment" id="checkout-fulfillment" required>${deliveryOptions}</select></label><div id="checkout-address" class="checkout-fields"><label>CEP<input name="postal_code" inputmode="numeric" maxlength="9" placeholder="00000-000"></label><label>Rua / Avenida<input name="street" autocomplete="street-address" maxlength="160" required></label><label>Número<input name="number" maxlength="20" required></label><label>Complemento<input name="complement" maxlength="100"></label><label>Bairro<input name="neighborhood" maxlength="100" required></label><label>Cidade<input name="city" maxlength="100" required></label><label>Estado (UF)<input name="state" maxlength="2" placeholder="SP"></label></div><p class="checkout-shipping" id="checkout-shipping-note"></p></div><div class="checkout-section"><h3>Cupom de desconto</h3><label class="checkout-wide">Código do cupom<input name="coupon_code" maxlength="40" autocomplete="off" placeholder="Ex.:BEMVINDO"></label></div><div class="checkout-section"><h3>Forma de pagamento</h3><div class="checkout-payment"><label><input type="radio" name="payment_method" value="pix" checked> Pix pelo Mercado Pago</label><label><input type="radio" name="payment_method" value="card"> Cartão de crédito pelo Mercado Pago</label><label><input type="radio" name="payment_method" value="onsite_card"> Cartão presencial (entrega ou retirada)</label></div></div><label class="checkout-wide">Observações (opcional)<textarea name="notes" rows="2" maxlength="1000" placeholder="Referência,preferência ou instrução para a entrega"></textarea></label><div class="checkout-total"><span>Total estimado</span><strong id="checkout-total"></strong></div><p class="checkout-error" id="checkout-error" role="alert"></p><button class="primary-button checkout-submit" type="submit">Confirmar pedido</button><small class="checkout-privacy"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>O preço e a disponibilidade serão confirmados pelo sistema antes de registrar o pedido.</span></small></form></section>`;
   document.body.appendChild(root);
   const form = root.querySelector("#store-checkout-form"),
     fulfillment = form.elements.fulfillment,
@@ -539,6 +539,32 @@ function openCheckout() {
     (event) => (event.target.value = formatBrazilPhone(event.target.value)),
   );
   const cepInput = form.elements.postal_code;
+  let deliveryAreaCheck = null;
+  async function checkDeliveryArea() {
+    const cep = String(cepInput?.value || "").replace(/\D/g, "");
+    if (cep.length !== 8) throw new Error("Informe um CEP válido para verificar a disponibilidade da entrega.");
+    if (deliveryAreaCheck?.cep === cep) return deliveryAreaCheck;
+    const response = await fetch(`https://brasilapi.com.br/api/cep/v2/${cep}`, {
+      headers: { Accept: "application/json" },
+    });
+    if (!response.ok) throw new Error("Não foi possível verificar a área de entrega pelo CEP. Tente novamente ou escolha retirada na loja.");
+    const data = await response.json();
+    const rawLatitude = data?.location?.coordinates?.latitude;
+    const rawLongitude = data?.location?.coordinates?.longitude;
+    const latitude = Number(rawLatitude);
+    const longitude = Number(rawLongitude);
+    if (rawLatitude == null || rawLatitude === "" || rawLongitude == null || rawLongitude === "" || !Number.isFinite(latitude) || !Number.isFinite(longitude))
+      throw new Error("Não foi possível localizar esse CEP para entrega. Escolha retirada na loja.");
+    const toRadians = (value) => (value * Math.PI) / 180;
+    const dLat = toRadians(latitude - (-22.750718532309993));
+    const dLon = toRadians(longitude - (-50.39234372582268));
+    const a = Math.sin(dLat / 2) ** 2 +
+      Math.cos(toRadians(-22.750718532309993)) *
+      Math.cos(toRadians(latitude)) * Math.sin(dLon / 2) ** 2;
+    const distanceKm = 6371.0088 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    deliveryAreaCheck = { cep, allowed: distanceKm <= 15, distanceKm };
+    return deliveryAreaCheck;
+  }
   cepInput?.addEventListener("blur", async () => {
     const cep = String(cepInput.value || "").replace(/\D/g, "");
     if (cep.length !== 8) return;
@@ -573,6 +599,21 @@ function openCheckout() {
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const areaErrorEl = root.querySelector("#checkout-error");
+    if (fulfillment.value === "delivery") {
+      try {
+        const area = await checkDeliveryArea();
+        if (!area.allowed) {
+          areaErrorEl.textContent = "Este endereço está fora do raio de entrega de 15 km. Selecione Retirar na loja para continuar.";
+          fulfillment.value = "pickup";
+          updateFulfillment();
+          return;
+        }
+      } catch (areaError) {
+        areaErrorEl.textContent = areaError.message || "Não foi possível validar a área de entrega. Escolha retirada na loja.";
+        return;
+      }
+    }
     if (!supabase) {
       root.querySelector("#checkout-error").textContent =
         "A loja precisa estar conectada ao Supabase para receber pedidos online.";

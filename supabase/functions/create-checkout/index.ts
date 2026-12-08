@@ -8,6 +8,44 @@ const CHECKOUT_SUSPENDED = Deno.env.get("CHECKOUT_SUSPENDED") === "true";
 const db = createClient(SUPABASE_URL, SERVICE_ROLE_KEY, {
     auth: { persistSession: false },
 });
+const STORE_LATITUDE = -22.750718532309993;
+const STORE_LONGITUDE = -50.39234372582268;
+const MAX_DELIVERY_DISTANCE_KM = 15;
+function distanceInKm(lat1: number, lon1: number, lat2: number, lon2: number) {
+    const radians = (value: number) => (value * Math.PI) / 180;
+    const dLat = radians(lat2 - lat1);
+    const dLon = radians(lon2 - lon1);
+    const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(radians(lat1)) * Math.cos(radians(lat2)) * Math.sin(dLon / 2) ** 2;
+    return 6371.0088 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+async function validateDeliveryArea(postalCode: unknown) {
+    const cep = String(postalCode || "").replace(/\D/g, "");
+    if (!/^\d{8}$/.test(cep)) {
+        throw new Error("Informe um CEP válido para entrega.");
+    }
+    const response = await fetch(`https://brasilapi.com.br/api/cep/v2/${cep}`, {
+        headers: { Accept: "application/json" },
+    });
+    if (!response.ok) {
+        throw new Error("Não foi possível verificar a área de entrega pelo CEP. Escolha retirada na loja ou tente novamente.");
+    }
+    const data = await response.json();
+    const rawLatitude = data?.location?.coordinates?.latitude;
+    const rawLongitude = data?.location?.coordinates?.longitude;
+    const latitude = Number(rawLatitude);
+    const longitude = Number(rawLongitude);
+    if (rawLatitude == null || rawLatitude === "" || rawLongitude == null || rawLongitude === "" ||
+        !Number.isFinite(latitude) || latitude < -90 || latitude > 90 ||
+        !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+        throw new Error("Não foi possível localizar esse CEP para entrega. Escolha retirada na loja.");
+    }
+    const distance = distanceInKm(STORE_LATITUDE, STORE_LONGITUDE, latitude, longitude);
+    if (distance > MAX_DELIVERY_DISTANCE_KM) {
+        throw new Error("Este endereço está fora do raio de entrega de 15 km. Selecione retirada na loja.");
+    }
+    return distance;
+}
 function validSiteUrl(value: string) {
     try {
         const url = new URL(value);
@@ -65,6 +103,10 @@ Deno.serve(async (req) => {
             }))
             : [];
         const fulfillment = body?.fulfillment === "pickup" ? "pickup" : "delivery";
+        if (fulfillment === "delivery") {
+            const address = customer?.address || {};
+            await validateDeliveryArea(address?.postal_code);
+        }
         const paymentMethod = ["pix", "card", "onsite_card"].includes(body?.payment_method)
             ? body.payment_method
             : "";
