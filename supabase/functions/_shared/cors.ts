@@ -1,7 +1,7 @@
 // Configure CORS_ALLOWED_ORIGIN in Supabase Edge Function secrets with the
 // exact HTTPS origin of the storefront (for example: https://mercadojesi.com.br).
 // For a separate staging environment, deploy with that environment's origin.
-const configuredOrigin = Deno.env.get("CORS_ALLOWED_ORIGIN") || Deno.env.get("SITE_URL") || "";
+const configuredOrigin = Deno.env.get("CORS_ALLOWED_ORIGIN") || Deno.env.get("SITE_URL") || "https://mercado-jesi.vercel.app";
 let allowedOrigin = "https://invalid.invalid"; // fail closed when not configured
 try {
     const parsedOrigin = new URL(configuredOrigin);

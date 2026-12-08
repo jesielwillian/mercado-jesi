@@ -8,7 +8,9 @@ verify_jwt = false
 verify_jwt = true
 
 [functions.create-staff-user]
-verify_jwt = true
+# A função valida o Bearer token internamente via admin.auth.getUser().
+# Desativar o gateway JWT permite que o preflight OPTIONS chegue ao handler.
+verify_jwt = false
 
 [functions.delete-order-safely]
 verify_jwt = true
@@ -20,10 +22,12 @@ verify_jwt = true
 verify_jwt = true
 
 [functions.delete-staff-user]
-verify_jwt = true
+# A função valida o Bearer token internamente via admin.auth.getUser().
+verify_jwt = false
 
 [functions.update-staff-user]
-verify_jwt = true
+# A função valida o Bearer token internamente via admin.auth.getUser().
+verify_jwt = false
 
 [functions.request-order-lookup-code]
 verify_jwt = false
