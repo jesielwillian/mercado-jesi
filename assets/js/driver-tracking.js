@@ -396,52 +396,12 @@ $("#driver-password-toggle")?.addEventListener("click", () => {
   $("#driver-password-toggle i").className = visible ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
 });
 
-$("#driver-forgot-password")?.addEventListener("click", async () => {
-  const email = $("#driver-email").value.trim();
-  if (!email) {
-    message("#driver-auth-message", "Informe seu e-mail para receber o link de recuperação.", "error");
-    $("#driver-email").focus();
-    return;
-  }
-
-  const button = $("#driver-forgot-password");
-  const originalText = button.textContent;
-  button.disabled = true;
-
-  try {
-    // Retorna para a página real do painel do entregador após a recuperação.
-    const redirectTo = new URL("/entregador.html", window.location.origin).toString();
-    const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
-
-    if (error) {
-      console.error("[Mercado Jesi] Falha ao solicitar recuperação de senha:", error);
-      const status = Number(error.status || error.statusCode || 0);
-      message(
-        "#driver-auth-message",
-        status >= 500
-          ? "O Supabase não conseguiu enviar o e-mail de recuperação no momento. Verifique a configuração SMTP e os logs de Auth no painel do Supabase e tente novamente."
-          : (error.message || "Não foi possível solicitar a recuperação. Confira o e-mail e tente novamente."),
-        "error"
-      );
-      return;
-    }
-
-    message(
-      "#driver-auth-message",
-      "Se este e-mail estiver cadastrado, enviaremos um link de recuperação. Confira também a caixa de spam.",
-      "success"
-    );
-  } catch (error) {
-    console.error("[Mercado Jesi] Erro inesperado na recuperação de senha:", error);
-    message(
-      "#driver-auth-message",
-      "Não foi possível conectar ao serviço de recuperação. Verifique sua conexão e tente novamente.",
-      "error"
-    );
-  } finally {
-    button.disabled = false;
-    button.textContent = originalText;
-  }
+$("#driver-forgot-password")?.addEventListener("click", () => {
+  message(
+    "#driver-auth-message",
+    "Para redefinir sua senha, entre em contato com o administrador da loja.",
+    "info",
+  );
 });
 $("#driver-recovery-form")?.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -469,6 +429,7 @@ if (supabase) supabase.auth.onAuthStateChange((event) => {
     $("#driver-recovery-form").classList.remove("driver-hidden");
     message("#driver-auth-message", "Defina uma nova senha para sua conta.");
   }
+});
 
 $("#driver-forgot-password")?.addEventListener("click", () => {
   message(
