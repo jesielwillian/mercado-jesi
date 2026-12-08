@@ -148,7 +148,7 @@ async function syncFavoriteButtons() {
           "title",
           active ? "Remover dos favoritos" : "Salvar nos favoritos",
         );
-        button.innerHTML = `<i class="fa-${active?"solid":"regular"}fa-heart" aria-hidden="true"></i>`;
+        button.innerHTML = `<i class="fa-${active?"solid":"regular"} fa-heart" aria-hidden="true"></i>`;
       });
       return;
     }
@@ -191,7 +191,7 @@ async function syncFavoriteButtons() {
         "title",
         active ? "Remover dos favoritos" : "Salvar nos favoritos",
       );
-      button.innerHTML = `<i class="fa-${active?"solid":"regular"}fa-heart" aria-hidden="true"></i>`;
+      button.innerHTML = `<i class="fa-${active?"solid":"regular"} fa-heart" aria-hidden="true"></i>`;
     });
   } catch (error) {
     console.warn("Não foi possível sincronizar favoritos:", error);
@@ -219,7 +219,7 @@ function renderProducts(items) {
   grid.innerHTML = visibleItems
     .map(
       (p) =>
-        `<article class="product-card"><div class="product-image">${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">` : '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>'}<button class="product-favorite-button ${favoriteProductIds.has(String(p.id))?"is-favorite":""}" type="button" data-favorite="${escapeHtml(p.id)}" aria-label="Favoritar ${escapeHtml(p.name)}" aria-pressed="${favoriteProductIds.has(String(p.id))}" title="${favoriteProductIds.has(String(p.id))?"Remover dos favoritos":"Salvar nos favoritos"}"><i class="fa-${favoriteProductIds.has(String(p.id))?"solid":"regular"}fa-heart" aria-hidden="true"></i></button></div><div class="product-info"><span class="product-category">${escapeHtml(p.category_name || "Mercado")}</span><h3>${escapeHtml(p.name)}</h3><div class="product-bottom"><span class="price">${money(p.price)} <small class="unit">/${escapeHtml(displayUnit(p.unit))}</small></span><button class="add-button" data-add="${escapeHtml(p.id)}" ${p.available === false ? "disabled" : ""}>Adicionar <span class="add-button-plus" aria-hidden="true">+</span></button></div></div></article>`,
+        `<article class="product-card"><div class="product-image">${p.image_url ? `<img src="${escapeHtml(p.image_url)}" alt="${escapeHtml(p.name)}" loading="lazy">` : '<i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>'}<button class="product-favorite-button ${favoriteProductIds.has(String(p.id))?"is-favorite":""}" type="button" data-favorite="${escapeHtml(p.id)}" aria-label="Favoritar ${escapeHtml(p.name)}" aria-pressed="${favoriteProductIds.has(String(p.id))}" title="${favoriteProductIds.has(String(p.id))?"Remover dos favoritos":"Salvar nos favoritos"}"><i class="fa-${favoriteProductIds.has(String(p.id))?"solid":"regular"} fa-heart" aria-hidden="true"></i></button></div><div class="product-info"><span class="product-category">${escapeHtml(p.category_name || "Mercado")}</span><h3>${escapeHtml(p.name)}</h3><div class="product-bottom"><span class="price">${money(p.price)} <small class="unit">/${escapeHtml(displayUnit(p.unit))}</small></span><button class="add-button" data-add="${escapeHtml(p.id)}" ${p.available === false ? "disabled" : ""}>Adicionar <span class="add-button-plus" aria-hidden="true">+</span></button></div></div></article>`,
     )
     .join("");
   updateProductsNavigation();
@@ -328,7 +328,7 @@ grid.addEventListener("click", async (event) => {
         "title",
         active ? "Remover dos favoritos" : "Salvar nos favoritos",
       );
-      favoriteButton.innerHTML = `<i class="fa-${active?"solid":"regular"}fa-heart" aria-hidden="true"></i>`;
+      favoriteButton.innerHTML = `<i class="fa-${active?"solid":"regular"} fa-heart" aria-hidden="true"></i>`;
       return;
     }
     favoriteButton.disabled = true;
@@ -373,7 +373,7 @@ grid.addEventListener("click", async (event) => {
         "title",
         active ? "Remover dos favoritos" : "Salvar nos favoritos",
       );
-      favoriteButton.innerHTML = `<i class="fa-${active?"solid":"regular"}fa-heart" aria-hidden="true"></i>`;
+      favoriteButton.innerHTML = `<i class="fa-${active?"solid":"regular"} fa-heart" aria-hidden="true"></i>`;
     } catch (error) {
       notify(error.message || "Não foi possível atualizar o favorito.");
     } finally {
