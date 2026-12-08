@@ -1,7 +1,9 @@
 /* Mercado Jesi | delivery-tracking-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 const geocodeCache = new Map(),
-  MAX_GPS_ACCURACY = 1000,
+  GEOCODE_STORAGE_KEY = "mercado-jesi:geocode-cache:v1",
+  GEOCODE_CACHE_TTL = 30 * 24 * 60 * 60 * 1000,
+  MAX_GPS_ACCURACY = 100,
   MAX_LOCATION_AGE = 120000,
   normalize = (v) =>
     String(v || "")
@@ -220,79 +222,40 @@ async function geocodeAddress(value) {
     key = normalize(addressText(expected));
   if (!expected.street || !expected.city) return null;
   if (geocodeCache.has(key)) return geocodeCache.get(key);
+  try {
+    const saved = JSON.parse(localStorage.getItem(GEOCODE_STORAGE_KEY) || "{}");
+    const entry = saved[key];
+    if (entry && Date.now() - entry.savedAt < GEOCODE_CACHE_TTL && entry.result) {
+      geocodeCache.set(key, Promise.resolve(entry.result));
+      return entry.result;
+    }
+  } catch {}
   const request = (async () => {
-    const queries = [
-      {
+    // Uma consulta estruturada costuma bastar; evita várias chamadas em fila
+    // ao Nominatim (que limita requisições por segundo).
+    try {
+      const results = await nominatimSearch({
         street: `${expected.number} ${expected.street}`.trim(),
         city: expected.city,
         state: expected.state,
         country: "Brasil",
         postalcode: expected.postalcode,
-      },
-      {
-        street: `${expected.number} ${expected.street}`.trim(),
-        city: expected.city,
-        state: expected.state,
-        country: "Brasil",
-      },
-      {
-        q: [
-          expected.street,
-          expected.number,
-          expected.neighborhood,
-          expected.city,
-          expected.state,
-          "Brasil",
-        ]
-          .filter(Boolean)
-          .join(", "),
-      },
-      {
-        q: [expected.street, expected.city, expected.state, "Brasil"]
-          .filter(Boolean)
-          .join(", "),
-      },
-    ];
-    for (const params of queries) {
-      try {
-        const results = await nominatimSearch(params);
-        for (const result of results) {
-          const match = addressMatches(result, expected);
-          if (match) {
-            console.info(
-              "Endereço validado pelo Nominatim:",
-              match.matchedAddress,
-            );
-            return match;
-          }
-        }
-      } catch (error) {
-        console.warn("Falha no Nominatim:", error);
+      });
+      for (const result of results) {
+        const match = addressMatches(result, expected);
+        if (match) return match;
       }
+    } catch (error) {
+      console.warn("Falha no Nominatim:", error);
     }
-    for (const query of [
-      [
-        expected.street,
-        expected.number,
-        expected.neighborhood,
-        expected.city,
-        expected.state,
-        "Brasil",
-      ],
-      [expected.street, expected.city, expected.state, "Brasil"],
-    ])
-      try {
-        const match = await photonSearch(
-          query.filter(Boolean).join(", "),
-          expected,
-        );
-        if (match) {
-          console.info("Endereço validado pelo Photon:", match.matchedAddress);
-          return match;
-        }
-      } catch (error) {
-        console.warn("Falha no Photon:", error);
-      }
+    try {
+      const query = [expected.street, expected.number, expected.neighborhood,
+        expected.city, expected.state, "Brasil"].filter(Boolean).join(", ");
+      const match = await photonSearch(query, expected);
+      if (match) return match;
+    } catch (error) {
+      console.warn("Falha no Photon:", error);
+    }
     // Busca final pelo CEP: retorna apenas o centro aproximado da área postal.
     if (expected.postalcode) {
       try {
@@ -328,7 +291,19 @@ async function geocodeAddress(value) {
   geocodeCache.set(key, request);
   try {
     const result = await request;
-    if (!result) geocodeCache.delete(key);
+    if (!result) {
+      geocodeCache.delete(key);
+      return null;
+    }
+    try {
+      const saved = JSON.parse(localStorage.getItem(GEOCODE_STORAGE_KEY) || "{}");
+      const entries = Object.entries(saved).filter(([, value]) =>
+        value?.savedAt && Date.now() - value.savedAt < GEOCODE_CACHE_TTL
+      ).slice(-199);
+      saved[key] = { savedAt: Date.now(), result };
+      for (const [oldKey, value] of entries) if (!(oldKey in saved)) saved[oldKey] = value;
+      localStorage.setItem(GEOCODE_STORAGE_KEY, JSON.stringify(saved));
+    } catch {}
     return result;
   } catch (error) {
     geocodeCache.delete(key);
@@ -336,25 +311,62 @@ async function geocodeAddress(value) {
   }
 }
 const STORE_ROUTE_COORDINATES = "-50.39234372582268,-22.750718532309993";
+const KNOWN_DELIVERY_POINTS = [{
+  match: /\bnagib(?:e)?\s+elias\b.*\b155\b|\b155\b.*\bnagib(?:e)?\s+elias\b/i,
+  coordinates: "-50.38585042582289,-22.739945331927174",
+  approximate: false,
+  matchedAddress: "Rua Nagibe Elias, 155, Cândido Mota - SP",
+}];
+const routeCache = new Map();
+function knownDeliveryPoint(address) {
+  const normalized = normalize(address);
+  return KNOWN_DELIVERY_POINTS.find((point) => point.match.test(normalized)) || null;
+}
+async function cachedRoute(key, build, persist = true) {
+  if (routeCache.has(key)) return routeCache.get(key);
+  const storageKey = `mercado-jesi:route-cache:${key}`;
+  if (persist) {
+    try {
+      const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+      if (saved && Date.now() - saved.savedAt < 5 * 60 * 1000 && saved.result) {
+        routeCache.set(key, Promise.resolve(saved.result));
+        return saved.result;
+      }
+    } catch {}
+  }
+  const request = Promise.resolve().then(build).then((result) => {
+    if (persist && result) {
+      try { localStorage.setItem(storageKey, JSON.stringify({ savedAt: Date.now(), result })); } catch {}
+    }
+    return result;
+  }).catch((error) => { routeCache.delete(key); throw error; });
+  routeCache.set(key, request);
+  if (routeCache.size > 100) routeCache.delete(routeCache.keys().next().value);
+  return request;
+}
 async function routeDistanceFromStore(destinationAddress) {
   if (!destinationAddress) return null;
-  try {
-    const destination = await geocodeAddress(destinationAddress);
-    if (!destination) return null;
-    const response = await fetch(
-      `https://router.project-osrm.org/route/v1/driving/${STORE_ROUTE_COORDINATES};${destination.coordinates}?overview=false&alternatives=false&steps=false`,
-      { headers: { Accept: "application/json" } },
-    );
-    if (!response.ok) throw new Error(`OSRM HTTP ${response.status}`);
-    const result = await response.json();
-    if (result.code !== "Ok" || !result.routes?.length) return null;
-    const meters = Number(result.routes[0].distance);
-    if (!Number.isFinite(meters) || meters < 0) return null;
-    return { meters, approximate: destination.approximate };
-  } catch (error) {
-    console.warn("Erro ao calcular rota da loja até o cliente:", error);
-    return null;
-  }
+  const known = knownDeliveryPoint(destinationAddress);
+  const key = `store>${known?.coordinates || normalize(addressText(destinationAddress))}`;
+  return cachedRoute(key, async () => {
+    try {
+      const destination = known || await geocodeAddress(destinationAddress);
+      if (!destination) return null;
+      const response = await fetch(
+        `https://router.project-osrm.org/route/v1/driving/${STORE_ROUTE_COORDINATES};${destination.coordinates}?overview=false&alternatives=false&steps=false`,
+        { headers: { Accept: "application/json" } },
+      );
+      if (!response.ok) throw new Error(`OSRM HTTP ${response.status}`);
+      const result = await response.json();
+      if (result.code !== "Ok" || !result.routes?.length) return null;
+      const meters = Number(result.routes[0].distance);
+      if (!Number.isFinite(meters) || meters < 0) return null;
+      return { meters, approximate: Boolean(destination.approximate) };
+    } catch (error) {
+      console.warn("Erro ao calcular rota da loja até o cliente:", error);
+      return null;
+    }
+  });
 }
 async function routeDistanceFromGps(location, destinationAddress) {
   if (!location || !destinationAddress) return null;
@@ -370,8 +382,11 @@ async function routeDistanceFromGps(location, destinationAddress) {
     longitude > 180
   )
     return null;
+  const key = `gps:${latitude.toFixed(5)},${longitude.toFixed(5)}>${normalize(addressText(destinationAddress))}`;
+  return cachedRoute(key, async () => {
   try {
-    const destination = await geocodeAddress(destinationAddress);
+    const known = knownDeliveryPoint(destinationAddress);
+    const destination = known || await geocodeAddress(destinationAddress);
     if (!destination) {
       console.warn(
         "Não foi possível localizar o endereço do cliente:",
@@ -409,6 +424,7 @@ async function routeDistanceFromGps(location, destinationAddress) {
     );
     return null;
   }
+  }, false);
 }
 const formatDistance = (result) =>
     !result
@@ -489,12 +505,20 @@ export async function mountDeliveryTrackingAdmin({
           '<tr><td colspan="7" style="text-align:center;padding:20px">Nenhum pedido atribuído a um entregador.</td></tr>';
         return;
       }
-      const orderIds = orders.map((order) => order.id),
-        { data: items, error: itemsError } = await supabase
-          .from("order_items")
+      const orderIds = orders.map((order) => order.id);
+      const [itemsResult, locationsResult] = await Promise.all([
+        supabase.from("order_items")
           .select("order_id,product_id,product_name,quantity,unit")
-          .in("order_id", orderIds);
-      if (itemsError) throw itemsError;
+          .in("order_id", orderIds),
+        supabase.from("delivery_locations")
+          .select("order_id,latitude,longitude,accuracy_m,recorded_at,active")
+          .in("order_id", orderIds).eq("active", true)
+          .order("recorded_at", { ascending: false }),
+      ]);
+      if (itemsResult.error) throw itemsResult.error;
+      if (locationsResult.error) throw locationsResult.error;
+      const items = itemsResult.data || [];
+      const locations = locationsResult.data || [];
       if (destroyed) return;
       const productIds = [
         ...new Set(
@@ -524,14 +548,6 @@ export async function mountDeliveryTrackingAdmin({
         list.push(item);
         productsByOrder.set(item.order_id, list);
       }
-      const { data: locations, error: locationsError } = await supabase
-        .from("delivery_locations")
-        .select("order_id,latitude,longitude,accuracy_m,recorded_at,active")
-        .in("order_id", orderIds)
-        .eq("active", true)
-        .order("recorded_at", { ascending: false });
-      if (locationsError) throw locationsError;
-      if (destroyed) return;
       const locationByOrder = new Map(),
         latestByOrder = new Map();
       for (const location of locations || []) {
@@ -585,43 +601,49 @@ export async function mountDeliveryTrackingAdmin({
           return `<tr><td><strong>#${esc(order.order_number ?? "—")}</strong></td><td>${productsHTML}</td><td>${esc(order.assigned_courier || "Entregador")}</td><td>${esc(statusLabels[order.status] || order.status || "—")}</td><td>${esc(dateLabel)}</td><td data-store-distance-order="${esc(order.id)}">Calculando...</td><td data-distance-order="${esc(order.id)}">Calculando...</td><td>${mapHTML}</td></tr>`;
         })
         .join("");
-      for (const order of orders) {
-        if (destroyed) break;
+      await Promise.all(orders.map(async (order) => {
+        if (destroyed) return;
         const cell = body.querySelector(
           `[data-distance-order="${CSS.escape(String(order.id))}"]`,
         );
-        if (!cell) continue;
         const storeCell = body.querySelector(
           `[data-store-distance-order="${CSS.escape(String(order.id))}"]`,
         );
+        if (!cell) return;
         if (!order.delivery_address) {
           cell.textContent = "Endereço do cliente não informado";
           if (storeCell) storeCell.textContent = "Endereço não informado";
-          continue;
+          return;
         }
         const destinationAddress = addressText(order.delivery_address);
-        if (storeCell) {
-          storeCell.textContent = "Calculando rota da loja...";
-          const storeResult = await routeDistanceFromStore(destinationAddress);
-          if (!destroyed && storeCell.isConnected)
-            storeCell.textContent = formatDistance(storeResult);
-        }
         const currentLocation = locationByOrder.get(order.id);
-        if (!currentLocation) {
-          cell.textContent = "Aguardando GPS do entregador";
-          continue;
+        const deliveryStarted = order.status === "out_for_delivery";
+        const usableGps = deliveryStarted ? currentLocation : null;
+        if (storeCell) storeCell.textContent = "Calculando rota da loja...";
+        cell.textContent = deliveryStarted
+          ? (usableGps ? "Calculando rota a partir do GPS..." : "Aguardando GPS preciso do entregador")
+          : "Entregador ainda na loja";
+        const [storeResult, gpsResult] = await Promise.all([
+          routeDistanceFromStore(destinationAddress),
+          usableGps
+            ? routeDistanceFromGps(usableGps, destinationAddress)
+            : Promise.resolve(null),
+        ]);
+        if (destroyed) return;
+        if (storeCell?.isConnected) storeCell.textContent = formatDistance(storeResult);
+        if (cell.isConnected && !deliveryStarted) {
+          cell.textContent = storeResult
+            ? `${formatDistance(storeResult)} • entregador ainda na loja`
+            : "Entregador ainda na loja";
+        } else if (cell.isConnected && usableGps) {
+          const distance = formatDistance(gpsResult);
+          cell.textContent = gpsResult
+            ? `${distance} • GPS ±${Math.round(gpsResult.accuracy ?? 0)} m`
+            : "GPS impreciso ou rota indisponível";
         }
-        cell.textContent = "Calculando rota a partir do GPS...";
-        const result = await routeDistanceFromGps(currentLocation, destinationAddress);
-        if (!destroyed && cell.isConnected) {
-          const distance = formatDistance(result);
-          cell.textContent = result
-            ? `${distance} • GPS ±${Math.round(result.accuracy ?? 0)} m`
-            : distance;
-        }
-      }
+      }));
       if (!destroyed)
-        msg.textContent = `${orders.length} pedido(s) atribuído(s). ${locationByOrder.size} com posição GPS recente e precisa.`;
+        msg.textContent = `${orders.length} pedido(s) atribuído(s). O GPS só é usado após o pedido sair para entrega e com precisão de até ${MAX_GPS_ACCURACY} m.`;
     } catch (error) {
       console.error("Erro ao carregar entregas:", error);
       if (!destroyed) {

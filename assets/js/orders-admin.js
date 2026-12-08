@@ -189,6 +189,14 @@ async function geocodeAddress(address) {
   if (!queries.length) return null;
   const key = queries.join("|").toLocaleLowerCase("pt-BR");
   if (geocodeCache.has(key)) return geocodeCache.get(key);
+  const storageKey = `mercado-jesi:orders-geocode:${key}`;
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "null");
+    if (saved && Date.now() - saved.savedAt < 30 * 24 * 60 * 60 * 1000 && saved.coordinates) {
+      geocodeCache.set(key, Promise.resolve(saved.coordinates));
+      return saved.coordinates;
+    }
+  } catch {}
 
   const request = (async () => {
     for (const query of queries) {
@@ -232,6 +240,9 @@ async function geocodeAddress(address) {
   try {
     const result = await request;
     if (!result) geocodeCache.delete(key);
+    else {
+      try { localStorage.setItem(`mercado-jesi:orders-geocode:${key}`, JSON.stringify({ savedAt: Date.now(), coordinates: result })); } catch {}
+    }
     return result;
   } catch (error) {
     geocodeCache.delete(key);
@@ -262,6 +273,14 @@ async function calculateRouteDistance(from, to) {
   if (!from || !to) return null;
   const key = `${from}|${to}`;
   if (routeCache.has(key)) return routeCache.get(key);
+  const persistedRouteKey = `mercado-jesi:orders-route:${key}`;
+  try {
+    const saved = JSON.parse(localStorage.getItem(persistedRouteKey) || "null");
+    if (saved && Date.now() - saved.savedAt < 5 * 60 * 1000 && Number.isFinite(saved.meters)) {
+      routeCache.set(key, Promise.resolve(saved.meters));
+      return saved.meters;
+    }
+  } catch {}
   const request = (async () => {
     try {
       const [start, end] = await Promise.all([
@@ -296,6 +315,11 @@ async function calculateRouteDistance(from, to) {
   routeCache.set(key, request);
   const result = await request;
   if (result == null) routeCache.delete(key);
+  else {
+    try {
+      localStorage.setItem(`mercado-jesi:orders-route:${key}`, JSON.stringify({ savedAt: Date.now(), meters: result }));
+    } catch {}
+  }
   return result;
 }
 function formatRouteDistance(meters) {

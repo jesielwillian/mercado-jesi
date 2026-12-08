@@ -1,5 +1,5 @@
 /* Mercado Jesi | sw.js | Lógica e comportamento */
-const CACHE_VERSION = 'mercado-jesi-shell-v13';
+const CACHE_VERSION = 'mercado-jesi-shell-v14';
 const CACHE_PREFIX = "mercado-jesi-";
 const SHELL = [
     "/",
@@ -62,18 +62,18 @@ self.addEventListener("fetch", (event) => {
     if (!url.pathname.startsWith("/assets/") &&
         url.pathname !== "/manifest.webmanifest")
         return;
-    // Network-first evita que CSS/JS antigos persistam após uma publicação.
+    // Cache-first para recursos estáticos: a versão do cache muda a cada
+    // publicação e evita baixar JS/CSS/imagens novamente em toda navegação.
     event.respondWith((async () => {
+        const cache = await caches.open(CACHE_VERSION);
+        const cached = await cache.match(request);
+        if (cached) return cached;
         try {
-            const response = await fetch(request, { cache: 'no-store' });
-            if (response.ok) {
-                const cache = await caches.open(CACHE_VERSION);
-                await cache.put(request, response.clone());
-            }
+            const response = await fetch(request);
+            if (response.ok) await cache.put(request, response.clone());
             return response;
-        }
-        catch {
-            return (await caches.match(request)) || Response.error();
+        } catch {
+            return cached || Response.error();
         }
     })());
 });
