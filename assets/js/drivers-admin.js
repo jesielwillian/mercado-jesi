@@ -26,7 +26,7 @@ export async function mountDriversAdmin({ content } = {}) {
         <div class="table-wrap"><table class="orders-table"><thead><tr><th>ENTREGADOR</th><th>TELEFONE</th><th>SOLICITADO EM</th><th>AÇÃO</th></tr></thead><tbody id="drivers-request-rows"></tbody></table></div>
       </section>
       <section class="panel drivers-admin-panel" style="margin-top:20px">
-        <div class="panel-heading"><div><h3>Histórico de senhas temporárias</h3><p>As solicitações autorizadas continuam aqui. Você pode recuperar a senha mesmo depois de fechar a janela e marcar quando terminar de enviá-la.</p></div><button class="secondary-button" type="button" id="drivers-history-refresh"><i class="fa-solid fa-rotate"></i> Atualizar histórico</button></div>
+        <div class="panel-heading"><div><h3>Histórico de senhas temporárias</h3><p>As solicitações autorizadas continuam aqui. Você pode recuperar a senha mesmo depois de fechar a janela e marcar quando terminar de enviá-la.</p></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="secondary-button" type="button" id="drivers-history-clear" style="border-color:#dc2626;color:#dc2626"><i class="fa-solid fa-trash-can"></i> Limpar histórico</button><button class="secondary-button" type="button" id="drivers-history-refresh"><i class="fa-solid fa-rotate"></i> Atualizar histórico</button></div></div>
         <div id="drivers-history-feedback" class="drivers-admin-feedback" role="status" aria-live="polite">Carregando histórico…</div>
         <div class="table-wrap"><table class="orders-table"><thead><tr><th>ENTREGADOR</th><th>SOLICITADO EM</th><th>SITUAÇÃO</th><th>AÇÃO</th></tr></thead><tbody id="drivers-history-rows"></tbody></table></div>
       </section>
@@ -128,6 +128,32 @@ export async function mountDriversAdmin({ content } = {}) {
   const refresh = async () => { await Promise.all([loadRequests(), loadHistory(), loadDrivers()]); };
   $("#drivers-refresh").addEventListener("click", refresh);
   $("#drivers-history-refresh").addEventListener("click", loadHistory);
+  $("#drivers-history-clear").addEventListener("click", async (event) => {
+    const button = event.currentTarget;
+    if (button.disabled) return;
+    const confirmed = window.confirm("Tem certeza que deseja apagar todo o histórico de senhas temporárias? As senhas salvas também serão apagadas. Solicitações pendentes não serão afetadas. Esta ação não pode ser desfeita.");
+    if (!confirmed) return;
+    button.disabled = true;
+    const original = button.innerHTML;
+    button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Limpando…';
+    const feedback = $("#drivers-history-feedback");
+    try {
+      const { data, error } = await supabase.functions.invoke("reset-delivery-password", {
+        body: { action: "clear_history" },
+      });
+      if (error || data?.error || data?.ok !== true) {
+        throw new Error(data?.error || error?.message || "Não foi possível limpar o histórico.");
+      }
+      feedback.textContent = `Histórico apagado. ${Number(data.deleted_count || 0)} registro(s) removido(s).`;
+      await loadHistory();
+      feedback.textContent = `Histórico apagado. ${Number(data.deleted_count || 0)} registro(s) removido(s).`;
+    } catch (err) {
+      feedback.textContent = err.message || "Não foi possível limpar o histórico.";
+    } finally {
+      button.disabled = false;
+      button.innerHTML = original;
+    }
+  });
   requestRows.addEventListener("click", async (event) => {
     const button = event.target.closest("[data-approve-request]");
     if (!button || button.disabled) return;

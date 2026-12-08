@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, completed: true });
     }
 
-    if (!["generate", "recover", "mark_sent"].includes(action)) {
+    if (!["generate", "recover", "mark_sent", "clear_history"].includes(action)) {
       return json({ error: "Ação inválida." }, 400);
     }
 
@@ -79,6 +79,21 @@ Deno.serve(async (req) => {
       !["owner", "admin"].includes(actorProfile.role)
     ) {
       return json({ error: "Somente Proprietário ou Administrador ativo pode gerenciar o acesso dos entregadores." }, 403);
+    }
+
+    if (action === "clear_history") {
+      // Remove somente solicitações já autorizadas/concluídas. As pendentes permanecem intactas.
+      // A FK ON DELETE CASCADE apaga junto as senhas temporárias armazenadas.
+      const { data: deleted, error: deleteError } = await admin
+        .from("delivery_password_requests")
+        .delete()
+        .in("status", ["approved", "completed"])
+        .select("id");
+      if (deleteError) {
+        console.error("Falha ao limpar histórico de senhas:", deleteError);
+        return json({ error: "Não foi possível limpar o histórico de senhas." }, 500);
+      }
+      return json({ ok: true, deleted_count: deleted?.length || 0 });
     }
 
     if (action === "recover" || action === "mark_sent") {
