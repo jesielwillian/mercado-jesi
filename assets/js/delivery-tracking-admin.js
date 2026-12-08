@@ -311,6 +311,23 @@ async function geocodeAddress(value) {
   }
 }
 const STORE_ROUTE_COORDINATES = "-50.39234372582268,-22.750718532309993";
+// O GPS do celular pode oscilar algumas dezenas/centenas de metros mesmo
+// quando o entregador permanece parado na loja. Dentro deste raio, usamos
+// exatamente a rota loja-cliente para evitar distâncias divergentes.
+const STORE_GPS_RADIUS_METERS = 250;
+function distanceFromStoreMeters(location) {
+  const latitude = Number(location?.latitude);
+  const longitude = Number(location?.longitude);
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) ||
+      latitude < -90 || latitude > 90 || longitude < -180 || longitude > 180) return Infinity;
+  const [storeLng, storeLat] = STORE_ROUTE_COORDINATES.split(",").map(Number);
+  const radians = (value) => value * Math.PI / 180;
+  const dLat = radians(latitude - storeLat);
+  const dLng = radians(longitude - storeLng);
+  const a = Math.sin(dLat / 2) ** 2 +
+    Math.cos(radians(storeLat)) * Math.cos(radians(latitude)) * Math.sin(dLng / 2) ** 2;
+  return 6371008.8 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
 const KNOWN_DELIVERY_POINTS = [{
   match: /\bnagib(?:e)?\s+elias\b.*\b155\b|\b155\b.*\bnagib(?:e)?\s+elias\b/i,
   coordinates: "-50.38585042582289,-22.739945331927174",
@@ -619,13 +636,15 @@ export async function mountDeliveryTrackingAdmin({
         const currentLocation = locationByOrder.get(order.id);
         const deliveryStarted = order.status === "out_for_delivery";
         const usableGps = deliveryStarted ? currentLocation : null;
+        const driverAtStore = Boolean(usableGps) &&
+          distanceFromStoreMeters(usableGps) <= STORE_GPS_RADIUS_METERS;
         if (storeCell) storeCell.textContent = "Calculando rota da loja...";
         cell.textContent = deliveryStarted
           ? (usableGps ? "Calculando rota a partir do GPS..." : "Aguardando GPS preciso do entregador")
           : "Entregador ainda na loja";
         const [storeResult, gpsResult] = await Promise.all([
           routeDistanceFromStore(destinationAddress),
-          usableGps
+          usableGps && !driverAtStore
             ? routeDistanceFromGps(usableGps, destinationAddress)
             : Promise.resolve(null),
         ]);
@@ -635,6 +654,10 @@ export async function mountDeliveryTrackingAdmin({
           cell.textContent = storeResult
             ? `${formatDistance(storeResult)} • entregador ainda na loja`
             : "Entregador ainda na loja";
+        } else if (cell.isConnected && usableGps && driverAtStore) {
+          cell.textContent = storeResult
+            ? `${formatDistance(storeResult)} • entregador na loja`
+            : "Entregador na loja; rota indisponível";
         } else if (cell.isConnected && usableGps) {
           const distance = formatDistance(gpsResult);
           cell.textContent = gpsResult
@@ -643,7 +666,7 @@ export async function mountDeliveryTrackingAdmin({
         }
       }));
       if (!destroyed)
-        msg.textContent = `${orders.length} pedido(s) atribuído(s). O GPS só é usado após o pedido sair para entrega; são aceitas leituras de até ±${MAX_GPS_ACCURACY} m e até 5 minutos de idade.`;
+        msg.textContent = `${orders.length} pedido(s) atribuído(s). Se o GPS estiver a até ${STORE_GPS_RADIUS_METERS} m da loja, a distância exibida será a mesma rota loja-cliente. O GPS só é usado após o pedido sair para entrega; são aceitas leituras de até ±${MAX_GPS_ACCURACY} m e até 5 minutos de idade.`;
     } catch (error) {
       console.error("Erro ao carregar entregas:", error);
       if (!destroyed) {
