@@ -63,7 +63,7 @@ Deno.serve(async (req) => {
       return json({ ok: true, completed: true });
     }
 
-    if (action !== "generate") {
+    if (!["generate", "recover", "mark_sent"].includes(action)) {
       return json({ error: "Ação inválida." }, 400);
     }
 
