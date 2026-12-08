@@ -1305,22 +1305,32 @@
   position: relative;
 }
 
+.customer-password-control {
+  position: relative;
+  width: 100%;
+}
+
+.customer-password-control input {
+  padding-right: 48px !important;
+}
+
 .customer-password-toggle {
   align-items: center;
   background: transparent;
   border: 0;
   border-radius: 8px;
-  top: 26px;
-  bottom: auto;
   color: #648e73;
   cursor: pointer;
   display: inline-flex;
   font-size: 15px;
-  height: 32px;
+  height: 34px;
   justify-content: center;
   position: absolute;
-  right: 8px;
-  width: 34px;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  z-index: 2;
 }
 
 .customer-password-toggle:hover {
@@ -1330,8 +1340,4 @@
 .customer-password-toggle:focus-visible {
   outline: 2px solid #648e73;
   outline-offset: 2px;
-}
-
-.customer-password-field input {
-  padding-right: 48px !important;
 }
