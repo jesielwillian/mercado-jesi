@@ -127,6 +127,15 @@
                               </button>
                          </div>
                     </form>
+                    <form class="driver-form driver-hidden" id="driver-force-password-form" autocomplete="off">
+                         <div class="driver-section-heading">
+                              <div class="driver-heading-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                              <div><span class="driver-eyebrow">PRIMEIRO ACESSO</span><h2>Crie sua senha pessoal</h2><p>Por segurança, troque a senha temporária recebida do administrador antes de continuar.</p></div>
+                         </div>
+                         <label class="driver-field"><span>Nova senha</span><div class="driver-input-wrap"><i class="fa-solid fa-lock"></i><input id="driver-first-password" type="password" autocomplete="new-password" minlength="8" required placeholder="Mínimo de 8 caracteres"></div></label>
+                         <label class="driver-field"><span>Confirme a nova senha</span><div class="driver-input-wrap"><i class="fa-solid fa-lock"></i><input id="driver-first-password-confirm" type="password" autocomplete="new-password" minlength="8" required placeholder="Digite novamente"></div></label>
+                         <button class="driver-btn primary" id="driver-save-first-password" type="submit"><i class="fa-solid fa-check"></i> Salvar nova senha</button>
+                    </form>
                     <p class="driver-message" hidden="" id="driver-auth-message" role="status">
                     </p>
                     <div class="driver-login-note">

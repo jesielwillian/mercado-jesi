@@ -352,6 +352,10 @@ $("#driver-login-form").addEventListener("submit", async (event) => {
     message("#driver-auth-message", error.message, "error");
     return;
   }
+  if (requiresDeliveryPasswordChange(data.user)) {
+    showForcedPasswordForm();
+    return;
+  }
   message("#driver-auth-message", "Login realizado. Carregando suas entregas…");
   await showSession(data.user);
 });
@@ -384,6 +388,8 @@ $("#driver-logout").addEventListener("click", async () => {
   await supabase.auth.signOut();
   $("#driver-panel").classList.add("driver-hidden");
   $("#driver-auth-card").classList.remove("driver-hidden");
+  $("#driver-force-password-form")?.classList.add("driver-hidden");
+  $("#driver-login-form").classList.remove("driver-hidden");
   $("#driver-password").value = "";
   message("#driver-auth-message", "Você saiu da sua conta.");
 });
@@ -439,8 +445,57 @@ $("#driver-forgot-password")?.addEventListener("click", () => {
   );
 });
 
-if (supabase)
+// Recuperação para contas com e-mail fictício: o administrador gera uma senha temporária.
+$("#driver-forgot-password")?.addEventListener("click", () => {
+  message("#driver-auth-message", "Para recuperar o acesso, solicite uma senha temporária ao administrador da loja.", "info");
+});
+
+function requiresDeliveryPasswordChange(user) {
+  return user?.app_metadata?.delivery_password_change_required === true;
+}
+
+function showForcedPasswordForm() {
+  $("#driver-login-form")?.classList.add("driver-hidden");
+  $("#driver-force-password-form")?.classList.remove("driver-hidden");
+  $("#driver-panel")?.classList.add("driver-hidden");
+  message("#driver-auth-message", "Sua senha é temporária. Crie uma senha pessoal para continuar.", "info");
+}
+
+$("#driver-force-password-form")?.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const password = $("#driver-first-password").value;
+  const confirmation = $("#driver-first-password-confirm").value;
+  if (password.length < 8) return message("#driver-auth-message", "A nova senha precisa ter pelo menos 8 caracteres.", "error");
+  if (password !== confirmation) return message("#driver-auth-message", "As senhas não coincidem.", "error");
+  const button = $("#driver-save-first-password");
+  const original = button.innerHTML;
+  button.disabled = true;
+  button.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Salvando…';
+  try {
+    const { error: passwordError } = await supabase.auth.updateUser({ password });
+    if (passwordError) throw passwordError;
+    const { data, error } = await supabase.functions.invoke("reset-delivery-password", { body: { action: "complete" } });
+    if (error || data?.error) throw new Error(data?.error || error?.message || "Não foi possível concluir a troca de senha.");
+    $("#driver-first-password-form").reset();
+    $("#driver-force-password-form").classList.add("driver-hidden");
+    $("#driver-login-form").classList.remove("driver-hidden");
+    await supabase.auth.signOut();
+    message("#driver-auth-message", "Senha cadastrada com sucesso! Entre novamente com sua nova senha.", "success");
+  } catch (error) {
+    console.error("[Mercado Jesi] Falha ao trocar senha temporária:", error);
+    message("#driver-auth-message", error?.message || "Não foi possível salvar sua nova senha. Tente novamente.", "error");
+  } finally {
+    button.disabled = false;
+    button.innerHTML = original;
+  }
+});
+
+if (supabase) {
   supabase.auth.getSession().then(({ data }) => {
-    if (data.session?.user && !passwordRecoveryMode) showSession(data.session.user);
+    const user = data.session?.user;
+    if (!user) return;
+    if (requiresDeliveryPasswordChange(user)) showForcedPasswordForm();
+    else showSession(user);
   });
+}
 window.addEventListener("pagehide", stopBrowserWatch);
