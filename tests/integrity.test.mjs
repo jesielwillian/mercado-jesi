@@ -34,7 +34,7 @@ test('processador WhatsApp não expõe token no frontend',()=>{
 test('service worker não intercepta o painel administrativo',()=>{
   const sw=read('sw.js');
   assert.match(sw,/url\.pathname\.startsWith\('\/admin\/'\)/);
-  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v14'/);
+  assert.match(sw,/CACHE_VERSION = 'mercado-jesi-shell-v15'/);
   assert.match(sw,/fetch\(request, \{ cache: 'no-store' \}\)/);
 });
 
@@ -90,7 +90,9 @@ test('migrações possuem versões únicas e GPS valida precisão',()=>{
   assert.match(gps,/interval '2 minutes'/);
   assert.match(read('assets/js/delivery-tracking-driver.js'),/MAX_GPS_ACCURACY = 1000/);
   const trackingAdmin = read('assets/js/delivery-tracking-admin.js');
-  assert.match(trackingAdmin,/MAX_GPS_ACCURACY = 100/);
+  assert.match(trackingAdmin,/MAX_GPS_ACCURACY = 1000/);
+  assert.match(trackingAdmin,/storeProximityThresholdMeters/);
+  assert.ok(trackingAdmin.includes('accuracy * 1.5'));
   assert.match(trackingAdmin,/Entregador ainda na loja/);
   assert.match(trackingAdmin,/KNOWN_DELIVERY_POINTS/);
 });

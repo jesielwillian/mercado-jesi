@@ -1,5 +1,5 @@
 /* Mercado Jesi | sw.js | Lógica e comportamento */
-const CACHE_VERSION = 'mercado-jesi-shell-v14';
+const CACHE_VERSION = 'mercado-jesi-shell-v15';
 const CACHE_PREFIX = "mercado-jesi-";
 const SHELL = [
     "/",

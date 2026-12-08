@@ -315,6 +315,16 @@ const STORE_ROUTE_COORDINATES = "-50.39234372582268,-22.750718532309993";
 // quando o entregador permanece parado na loja. Dentro deste raio, usamos
 // exatamente a rota loja-cliente para evitar distâncias divergentes.
 const STORE_GPS_RADIUS_METERS = 250;
+// A margem do próprio GPS precisa entrar na decisão. Ex.: com precisão de
+// ±292 m, uma posição até ~438 m do ponto fixo da loja ainda pode representar
+// o entregador parado no endereço (variação/erro do aparelho).
+function storeProximityThresholdMeters(location) {
+  const accuracy = Number(location?.accuracy_m);
+  const gpsUncertainty = Number.isFinite(accuracy) && accuracy > 0
+    ? accuracy * 1.5
+    : STORE_GPS_RADIUS_METERS;
+  return Math.min(750, Math.max(STORE_GPS_RADIUS_METERS, gpsUncertainty));
+}
 function distanceFromStoreMeters(location) {
   const latitude = Number(location?.latitude);
   const longitude = Number(location?.longitude);
@@ -637,7 +647,7 @@ export async function mountDeliveryTrackingAdmin({
         const deliveryStarted = order.status === "out_for_delivery";
         const usableGps = deliveryStarted ? currentLocation : null;
         const driverAtStore = Boolean(usableGps) &&
-          distanceFromStoreMeters(usableGps) <= STORE_GPS_RADIUS_METERS;
+          distanceFromStoreMeters(usableGps) <= storeProximityThresholdMeters(usableGps);
         if (storeCell) storeCell.textContent = "Calculando rota da loja...";
         cell.textContent = deliveryStarted
           ? (usableGps ? "Calculando rota a partir do GPS..." : "Aguardando GPS preciso do entregador")
@@ -656,7 +666,7 @@ export async function mountDeliveryTrackingAdmin({
             : "Entregador ainda na loja";
         } else if (cell.isConnected && usableGps && driverAtStore) {
           cell.textContent = storeResult
-            ? `${formatDistance(storeResult)} • entregador na loja`
+            ? `${formatDistance(storeResult)} • entregador na loja (GPS ±${Math.round(Number(usableGps.accuracy_m) || 0)} m)`
             : "Entregador na loja; rota indisponível";
         } else if (cell.isConnected && usableGps) {
           const distance = formatDistance(gpsResult);
@@ -666,7 +676,7 @@ export async function mountDeliveryTrackingAdmin({
         }
       }));
       if (!destroyed)
-        msg.textContent = `${orders.length} pedido(s) atribuído(s). Se o GPS estiver a até ${STORE_GPS_RADIUS_METERS} m da loja, a distância exibida será a mesma rota loja-cliente. O GPS só é usado após o pedido sair para entrega; são aceitas leituras de até ±${MAX_GPS_ACCURACY} m e até 5 minutos de idade.`;
+        msg.textContent = `${orders.length} pedido(s) atribuído(s). Para identificar o entregador ainda na loja, o sistema considera a margem de erro do GPS (até 1,5x a precisão informada, limitada a 750 m). Nessa situação, a distância entregador-cliente permanece igual à rota loja-cliente. O GPS só é usado após o pedido sair para entrega; são aceitas leituras de até ±${MAX_GPS_ACCURACY} m e até 5 minutos de idade.`;
     } catch (error) {
       console.error("Erro ao carregar entregas:", error);
       if (!destroyed) {
