@@ -3,8 +3,8 @@ import { supabase } from "./supabase.js";
 const geocodeCache = new Map(),
   GEOCODE_STORAGE_KEY = "mercado-jesi:geocode-cache:v1",
   GEOCODE_CACHE_TTL = 30 * 24 * 60 * 60 * 1000,
-  MAX_GPS_ACCURACY = 100,
-  MAX_LOCATION_AGE = 120000,
+  MAX_GPS_ACCURACY = 1000,
+  MAX_LOCATION_AGE = 5 * 60 * 1000,
   normalize = (v) =>
     String(v || "")
       .normalize("NFD")
@@ -474,7 +474,7 @@ export async function mountDeliveryTrackingAdmin({
     notify("Supabase não está configurado.");
     return;
   }
-  content.innerHTML = `<section class="panel gps-admin-panel" style="padding:22px"><div class="panel-heading"><div><h2>Entregas e rastreamento</h2><p>Compare a rota da loja até o cliente com a distância da posição GPS atual do entregador.</p></div><button class="gps-refresh-button" id="gps-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar posições</button></div><p id="gps-message" role="status">Carregando entregas...</p><div class="table-wrap"><table class="orders-table"><thead><tr><th>Pedido</th><th>Produtos</th><th>Entregador</th><th>Status</th><th>Última atualização GPS</th><th>Distância loja → cliente</th><th>Distância entregador → cliente</th><th>Mapa do entregador</th></tr></thead><tbody id="gps-rows"></tbody></table></div><p style="color:var(--muted);font-size:.85rem;margin-top:14px">“Loja → cliente” usa o mesmo ponto de origem do cálculo exibido nos detalhes do pedido. “Entregador → cliente” usa a posição GPS atual do entregador e é atualizado a cada 15 segundos; depende de GPS recente com precisão de até ${MAX_GPS_ACCURACY} metros.</p></section>`;
+  content.innerHTML = `<section class="panel gps-admin-panel" style="padding:22px"><div class="panel-heading"><div><h2>Entregas e rastreamento</h2><p>Compare a rota da loja até o cliente com a distância da posição GPS atual do entregador.</p></div><button class="gps-refresh-button" id="gps-refresh" type="button"><i class="fa-solid fa-rotate"></i> Atualizar posições</button></div><p id="gps-message" role="status">Carregando entregas...</p><div class="table-wrap"><table class="orders-table"><thead><tr><th>Pedido</th><th>Produtos</th><th>Entregador</th><th>Status</th><th>Última atualização GPS</th><th>Distância loja → cliente</th><th>Distância entregador → cliente</th><th>Mapa do entregador</th></tr></thead><tbody id="gps-rows"></tbody></table></div><p style="color:var(--muted);font-size:.85rem;margin-top:14px">“Loja → cliente” usa o mesmo ponto de origem do cálculo exibido nos detalhes do pedido. “Entregador → cliente” usa a posição GPS atual do entregador e é atualizado a cada 15 segundos; aceita GPS recente com precisão de até ±${MAX_GPS_ACCURACY} metros; a precisão medida aparece ao lado da distância.</p></section>`;
   const msg = content.querySelector("#gps-message"),
     body = content.querySelector("#gps-rows"),
     refresh = content.querySelector("#gps-refresh");
@@ -639,11 +639,11 @@ export async function mountDeliveryTrackingAdmin({
           const distance = formatDistance(gpsResult);
           cell.textContent = gpsResult
             ? `${distance} • GPS ±${Math.round(gpsResult.accuracy ?? 0)} m`
-            : "GPS impreciso ou rota indisponível";
+            : "Não foi possível calcular a rota a partir da última posição GPS";
         }
       }));
       if (!destroyed)
-        msg.textContent = `${orders.length} pedido(s) atribuído(s). O GPS só é usado após o pedido sair para entrega e com precisão de até ${MAX_GPS_ACCURACY} m.`;
+        msg.textContent = `${orders.length} pedido(s) atribuído(s). O GPS só é usado após o pedido sair para entrega; são aceitas leituras de até ±${MAX_GPS_ACCURACY} m e até 5 minutos de idade.`;
     } catch (error) {
       console.error("Erro ao carregar entregas:", error);
       if (!destroyed) {
