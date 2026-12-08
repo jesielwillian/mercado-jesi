@@ -395,6 +395,7 @@ $("#driver-password-toggle")?.addEventListener("click", () => {
   $("#driver-password-toggle").setAttribute("aria-label", visible ? "Ocultar senha" : "Mostrar senha");
   $("#driver-password-toggle i").className = visible ? "fa-regular fa-eye-slash" : "fa-regular fa-eye";
 });
+
 $("#driver-forgot-password")?.addEventListener("click", async () => {
   const email = $("#driver-email").value.trim();
   if (!email) {
@@ -468,7 +469,15 @@ if (supabase) supabase.auth.onAuthStateChange((event) => {
     $("#driver-recovery-form").classList.remove("driver-hidden");
     message("#driver-auth-message", "Defina uma nova senha para sua conta.");
   }
+
+$("#driver-forgot-password")?.addEventListener("click", () => {
+  message(
+    "#driver-auth-message",
+    "Para redefinir sua senha, entre em contato com o administrador da loja.",
+    "info",
+  );
 });
+
 if (supabase)
   supabase.auth.getSession().then(({ data }) => {
     if (data.session?.user && !passwordRecoveryMode) showSession(data.session.user);
