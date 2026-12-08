@@ -119,6 +119,52 @@ function notify(message) {
   toast.classList.add("show");
   setTimeout(() => toast.classList.remove("show"), 2300);
 }
+function showPurchaseStatusPopup(state = "success", order_number = "") {
+  document.querySelector("#purchase-status-popup")?.remove();
+  const config = {
+    success: {
+      title: "Compra realizada com sucesso!",
+      message: "Pagamento aprovado. Obrigado por comprar no Mercado Jesi!",
+      icon: "fa-circle-check",
+    },
+    pending: {
+      title: "Pagamento pendente",
+      message: "Seu pedido foi recebido e o pagamento ainda aguarda confirmação.",
+      icon: "fa-clock",
+    },
+    failure: {
+      title: "Pagamento não aprovado",
+      message: "Não identificamos a aprovação do pagamento. Se houve uma cobrança, aguarde a atualização ou fale com a loja.",
+      icon: "fa-circle-exclamation",
+    },
+  }[state] || {
+    title: "Pedido recebido",
+    message: "Seu pedido foi registrado.",
+    icon: "fa-circle-info",
+  };
+  const popup = document.createElement("div");
+  popup.id = "purchase-status-popup";
+  popup.setAttribute("role", "alertdialog");
+  popup.setAttribute("aria-modal", "true");
+  popup.setAttribute("aria-labelledby", "purchase-status-title");
+  popup.innerHTML = `<style>
+#purchase-status-popup{position:fixed;inset:0;z-index:10060;display:grid;place-items:center;padding:16px;background:rgba(8,18,13,.58);backdrop-filter:blur(5px);animation:receiptFade .18s ease}
+#purchase-status-popup *{box-sizing:border-box}
+#purchase-status-popup .purchase-status-card{width:min(100%,390px);padding:24px;border:1px solid #e5eee7;border-radius:18px;background:#fff;box-shadow:0 20px 65px rgba(0,0,0,.22);text-align:center;color:#183b2b;animation:receiptEnter .2s ease}
+#purchase-status-popup .purchase-status-icon{width:48px;height:48px;display:grid;place-items:center;margin:0 auto 13px;border-radius:15px;background:${state === "success" ? "#eaf7ed" : state === "pending" ? "#fff5e7" : "#fff0ed"};color:${state === "success" ? "#16804b" : state === "pending" ? "#bd7a20" : "#c34b3d"};font-size:22px}
+#purchase-status-popup h2{margin:0 0 8px;font-size:18px;line-height:1.3;color:#173c29}
+#purchase-status-popup p{margin:0;color:#69776d;font-size:13px;line-height:1.55}
+#purchase-status-popup .purchase-status-order{margin-top:8px;font-size:11px;color:#829087}
+#purchase-status-popup button{width:100%;min-height:40px;margin-top:18px;border:0;border-radius:9px;background:#176b45;color:#fff;font-weight:750;cursor:pointer}
+</style><section class="purchase-status-card"><div class="purchase-status-icon"><i class="fa-solid ${config.icon}" aria-hidden="true"></i></div><h2 id="purchase-status-title">${escapeHtml(config.title)}</h2><p>${escapeHtml(config.message)}</p>${order_number ? `<p class="purchase-status-order">Pedido #${escapeHtml(order_number)}</p>` : ""}<button type="button">Entendi</button></section>`;
+  document.body.appendChild(popup);
+  const dismiss = () => popup.remove();
+  popup.querySelector("button").addEventListener("click", dismiss);
+  popup.addEventListener("click", (event) => {
+    if (event.target === popup) dismiss();
+  });
+  popup.querySelector("button").focus();
+}
 function showTrackingReceipt({
   order_number,
   phone,
@@ -194,7 +240,10 @@ function showTrackingReceipt({
 @media(prefers-reduced-motion:reduce){#order-tracking-receipt,#order-tracking-receipt *{animation:none!important;transition:none!important}}
 </style><section class="receipt-card"><button class="receipt-close" type="button" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button><div class="receipt-brand"><i class="fa-solid fa-basket-shopping"></i> MERCADO JESI</div><div class="receipt-success ${state === "failure" ? "warning" : ""}"><i class="fa-solid ${icon}"></i></div><h2 id="tracking-receipt-title">${escapeHtml(heading)}</h2><p class="receipt-description">${escapeHtml(description)}</p>${orderNumberMarkup}${trackingCodeMarkup}<div class="receipt-actions">${paymentAction}<a class="receipt-btn receipt-primary" href="./rastreamento.html"><i class="fa-solid fa-map-location-dot"></i> Acompanhar pedido</a><button class="receipt-btn receipt-shopping" type="button" data-continue-shopping><i class="fa-solid fa-cart-plus"></i> Continuar comprando</button></div><p class="receipt-footer">MERCADO JESI · SUA COMPRA, NOSSA PRIORIDADE</p></section>`;
   document.body.appendChild(overlay);
-  const close = () => overlay.remove();
+  const close = () => {
+    overlay.remove();
+    showPurchaseStatusPopup(state, order_number);
+  };
   overlay.querySelector(".receipt-close").addEventListener("click", close);
   overlay
     .querySelector("[data-continue-shopping]")
@@ -814,7 +863,10 @@ function openCheckout() {
       closeCart();
       root.remove();
       if (data.checkout_url) {
-        showTrackingReceipt({ ...trackingInfo, state: "pending" });
+        // A modal de pedido/rastreamento só será exibida no retorno do Mercado Pago.
+        // A confirmação do pagamento é tratada pelo webhook; o retorno do gateway
+        // define apenas a mensagem inicial exibida ao cliente.
+        window.location.assign(data.checkout_url);
         return;
       }
       cart = [];
