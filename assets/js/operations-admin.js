@@ -1,6 +1,7 @@
 /* Mercado Jesi | operations-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
+import { formatBrazilPhone } from "./phone-mask.js";
 let activeCameraStop = null;
 const money = (value) =>
     new Intl.NumberFormat("pt-BR", {
@@ -833,7 +834,7 @@ export function mountOperationsAdmin({ content, notify = () => {} }) {
       .order("points_balance", { ascending: false })
       .limit(500);
     if (error) throw error;
-    view.innerHTML = `<div class="ops-panel"><h3>Programa de fidelidade</h3><p class="ops-muted">Regra inicial: 1 ponto a cada R$ 10 em pedidos concluídos. O banco concede pontos uma única vez por pedido.</p><div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>CLIENTE</th><th>TELEFONE</th><th>PONTOS DISPONÍVEIS</th><th>PONTOS ACUMULADOS</th></tr></thead><tbody>${(data || []).map((a) => `<tr><td>${esc(a.customers?.full_name)}</td><td>${esc(a.customers?.phone || "—")}</td><td><strong>${a.points_balance}</strong></td><td>${a.lifetime_points}</td></tr>`).join("") || '<tr><td colspan="4">Ainda não há clientes com pontos. Os pontos são creditados automaticamente após pedidos concluídos vinculados a um cadastro de cliente.</td></tr>'}</tbody></table></div></div>`;
+    view.innerHTML = `<div class="ops-panel"><h3>Programa de fidelidade</h3><p class="ops-muted">Regra inicial: 1 ponto a cada R$ 10 em pedidos concluídos. O banco concede pontos uma única vez por pedido.</p><div class="ops-table-wrap"><table class="ops-table"><thead><tr><th>CLIENTE</th><th>TELEFONE</th><th>PONTOS DISPONÍVEIS</th><th>PONTOS ACUMULADOS</th></tr></thead><tbody>${(data || []).map((a) => `<tr><td>${esc(a.customers?.full_name)}</td><td>${esc(formatBrazilPhone(a.customers?.phone) || "—")}</td><td><strong>${a.points_balance}</strong></td><td>${a.lifetime_points}</td></tr>`).join("") || '<tr><td colspan="4">Ainda não há clientes com pontos. Os pontos são creditados automaticamente após pedidos concluídos vinculados a um cadastro de cliente.</td></tr>'}</tbody></table></div></div>`;
   }
   async function render() {
     if (!supabase) {

@@ -1,6 +1,7 @@
 /* Mercado Jesi | Solicitações de recuperação de senha dos entregadores */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
+import { formatBrazilPhone } from "./phone-mask.js";
 
 const esc = (value = "") => String(value).replace(/[&<>"']/g, (char) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
@@ -70,7 +71,7 @@ export async function mountDriversAdmin({ content } = {}) {
     requestRows.innerHTML = list.map((request) => `
       <tr>
         <td><strong>${esc(request.delivery_name || "Entregador")}</strong></td>
-        <td>${esc(request.delivery_phone || "—")}</td>
+        <td>${esc(formatBrazilPhone(request.delivery_phone) || "—")}</td>
         <td>${esc(dateLabel(request.requested_at))}</td>
         <td><button class="drivers-admin-primary" type="button" data-approve-request="${esc(request.id)}" data-driver-id="${esc(request.delivery_id)}" data-driver-name="${esc(request.delivery_name || "Entregador")}"><i class="fa-solid fa-key"></i> Autorizar e gerar senha</button></td>
       </tr>`).join("") || '<tr><td colspan="4" class="drivers-admin-empty">Nenhuma solicitação pendente.</td></tr>';
@@ -119,7 +120,7 @@ export async function mountDriversAdmin({ content } = {}) {
     rows.innerHTML = list.map((driver) => `
       <tr>
         <td><strong>${esc(driver.full_name || "Entregador")}</strong></td>
-        <td>${esc(driver.phone || "—")}</td>
+        <td>${esc(formatBrazilPhone(driver.phone) || "—")}</td>
         <td><span class="drivers-admin-status ${driver.active ? "active" : "inactive"}">${driver.active ? "Ativo" : "Inativo"}</span></td>
         <td><a class="drivers-admin-open" href="../entregador.html" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i> Abrir central</a></td>
       </tr>`).join("") || '<tr><td colspan="4" class="drivers-admin-empty">Nenhum perfil de entregador encontrado.</td></tr>';

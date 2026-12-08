@@ -1310,7 +1310,8 @@
   background: transparent;
   border: 0;
   border-radius: 8px;
-  bottom: 7px;
+  top: 26px;
+  bottom: auto;
   color: #648e73;
   cursor: pointer;
   display: inline-flex;

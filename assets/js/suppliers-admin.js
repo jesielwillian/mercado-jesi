@@ -1,6 +1,7 @@
 /* Mercado Jesi | suppliers-admin.js | Lógica e comportamento */
 import { supabase } from "./supabase.js";
 import { translateErrorMessage } from "./error-translations.js";
+import { formatBrazilPhone } from "./phone-mask.js";
 let content;
 let notify;
 let suppliers = [];
@@ -98,7 +99,7 @@ function renderRows() {
         <tr>
           <td><strong>${escapeHTML(supplier.name)}</strong></td>
           <td>${escapeHTML(supplier.document || "—")}</td>
-          <td>${escapeHTML(supplier.phone || "—")}</td>
+          <td>${escapeHTML(formatBrazilPhone(supplier.phone) || "—")}</td>
           <td>${escapeHTML(supplier.email || "—")}</td>
           <td>
             <span class="suppliers-status ${supplier.active ? "active" : "inactive"}">
@@ -225,7 +226,7 @@ function openForm(supplier = null) {
   if (supplier) {
     form.elements.name.value = supplier.name || "";
     form.elements.document.value = supplier.document || "";
-    form.elements.phone.value = supplier.phone || "";
+    form.elements.phone.value = formatBrazilPhone(supplier.phone || "");
     form.elements.email.value = supplier.email || "";
     form.elements.notes.value = supplier.notes || "";
     form.elements.active.value = String(supplier.active);

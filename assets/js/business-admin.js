@@ -1184,7 +1184,7 @@ export function mountSettingsAdmin({ content, notify }) {
         ${field("Nome da loja", "store_name", s.store_name || "Mercado Jesi")}
         ${field("CNPJ / documento", "document", s.document || "")}
         ${field("E-mail", "email", s.email || "", "email")}
-        ${field("Telefone", "phone", s.phone || "")}
+        ${field("Telefone", "phone", formatBrazilPhone(s.phone || ""), "tel", 'autocomplete="tel" maxlength="15" placeholder="(00) 00000-0000"')}
         ${field("WhatsApp", "whatsapp", s.whatsapp || "", "tel", 'inputmode="numeric" autocomplete="tel" maxlength="15" data-whatsapp-mask="true"')}
         ${field("Endereço", "address", s.address || "")}
         <label class="wide">Horário de funcionamento<textarea name="opening_hours">${esc(s.opening_hours || "")}</textarea></label>
