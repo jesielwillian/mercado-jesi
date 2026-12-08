@@ -1341,3 +1341,56 @@
   outline: 2px solid #648e73;
   outline-offset: 2px;
 }
+
+/* Ajuste definitivo: ícone de senha discreto, dentro do input e sem aparência de botão. */
+.customer-page .customer-form .customer-password-control {
+  display: block !important;
+  min-height: 44px;
+  position: relative !important;
+  width: 100%;
+}
+
+.customer-page .customer-form .customer-password-control > input {
+  box-sizing: border-box;
+  display: block;
+  padding-right: 46px !important;
+  width: 100%;
+}
+
+.customer-page .customer-form .customer-password-control > .customer-password-toggle {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  align-items: center !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  color: #648e73 !important;
+  display: flex !important;
+  height: 24px !important;
+  justify-content: center !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  position: absolute !important;
+  right: 13px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  width: 20px !important;
+  z-index: 3;
+}
+
+.customer-page .customer-form .customer-password-control > .customer-password-toggle:hover,
+.customer-page .customer-form .customer-password-control > .customer-password-toggle:active,
+.customer-page .customer-form .customer-password-control > .customer-password-toggle:focus {
+  background: transparent !important;
+  background-color: transparent !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+.customer-page .customer-form .customer-password-control > .customer-password-toggle:focus-visible {
+  outline: 2px solid #648e73 !important;
+  outline-offset: 3px;
+}
