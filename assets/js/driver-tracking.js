@@ -515,14 +515,18 @@ $("#driver-force-password-form")?.addEventListener("submit", async (event) => {
     if (passwordError) throw passwordError;
     const { data, error } = await supabase.functions.invoke("reset-delivery-password", { body: { action: "complete" } });
     if (error || data?.error) throw new Error(data?.error || error?.message || "Não foi possível concluir a troca de senha.");
-    $("#driver-first-password-form").reset();
+    $("#driver-force-password-form").reset();
     $("#driver-force-password-form").classList.add("driver-hidden");
     $("#driver-login-form").classList.remove("driver-hidden");
     await supabase.auth.signOut();
     message("#driver-auth-message", "Senha cadastrada com sucesso! Entre novamente com sua nova senha.", "success");
   } catch (error) {
     console.error("[Mercado Jesi] Falha ao trocar senha temporária:", error);
-    message("#driver-auth-message", error?.message || "Não foi possível salvar sua nova senha. Tente novamente.", "error");
+    const errorText = String(error?.message || "");
+    const friendlyMessage = /New password should be different from the old password/i.test(errorText)
+      ? "A nova senha precisa ser diferente da senha temporária atual. Escolha outra senha."
+      : (errorText || "Não foi possível salvar sua nova senha. Tente novamente.");
+    message("#driver-auth-message", friendlyMessage, "error");
   } finally {
     button.disabled = false;
     button.innerHTML = original;

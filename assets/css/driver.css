@@ -1160,3 +1160,15 @@ body.driver-page {
 
 .driver-recovery-form { margin-top: 16px; }
 .driver-hidden { display: none !important; }
+
+
+/* Primeiro acesso do entregador: botão compacto, sem esticar na grade do formulário. */
+#driver-force-password-form #driver-save-first-password {
+  align-self: start;
+  justify-self: start;
+  width: fit-content;
+  min-height: 34px;
+  height: 34px;
+  padding: 6px 14px;
+  line-height: 1.2;
+}
