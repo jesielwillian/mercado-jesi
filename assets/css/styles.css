@@ -3730,3 +3730,20 @@ button.primary:hover,
     transform: translateY(0) scale(1);
   }
 }
+
+/* Checkout: mesmo visual e efeito do botão fechar da sacola */
+.checkout-head .checkout-close {
+  background-color: #648E73 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  color: #fff !important;
+  height: 34px;
+  width: 34px;
+  transition: transform .2s ease, background-color .2s ease, color .2s ease !important;
+}
+
+.checkout-head .checkout-close:hover {
+  background: var(--yellow) !important;
+  color: var(--green-dark) !important;
+  transform: rotate(90deg) !important;
+}
