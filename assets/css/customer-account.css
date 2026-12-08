@@ -1300,97 +1300,66 @@
   }
 }
 
-/* Controle para visualizar ou ocultar a senha */
-.customer-password-field {
-  position: relative;
+/* Campo de senha com ícone de visibilidade dentro do próprio input */
+.customer-page .customer-form label.customer-password-field {
+  display: block !important;
+  min-width: 0 !important;
+  position: relative !important;
+  width: 100% !important;
 }
 
-.customer-password-control {
-  position: relative;
-  width: 100%;
-}
-
-.customer-password-control input {
-  padding-right: 48px !important;
-}
-
-.customer-password-toggle {
-  align-items: center;
-  background: transparent;
-  border: 0;
-  border-radius: 8px;
-  color: #648e73;
-  cursor: pointer;
-  display: inline-flex;
-  font-size: 15px;
-  height: 34px;
-  justify-content: center;
-  position: absolute;
-  right: 7px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 36px;
-  z-index: 2;
-}
-
-.customer-password-toggle:hover {
-  background: #edf4ee;
-}
-
-.customer-password-toggle:focus-visible {
-  outline: 2px solid #648e73;
-  outline-offset: 2px;
-}
-
-/* Ajuste definitivo: ícone de senha discreto, dentro do input e sem aparência de botão. */
 .customer-page .customer-form .customer-password-control {
   display: block !important;
-  min-height: 44px;
+  min-width: 0 !important;
   position: relative !important;
-  width: 100%;
+  width: 100% !important;
+  margin-top: 6px;
 }
 
 .customer-page .customer-form .customer-password-control > input {
-  box-sizing: border-box;
-  display: block;
-  padding-right: 46px !important;
-  width: 100%;
+  box-sizing: border-box !important;
+  display: block !important;
+  margin: 0 !important;
+  padding-right: 48px !important;
+  width: 100% !important;
+  min-width: 0 !important;
 }
 
 .customer-page .customer-form .customer-password-control > .customer-password-toggle {
   appearance: none !important;
   -webkit-appearance: none !important;
-  align-items: center !important;
-  background: transparent !important;
-  background-color: transparent !important;
+  background: none !important;
   border: 0 !important;
   border-radius: 0 !important;
   box-shadow: none !important;
   color: #648e73 !important;
-  display: flex !important;
+  cursor: pointer;
+  display: grid !important;
   height: 24px !important;
-  justify-content: center !important;
-  margin: 0 !important;
+  width: 24px !important;
   min-height: 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
+  place-items: center !important;
   position: absolute !important;
-  right: 13px !important;
+  right: 12px !important;
   top: 50% !important;
   transform: translateY(-50%) !important;
-  width: 20px !important;
-  z-index: 3;
+  z-index: 5 !important;
 }
 
 .customer-page .customer-form .customer-password-control > .customer-password-toggle:hover,
 .customer-page .customer-form .customer-password-control > .customer-password-toggle:active,
 .customer-page .customer-form .customer-password-control > .customer-password-toggle:focus {
-  background: transparent !important;
-  background-color: transparent !important;
+  background: none !important;
   box-shadow: none !important;
-  outline: none;
+  outline: none !important;
 }
 
-.customer-page .customer-form .customer-password-control > .customer-password-toggle:focus-visible {
-  outline: 2px solid #648e73 !important;
-  outline-offset: 3px;
+.customer-page .customer-form .customer-password-control > .customer-password-toggle i {
+  display: block;
+  font-size: 15px;
+  line-height: 1;
+  pointer-events: none;
 }
+
