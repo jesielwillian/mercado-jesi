@@ -273,6 +273,12 @@ function renderPage() {
       .inventory-history-item small {
         display:block;color:var(--muted,#9295a2);margin-top:5px
       }
+      .inventory-danger {
+        border:1px solid rgba(220,38,38,.35);color:#dc2626;background:transparent;
+        border-radius:10px;padding:10px 14px;font:inherit;font-weight:600;cursor:pointer
+      }
+      .inventory-danger:disabled { opacity:.6;cursor:wait }
+      .inventory-history-notice { display:block;color:var(--muted,#9295a2);margin-top:12px;font-size:12px }
       .inventory-history-value {font-weight:700;white-space:nowrap}
       @media(max-width:650px) {
         .inventory-summary {grid-template-columns:1fr}
@@ -553,10 +559,40 @@ async function showHistory(productId) {
         <p>${escapeHTML(product.name)}</p>
         <div id="inventory-history-content">Carregando histórico...</div>
         <div class="inventory-modal-actions">
+          <button type="button" class="inventory-danger" id="archive-movement-history">
+            <i class="fa-solid fa-box-archive" aria-hidden="true"></i> Limpar histórico
+          </button>
           <button type="button" class="inventory-secondary" data-close-modal>Fechar</button>
         </div>
+        <small class="inventory-history-notice">
+          A limpeza arquiva os registros para auditoria e não altera o saldo do estoque.
+        </small>
       </section>
     </div>`;
+  root.querySelector("#archive-movement-history").addEventListener("click", async () => {
+    const confirmed = window.confirm(
+      `Deseja limpar o histórico de movimentações de ${product.name}? Os registros serão arquivados para auditoria. O saldo atual do estoque não será alterado.`,
+    );
+    if (!confirmed) return;
+
+    const button = root.querySelector("#archive-movement-history");
+    button.disabled = true;
+    button.textContent = "Arquivando...";
+    try {
+      const { data, error } = await supabase.rpc(
+        "archive_stock_movement_history",
+        { p_product_id: productId },
+      );
+      if (error) throw error;
+      notify(`${Number(data || 0)} movimentação(ões) arquivada(s). O estoque não foi alterado.`);
+      await showHistory(productId);
+    } catch (error) {
+      console.error("Erro ao arquivar histórico:", error);
+      notify(translateErrorMessage(error.message) || "Não foi possível arquivar o histórico.");
+      button.disabled = false;
+      button.innerHTML = '<i class="fa-solid fa-box-archive" aria-hidden="true"></i> Limpar histórico';
+    }
+  });
   root.addEventListener("click", (event) => {
     if (event.target.matches("[data-close-modal]")) closeModal();
   });
