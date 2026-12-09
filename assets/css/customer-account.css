@@ -1363,3 +1363,15 @@
   pointer-events: none;
 }
 
+/* Mantém os campos sem o fundo azul aplicado pelo preenchimento automático do navegador. */
+.customer-page .customer-form input:-webkit-autofill,
+.customer-page .customer-form input:-webkit-autofill:hover,
+.customer-page .customer-form input:-webkit-autofill:focus,
+.customer-page .customer-form input:-webkit-autofill:active,
+.customer-page .customer-form input:autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fbfdfb inset !important;
+  -webkit-text-fill-color: #648e73 !important;
+  background-color: #fbfdfb !important;
+  caret-color: #648e73;
+  transition: background-color 99999s ease-out 0s;
+}
