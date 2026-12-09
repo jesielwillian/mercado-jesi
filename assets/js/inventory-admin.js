@@ -114,7 +114,7 @@ function render() {
             </span>
           </div>
         </td>
-        <td>${escapeHTML(product.unit || "un")}</td>
+        <td>${escapeHTML(product.unit === "pack" ? "pac" : product.unit || "un")}</td>
         <td><strong>${number(stock.quantity)}</strong></td>
         <td>${number(stock.minimum)}</td>
         <td>

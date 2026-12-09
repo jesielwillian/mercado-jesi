@@ -3,7 +3,7 @@
 create extension if not exists pgcrypto;
 
 create type public.app_role as enum ('owner','admin','manager','operator','customer');
-create type public.product_unit as enum ('un','kg','g','l','ml','pac');
+create type public.product_unit as enum ('un','kg','g','l','ml','pack');
 create type public.order_status as enum ('pending','confirmed','preparing','ready','out_for_delivery','completed','cancelled');
 
 create table public.profiles (
