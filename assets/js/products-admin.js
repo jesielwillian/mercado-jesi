@@ -231,7 +231,7 @@ function openForm(product = null) {
         ["g", "Grama (g)"],
         ["l", "Litro (L)"],
         ["ml", "Mililitro (ml)"],
-        ["pack", "Pacote"],
+        ["pac", "Pacote"],
       ]
         .map(
           ([value, label]) =>
