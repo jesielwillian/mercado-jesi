@@ -287,6 +287,18 @@ body.driver-page {
   color: #a4afa7;
 }
 
+/* Remove o fundo azul do preenchimento automático do Chrome */
+.driver-input-wrap input:-webkit-autofill,
+.driver-input-wrap input:-webkit-autofill:hover,
+.driver-input-wrap input:-webkit-autofill:focus,
+.driver-input-wrap input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #fbfdfb inset !important;
+  box-shadow: 0 0 0 1000px #fbfdfb inset !important;
+  -webkit-text-fill-color: var(--ink) !important;
+  caret-color: var(--ink);
+  transition: background-color 99999s ease-out;
+}
+
 .driver-form-action {
   grid-column: 1/-1;
 }
