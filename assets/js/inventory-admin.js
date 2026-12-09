@@ -420,7 +420,7 @@ function openMovement(productId = "") {
             </div>
             <div class="inventory-field">
               <label for="movement-quantity" id="movement-quantity-label">Quantidade</label>
-              <input id="movement-quantity" type="number" min="0.001" step="0.001" required placeholder="0,000">
+              <input id="movement-quantity" type="number" min="0.001" step="1" required placeholder="0">
             </div>
           </div>
 
@@ -443,22 +443,33 @@ function openMovement(productId = "") {
     </div>
   `;
   const root = content.querySelector("#inventory-modal-root");
-  root
-    .querySelector("#movement-product")
-    .addEventListener("change", (event) => {
-      selectedProduct =
-        products.find((item) => item.id === event.target.value) || null;
-    });
-  root.querySelector("#movement-type").addEventListener("change", (event) => {
-    const adjustment = event.target.value === "adjustment";
-    root.querySelector("#movement-quantity-label").textContent = adjustment
-      ? "Novo saldo final"
-      : "Quantidade";
-    root.querySelector("#movement-quantity").placeholder = adjustment
+  const quantityInput = root.querySelector("#movement-quantity");
+  const quantityLabel = root.querySelector("#movement-quantity-label");
+  const movementType = root.querySelector("#movement-type");
+
+  function configureMovementQuantity() {
+    const unit = String(selectedProduct?.unit || "un").toLowerCase();
+    // Mantém a mesma regra usada no PDV: somente kg e litro aceitam frações.
+    const allowsFraction = ["kg", "l"].includes(unit);
+    const adjustment = movementType.value === "adjustment";
+
+    quantityLabel.textContent = adjustment ? "Novo saldo final" : "Quantidade";
+    quantityInput.step = allowsFraction ? "0.001" : "1";
+    quantityInput.min = adjustment ? "0" : allowsFraction ? "0.001" : "1";
+    quantityInput.placeholder = adjustment
       ? "Informe o saldo final"
-      : "0,000";
-    root.querySelector("#movement-quantity").min = adjustment ? "0" : "0.001";
+      : allowsFraction
+        ? "0,000"
+        : "0";
+  }
+
+  root.querySelector("#movement-product").addEventListener("change", (event) => {
+    selectedProduct =
+      products.find((item) => item.id === event.target.value) || null;
+    configureMovementQuantity();
   });
+  movementType.addEventListener("change", configureMovementQuantity);
+  configureMovementQuantity();
   root
     .querySelector("#inventory-movement-form")
     .addEventListener("submit", saveMovement);
@@ -483,12 +494,22 @@ async function saveMovement(event) {
     notify("Selecione um produto.");
     return;
   }
+  const unit = String(
+    products.find((item) => item.id === productId)?.unit || "un",
+  ).toLowerCase();
+  const allowsFraction = ["kg", "l"].includes(unit);
+
   if (
     !Number.isFinite(quantity) ||
     quantity < 0 ||
-    (type !== "adjustment" && quantity <= 0)
+    (type !== "adjustment" && quantity <= 0) ||
+    (!allowsFraction && !Number.isInteger(quantity))
   ) {
-    notify("Informe uma quantidade válida.");
+    notify(
+      allowsFraction
+        ? "Informe uma quantidade válida."
+        : "Para este produto, informe uma quantidade inteira.",
+    );
     return;
   }
   if (type === "adjustment" && quantity === 0) {
