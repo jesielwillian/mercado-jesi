@@ -3746,3 +3746,16 @@ button.primary:hover,
   color: var(--green-dark) !important;
   transform: rotate(90deg) !important;
 }
+
+
+/* Correção: espaço para a sombra dos cards dentro do carrossel */
+.product-carousel {
+  box-sizing: border-box;
+  padding: 12px 10px 26px;
+}
+
+/* Hover mais discreto para não cortar o topo dos primeiros cards */
+.product-card:hover {
+  box-shadow: 0 12px 26px rgba(100, 142, 115, .11);
+  transform: translateY(-3px);
+}
