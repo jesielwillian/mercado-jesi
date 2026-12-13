@@ -2,8 +2,6 @@
   <img src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi" width="190" />
 </p>
 
-<h1 align="center">Mercado Jesi</h1>
-
 <p align="center">
   <strong>Uma experiência de mercado conectada: da escolha dos produtos à entrega na porta.</strong>
 </p>
@@ -33,7 +31,7 @@ O **Mercado Jesi** é uma plataforma web desenvolvida para integrar a presença 
 Mais do que um catálogo on-line, o projeto conecta diferentes etapas da operação em uma única aplicação: o cliente encontra produtos e acompanha seus pedidos, enquanto a equipe administra cadastros, vendas, caixa, estoque e entregas em áreas específicas.
 
 <p align="center">
-  <img src="assets/imagens/imagem-hero.webp" alt="Apresentação visual do Mercado Jesi" width="75%" />
+  <img src="assets/imagens/imagem-hero.webp" alt="Apresentação visual do Mercado Jesi" width="50%" />
 </p>
 
 ## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Destaques da plataforma
