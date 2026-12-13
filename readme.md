@@ -26,36 +26,36 @@
 
 <a id="visao-geral"></a>
 
-## <img src="https://api.iconify.design/lucide:store.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Visão geral
+## <img src="https://api.iconify.design/lucide/store.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Visão geral
 
 O **Mercado Jesi** é uma plataforma web desenvolvida para integrar a presença digital do mercado às rotinas que mantêm a loja funcionando. A solução reúne uma vitrine de produtos, jornada de compra, checkout, área do cliente, painel administrativo, ponto de venda, gestão de estoque e logística de entregas.
 
 Mais do que um catálogo on-line, o projeto conecta diferentes etapas da operação em uma única aplicação: o cliente encontra produtos e acompanha seus pedidos, enquanto a equipe administra cadastros, vendas, caixa, estoque e entregas em áreas específicas.
 
 <p align="center">
-  <img src="assets/imagens/imagem-hero.webp" alt="Apresentação visual do Mercado Jesi" width="100%" />
+  <img src="assets/imagens/imagem-hero.webp" alt="Apresentação visual do Mercado Jesi" width="75%" />
 </p>
 
-## <img src="https://api.iconify.design/lucide:sparkles.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Destaques da plataforma
+## <img src="https://api.iconify.design/lucide/sparkles.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Destaques da plataforma
 
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="https://api.iconify.design/lucide:shopping-basket.svg?color=%23fedf37" width="20" align="absmiddle" /> Compra simplificada</h3>
+      <h3><img src="https://api.iconify.design/lucide/shopping-basket.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Compra simplificada</h3>
       Catálogo por categorias, busca de produtos, sacola persistente e checkout integrado.
     </td>
     <td width="50%" valign="top">
-      <h3><img src="https://api.iconify.design/lucide:layout-dashboard.svg?color=%23fedf37" width="20" align="absmiddle" /> Gestão centralizada</h3>
+      <h3><img src="https://api.iconify.design/lucide/layout-dashboard.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Gestão centralizada</h3>
       Painel administrativo com módulos para acompanhar vendas, pedidos, estoque e operação.
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <h3><img src="https://api.iconify.design/lucide:truck.svg?color=%23fedf37" width="20" align="absmiddle" /> Entrega acompanhada</h3>
+      <h3><img src="https://api.iconify.design/lucide/truck.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Entrega acompanhada</h3>
       Área do entregador, atualização de status, localização GPS e rastreamento público.
     </td>
     <td width="50%" valign="top">
-      <h3><img src="https://api.iconify.design/lucide:bot.svg?color=%23fedf37" width="20" align="absmiddle" /> Atendimento com IA</h3>
+      <h3><img src="https://api.iconify.design/lucide/bot.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Atendimento com IA</h3>
       JesiBot integrado ao Gemini para responder com contexto do catálogo e das configurações da loja.
     </td>
   </tr>
@@ -63,7 +63,7 @@ Mais do que um catálogo on-line, o projeto conecta diferentes etapas da operaç
 
 <a id="experiencia-de-compra"></a>
 
-## <img src="https://api.iconify.design/lucide:shopping-cart.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Experiência de compra
+## <img src="https://api.iconify.design/lucide/shopping-cart.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Experiência de compra
 
 A vitrine pública foi pensada para facilitar a descoberta de produtos e conduzir o consumidor até a finalização do pedido.
 
@@ -88,7 +88,7 @@ O checkout permanece disponível sem exigir que o consumidor entre em uma conta.
 
 <a id="gestao-da-operacao"></a>
 
-## <img src="https://api.iconify.design/lucide:monitor-cog.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Gestão da operação
+## <img src="https://api.iconify.design/lucide/monitor-cog.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Gestão da operação
 
 O painel administrativo concentra ferramentas para a equipe acompanhar e executar atividades do mercado.
 
@@ -107,7 +107,7 @@ O painel administrativo concentra ferramentas para a equipe acompanhar e executa
 
 O acesso administrativo utiliza Supabase Auth, perfis de equipe e políticas de Row Level Security (RLS). As permissões efetivas devem ser revisadas no ambiente Supabase antes da publicação.
 
-## <img src="https://api.iconify.design/lucide:truck.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Entregas e rastreamento
+## <img src="https://api.iconify.design/lucide/truck.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Entregas e rastreamento
 
 A logística possui uma área dedicada ao entregador (`entregador.html`) e uma página pública de acompanhamento (`rastreamento.html`).
 
@@ -117,7 +117,7 @@ A logística possui uma área dedicada ao entregador (`entregador.html`) e uma p
 - O cliente acompanha o pedido por meio de um código de rastreamento.
 - Atualizações de status e localização são apoiadas pelas estruturas de banco e funções implementadas no Supabase.
 
-## <img src="https://api.iconify.design/lucide:bot.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> JesiBot — assistente virtual
+## <img src="https://api.iconify.design/lucide/bot.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> JesiBot — assistente virtual
 
 O **JesiBot** é o assistente conversacional do Mercado Jesi. O componente está disponível na vitrine, na área do cliente e na página de rastreamento.
 
@@ -135,7 +135,7 @@ Para ativar a integração, configure `MERCADO_JESI_GEMINI_API_KEY` nas variáve
 
 <a id="tecnologias"></a>
 
-## <img src="https://api.iconify.design/lucide:layers-3.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Tecnologias
+## <img src="https://api.iconify.design/lucide/layers-3.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Tecnologias
 
 | Camada | Tecnologias e serviços |
 | --- | --- |
@@ -150,7 +150,7 @@ Para ativar a integração, configure `MERCADO_JESI_GEMINI_API_KEY` nas variáve
 | Hospedagem | Configuração de implantação com Vercel |
 | Testes | Node.js Test Runner |
 
-## <img src="https://api.iconify.design/lucide:folder-tree.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Estrutura do projeto
+## <img src="https://api.iconify.design/lucide/folder-tree.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Estrutura do projeto
 
 ```text
 mercado-jesi/
@@ -180,7 +180,7 @@ mercado-jesi/
 └── readme.md                   # Documentação
 ```
 
-## <img src="https://api.iconify.design/lucide:terminal.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Executar localmente
+## <img src="https://api.iconify.design/lucide/terminal.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Executar localmente
 
 O projeto utiliza módulos JavaScript e recursos que precisam ser servidos por HTTP. **Não abra `index.html` diretamente com `file://`.**
 
@@ -209,7 +209,7 @@ Os testes utilizam o executor nativo `node --test` e os arquivos em `tests/`.
 
 <a id="configuracao"></a>
 
-## <img src="https://api.iconify.design/lucide:database.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Configuração do Supabase
+## <img src="https://api.iconify.design/lucide/database.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Configuração do Supabase
 
 O frontend utiliza a URL do projeto e uma chave pública (`anon`/`publishable`) em `assets/js/config.js`. Essas informações públicas não substituem as regras de segurança do banco.
 
@@ -271,7 +271,7 @@ supabase functions deploy process-whatsapp-queue
 
 Publique também as demais funções existentes em `supabase/functions/` quando os respectivos fluxos estiverem habilitados. Confira a configuração e os Secrets exigidos por cada função.
 
-## <img src="https://api.iconify.design/lucide:shield-check.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Segurança e cuidados de produção
+## <img src="https://api.iconify.design/lucide/shield-check.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Segurança e cuidados de produção
 
 - Nunca envie `service_role`, tokens privados ou segredos para o navegador.
 - Mantenha credenciais privadas somente em variáveis seguras/Secrets do ambiente server-side.
@@ -282,7 +282,7 @@ Publique também as demais funções existentes em `supabase/functions/` quando 
 - Utilize HTTPS em produção, especialmente para autenticação, checkout, câmera e geolocalização.
 - Faça backup e revise as migrações antes de atualizar o banco remoto.
 
-## <img src="https://api.iconify.design/lucide:rocket.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Implantação
+## <img src="https://api.iconify.design/lucide/rocket.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Implantação
 
 O repositório inclui `vercel.json` com configurações de rotas e cabeçalhos. Para publicar uma versão:
 
@@ -293,7 +293,7 @@ O repositório inclui `vercel.json` com configurações de rotas e cabeçalhos. 
 5. Configure os Secrets de pagamento, notificações e demais integrações habilitadas.
 6. Execute os testes e valide os fluxos críticos em ambiente controlado antes de liberar a versão.
 
-## <img src="https://api.iconify.design/lucide:clipboard-check.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Checklist de validação
+## <img src="https://api.iconify.design/lucide/clipboard-check.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Checklist de validação
 
 Antes de uma publicação, confira:
 
@@ -309,7 +309,7 @@ Antes de uma publicação, confira:
 - [ ] Layout em celulares, tablets e desktops.
 - [ ] Instalação PWA e comportamento esperado quando estiver sem conexão.
 
-## <img src="https://api.iconify.design/lucide:info.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Observações e limites conhecidos
+## <img src="https://api.iconify.design/lucide/info.svg?color=%23fedf37" width="17" height="17" alt="ícone" /> Observações e limites conhecidos
 
 - O modo local baseado em IndexedDB é útil para desenvolvimento, mas não sincroniza dados entre dispositivos nem substitui o Supabase em produção.
 - O cache do PWA não garante a conclusão de compras sem conexão.
