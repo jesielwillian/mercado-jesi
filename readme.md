@@ -1,153 +1,263 @@
-# Mercado Jesi
+<p align="center">
+  <img src="assets/imagens/jesi-logo.webp" alt="Mercado Jesi" width="190" />
+</p>
 
-Aplicação web de comércio local para apresentar o catálogo do Mercado Jesi, receber pedidos e oferecer uma área administrativa para acompanhar a operação da loja. O projeto combina uma vitrine responsiva, módulos de gestão, integração com Supabase e recursos de checkout, entrega e rastreamento.
+<h1 align="center">Mercado Jesi</h1>
 
-> **Objetivo:** reunir a experiência de compra do cliente e as principais rotinas operacionais em uma aplicação web única, com interface adaptável a desktop, tablet e celular.
+<p align="center">
+  <strong>Uma experiência de mercado conectada: da escolha dos produtos à entrega na porta.</strong>
+</p>
 
-## Visão geral
+<p align="center">
+  <img src="https://img.shields.io/badge/PLATAFORMA-E--COMMERCE-fedf37?style=for-the-badge&labelColor=171717" alt="Plataforma e-commerce" />
+  <img src="https://img.shields.io/badge/INTERFACE-RESPONSIVA-fedf37?style=for-the-badge&labelColor=171717" alt="Interface responsiva" />
+  <img src="https://img.shields.io/badge/BACKEND-SUPABASE-fedf37?style=for-the-badge&labelColor=171717" alt="Backend Supabase" />
+</p>
 
-### Vitrine e experiência do cliente
+<p align="center">
+  <a href="#visao-geral">Visão geral</a> ·
+  <a href="#experiencia-de-compra">Experiência de compra</a> ·
+  <a href="#gestao-da-operacao">Gestão</a> ·
+  <a href="#tecnologias">Tecnologias</a> ·
+  <a href="#configuracao">Configuração</a>
+</p>
 
-- Catálogo de produtos e categorias com busca.
-- Sacola persistida no navegador entre visitas.
-- Checkout integrado a uma Edge Function, com validação de preço e estoque no servidor.
-- Formulário de contato e envio de mensagens para o painel administrativo.
-- Consulta de pedido e acompanhamento público por código de rastreamento.
-- Interface responsiva e recursos de PWA para instalação e cache do shell estático.
+---
 
-### Painel administrativo
+<a id="visao-geral"></a>
 
-- Autenticação de equipe com Supabase Auth e autorização baseada em perfil/RLS.
-- Visão geral com indicadores consultados dos dados reais.
-- Gestão de produtos, categorias, imagens e estoque.
-- Gestão de pedidos, clientes, fornecedores, mensagens e configurações.
-- Ponto de venda (PDV), abertura e fechamento de caixa.
-- Operações avançadas: compras, recebimento, lotes e validade, quadro de separação, código de barras, etiquetas e fidelidade.
-- Gestão de entregadores e acompanhamento de entregas.
+## <img src="https://api.iconify.design/lucide:store.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Visão geral
 
-### Entrega e rastreamento
+O **Mercado Jesi** é uma plataforma web desenvolvida para integrar a presença digital do mercado às rotinas que mantêm a loja funcionando. A solução reúne uma vitrine de produtos, jornada de compra, checkout, área do cliente, painel administrativo, ponto de venda, gestão de estoque e logística de entregas.
 
-- Área dedicada ao entregador.
-- Compartilhamento de posição GPS durante a entrega.
-- Página pública `rastreamento.html` para acompanhar o pedido com código secreto.
-- Atualização automática de status e posição, respeitando as validações implementadas no banco.
+Mais do que um catálogo on-line, o projeto conecta diferentes etapas da operação em uma única aplicação: o cliente encontra produtos e acompanha seus pedidos, enquanto a equipe administra cadastros, vendas, caixa, estoque e entregas em áreas específicas.
 
-## Tecnologias
+<p align="center">
+  <img src="assets/imagens/imagem-hero.webp" alt="Apresentação visual do Mercado Jesi" width="100%" />
+</p>
 
-| Camada | Tecnologia |
+## <img src="https://api.iconify.design/lucide:sparkles.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Destaques da plataforma
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="https://api.iconify.design/lucide:shopping-basket.svg?color=%23fedf37" width="20" align="absmiddle" /> Compra simplificada</h3>
+      Catálogo por categorias, busca de produtos, sacola persistente e checkout integrado.
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="https://api.iconify.design/lucide:layout-dashboard.svg?color=%23fedf37" width="20" align="absmiddle" /> Gestão centralizada</h3>
+      Painel administrativo com módulos para acompanhar vendas, pedidos, estoque e operação.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3><img src="https://api.iconify.design/lucide:truck.svg?color=%23fedf37" width="20" align="absmiddle" /> Entrega acompanhada</h3>
+      Área do entregador, atualização de status, localização GPS e rastreamento público.
+    </td>
+    <td width="50%" valign="top">
+      <h3><img src="https://api.iconify.design/lucide:bot.svg?color=%23fedf37" width="20" align="absmiddle" /> Atendimento com IA</h3>
+      JesiBot integrado ao Gemini para responder com contexto do catálogo e das configurações da loja.
+    </td>
+  </tr>
+</table>
+
+<a id="experiencia-de-compra"></a>
+
+## <img src="https://api.iconify.design/lucide:shopping-cart.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Experiência de compra
+
+A vitrine pública foi pensada para facilitar a descoberta de produtos e conduzir o consumidor até a finalização do pedido.
+
+- **Catálogo e descoberta:** produtos organizados por categorias, pesquisa e apresentação de informações comerciais.
+- **Sacola de compras:** itens mantidos no navegador entre visitas.
+- **Checkout:** criação do pedido por função server-side, com validação de preço e disponibilidade no servidor.
+- **Pagamento on-line:** integração com Mercado Pago Checkout Pro e confirmação de pagamento por webhook.
+- **Consulta de pedidos:** busca de pedido e acompanhamento por código de rastreamento.
+- **Contato com a loja:** mensagens enviadas pela interface pública e disponibilizadas para a equipe.
+- **PWA:** manifesto e Service Worker para permitir a instalação da experiência em dispositivos compatíveis.
+
+### Área do cliente
+
+A página `cliente.html` reúne recursos de conta e relacionamento:
+
+- Cadastro, login por e-mail e recuperação de senha.
+- Edição de perfil e gerenciamento de endereços.
+- Lista de produtos favoritos.
+- Histórico de pedidos e opção de comprar novamente, considerando a disponibilidade atual dos itens.
+
+O checkout permanece disponível sem exigir que o consumidor entre em uma conta. O acesso aos dados pessoais é controlado pelas políticas de segurança do Supabase.
+
+<a id="gestao-da-operacao"></a>
+
+## <img src="https://api.iconify.design/lucide:monitor-cog.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Gestão da operação
+
+O painel administrativo concentra ferramentas para a equipe acompanhar e executar atividades do mercado.
+
+| Módulo | Recursos disponíveis |
 | --- | --- |
-| Interface | HTML5, CSS3 e JavaScript ES Modules |
-| Estilização | CSS responsivo, Grid, Flexbox e variáveis CSS |
-| Backend e banco | Supabase (PostgreSQL, Auth, RLS, Storage e Realtime) |
-| Operações server-side | Supabase Edge Functions e RPCs SQL |
-| Pagamentos | Mercado Pago Checkout Pro |
-| Mapas | OpenStreetMap |
-| PWA | Web App Manifest e Service Worker |
+| **Visão geral** | Indicadores e acompanhamento das informações operacionais. |
+| **Produtos e categorias** | Cadastro, edição, organização, imagens e disponibilidade. |
+| **Estoque** | Controle de quantidades e movimentações. |
+| **Pedidos** | Consulta, atualização de etapas, arquivamento, restauração e exclusão segura conforme regras implementadas. |
+| **Clientes** | Consulta e administração dos registros de clientes. |
+| **Fornecedores** | Cadastro e manutenção de fornecedores. |
+| **PDV e caixa** | Ponto de venda, abertura, movimentações e fechamento de caixa. |
+| **Operações** | Compras, recebimento, lotes, validade, separação, códigos de barras, etiquetas e fidelidade. |
+| **Entregas** | Gestão de entregadores, atribuição e acompanhamento de entregas. |
+| **Mensagens e configurações** | Recebimento de contatos e manutenção de configurações da loja. |
+
+O acesso administrativo utiliza Supabase Auth, perfis de equipe e políticas de Row Level Security (RLS). As permissões efetivas devem ser revisadas no ambiente Supabase antes da publicação.
+
+## <img src="https://api.iconify.design/lucide:truck.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Entregas e rastreamento
+
+A logística possui uma área dedicada ao entregador (`entregador.html`) e uma página pública de acompanhamento (`rastreamento.html`).
+
+- A equipe pode administrar entregadores e atribuir entregas.
+- O entregador utiliza uma interface própria para consultar e atualizar o andamento do serviço.
+- O compartilhamento de localização utiliza GPS do dispositivo, sujeito à permissão do navegador e ao uso de HTTPS.
+- O cliente acompanha o pedido por meio de um código de rastreamento.
+- Atualizações de status e localização são apoiadas pelas estruturas de banco e funções implementadas no Supabase.
+
+## <img src="https://api.iconify.design/lucide:bot.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> JesiBot — assistente virtual
+
+O **JesiBot** é o assistente conversacional do Mercado Jesi. O componente está disponível na vitrine, na área do cliente e na página de rastreamento.
+
+A interface do chat é executada no navegador, enquanto a comunicação com o modelo passa pelo endpoint `api/chatbot.js`. A integração utiliza Google Gemini. Quando configurado, o backend consulta o catálogo público e as configurações da loja para contextualizar respostas sobre produtos, preços e entrega.
+
+O assistente deve informar quando não encontrar dados suficientes, sem inventar preços, produtos ou condições de entrega.
+
+**Arquivos principais**
+
+- `api/chatbot.js` — endpoint, integração com Gemini e contexto utilizado nas respostas.
+- `assets/js/chatbot.js` — comportamento do chat no navegador.
+- `assets/css/chatbot.css` — apresentação visual do componente.
+
+Para ativar a integração, configure `MERCADO_JESI_GEMINI_API_KEY` nas variáveis de ambiente da Vercel. `GEMINI_MODEL` é opcional e utiliza `gemini-2.5-flash` como modelo padrão.
+
+<a id="tecnologias"></a>
+
+## <img src="https://api.iconify.design/lucide:layers-3.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Tecnologias
+
+| Camada | Tecnologias e serviços |
+| --- | --- |
+| Frontend | HTML5, CSS3 e JavaScript com ES Modules |
+| Interface | CSS responsivo, Flexbox, Grid e variáveis CSS |
+| Backend e banco | Supabase, PostgreSQL, Auth, RLS, Storage e Realtime |
+| Lógica server-side | Supabase Edge Functions e funções RPC em SQL |
+| Pagamentos | Mercado Pago Checkout Pro e webhook |
+| Assistente virtual | Google Gemini |
+| Mapas e localização | OpenStreetMap e geolocalização do navegador |
+| Aplicação instalável | Web App Manifest e Service Worker (PWA) |
+| Hospedagem | Configuração de implantação com Vercel |
 | Testes | Node.js Test Runner |
 
-## Estrutura do projeto
+## <img src="https://api.iconify.design/lucide:folder-tree.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Estrutura do projeto
 
 ```text
 mercado-jesi/
 ├── admin/
-│   ├── dashboard.html       # Painel administrativo
-│   └── index.html           # Login da equipe
+│   ├── dashboard.html          # Painel administrativo
+│   └── index.html              # Acesso da equipe
+├── api/
+│   └── chatbot.js              # Endpoint do JesiBot
 ├── assets/
-│   ├── css/                 # Estilos da loja, painel e entregador
-│   ├── imagens/             # Logo, favicon e imagens da interface
-│   └── js/                  # Módulos da aplicação
+│   ├── css/                    # Estilos da aplicação
+│   ├── imagens/                # Logo, ícones e imagens
+│   └── js/                     # Módulos JavaScript
 ├── entregador/
-│   └── index.html           # Entrada da área do entregador
+│   └── index.html              # Entrada da área do entregador
 ├── supabase/
-│   ├── functions/           # Edge Functions
-│   ├── migrations/          # Migrações SQL versionadas
-│   └── config.toml          # Configuração local do Supabase
-├── tests/                   # Testes automatizados
-├── index.html               # Vitrine pública
-├── entregador.html          # Área do entregador
-├── rastreamento.html        # Rastreamento público
-├── manifest.webmanifest     # Metadados do PWA
-├── sw.js                    # Service Worker
-├── vercel.json              # Rotas e cabeçalhos de implantação
-└── readme.md                # Documentação do projeto
+│   ├── functions/              # Edge Functions
+│   ├── migrations/             # Migrações SQL
+│   └── config.toml             # Configuração do Supabase
+├── tests/                     # Testes automatizados
+├── cliente.html                # Área do cliente
+├── entregador.html             # Área do entregador
+├── index.html                  # Vitrine pública
+├── rastreamento.html           # Acompanhamento de pedidos
+├── manifest.webmanifest        # Metadados do PWA
+├── sw.js                       # Service Worker
+├── vercel.json                 # Rotas e cabeçalhos
+└── readme.md                   # Documentação
 ```
 
-## Executar localmente
+## <img src="https://api.iconify.design/lucide:terminal.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Executar localmente
 
-O projeto utiliza módulos JavaScript e recursos que precisam ser servidos por HTTP. **Não abra os arquivos diretamente com `file://`.**
+O projeto utiliza módulos JavaScript e recursos que precisam ser servidos por HTTP. **Não abra `index.html` diretamente com `file://`.**
 
-### Opção 1 — Live Server
+### Pré-requisitos
 
-1. Abra a pasta do projeto no Visual Studio Code.
-2. Inicie a extensão Live Server a partir de `index.html`.
-3. Acesse o endereço HTTP exibido pela extensão.
+- Node.js instalado para executar os testes e utilizar o servidor local.
+- Acesso a um projeto Supabase para testar os recursos que dependem de backend.
 
-### Opção 2 — servidor local
+### Iniciar a aplicação
 
-Com Node.js instalado:
+Na pasta raiz do projeto, execute:
 
 ```bash
 npx serve .
 ```
 
-Acesse o endereço informado no terminal, normalmente `http://localhost:3000`.
+Acesse o endereço HTTP informado no terminal (normalmente `http://localhost:3000`). Como alternativa, abra a pasta no Visual Studio Code e utilize a extensão Live Server a partir de `index.html`.
 
-## Configuração do Supabase
+### Executar os testes
 
-O frontend utiliza a URL do projeto e uma chave pública (`publishable`/`anon`) em `assets/js/config.js`. Esses valores são destinados ao cliente; a segurança dos dados deve ser garantida por RLS, validações no banco e funções server-side.
+```bash
+npm test
+```
 
-1. Configure o projeto Supabase e confira os valores em `assets/js/config.js`.
-2. Faça backup do banco remoto antes de atualizar o schema.
-3. Confira quais migrações já foram aplicadas.
-4. Aplique **somente as migrações pendentes**, respeitando a sequência em `supabase/migrations/`.
-5. Configure autenticação, perfis da equipe, políticas RLS e políticas do Storage.
-6. Valide o fluxo com contas de cada perfil em ambiente de homologação.
+Os testes utilizam o executor nativo `node --test` e os arquivos em `tests/`.
 
-As migrações SQL estão versionadas na pasta `supabase/migrations`. O projeto inclui alterações para catálogo, mensagens, PDV/caixa, estoque, checkout, pedidos, operações avançadas, notificações e rastreamento. Não reaplique migrações que já constem como executadas no projeto remoto.
+<a id="configuracao"></a>
 
-### Segurança obrigatória
+## <img src="https://api.iconify.design/lucide:database.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Configuração do Supabase
 
-- Nunca coloque `service_role`, tokens privados ou segredos em `assets/js`, HTML, CSS ou qualquer arquivo entregue ao navegador.
-- Mantenha as chaves privadas exclusivamente nos Secrets das Edge Functions.
-- Não confie em preço, desconto, estoque, total de pedido ou permissões enviados pelo navegador.
-- Operações financeiras e alterações críticas devem continuar validadas por RPCs transacionais ou Edge Functions.
-- Revise RLS em todas as tabelas expostas e as permissões do Storage antes de publicar.
-- Restrinja CORS à origem HTTPS real da loja usando `CORS_ALLOWED_ORIGIN`.
-- Utilize HTTPS em produção, especialmente para checkout, autenticação, câmera e geolocalização.
+O frontend utiliza a URL do projeto e uma chave pública (`anon`/`publishable`) em `assets/js/config.js`. Essas informações públicas não substituem as regras de segurança do banco.
 
-## Checkout e Mercado Pago
+1. Crie ou selecione o projeto Supabase.
+2. Confira a URL e a chave pública utilizadas pelo frontend.
+3. Faça backup do banco remoto antes de qualquer alteração de schema.
+4. Confira o histórico de migrações já aplicadas.
+5. Aplique somente as migrações pendentes, respeitando a sequência em `supabase/migrations/`.
+6. Configure autenticação, perfis da equipe, políticas RLS e políticas do Storage.
+7. Teste os fluxos com contas e permissões diferentes antes de publicar.
 
-O checkout utiliza a Edge Function `create-checkout`, que deve validar os dados no servidor e criar a preferência de pagamento. A confirmação do pagamento online depende do webhook do Mercado Pago; a página de retorno do navegador não deve ser tratada como confirmação financeira.
+> **Atenção:** não reaplique migrações que já foram executadas no banco remoto. A pasta `supabase/migrations/` contém alterações incrementais do projeto; valide o estado real do banco antes de executar comandos.
 
-Configure os seguintes Secrets no Supabase, conforme o ambiente:
+### Variáveis e segredos
 
-| Secret | Finalidade |
+O arquivo `.env.example` serve como referência. Configure os valores privados nos Secrets do Supabase ou nas variáveis de ambiente do serviço correspondente, nunca em arquivos públicos.
+
+| Variável / Secret | Uso |
 | --- | --- |
-| `MERCADOPAGO_ACCESS_TOKEN` | Token privado da aplicação Mercado Pago |
-| `MERCADOPAGO_WEBHOOK_SECRET` | Validação da assinatura do webhook |
-| `SITE_URL` | URL HTTPS pública da loja |
-| `CORS_ALLOWED_ORIGIN` | Origem permitida para chamadas das funções |
-| `RESEND_API_KEY` | Credencial do serviço de e-mail, se utilizado |
-| `EMAIL_FROM` | Remetente validado para notificações por e-mail |
-| `WHATSAPP_ACCESS_TOKEN` | Credencial da WhatsApp Business Platform, se utilizada |
-| `WHATSAPP_PHONE_NUMBER_ID` | Identificador do número de envio |
-| `WHATSAPP_TEMPLATE_NAME` | Template aprovado para notificações |
+| `MERCADOPAGO_ACCESS_TOKEN` | Credencial privada do Mercado Pago. |
+| `MERCADOPAGO_WEBHOOK_SECRET` | Validação da assinatura do webhook. |
+| `SITE_URL` | URL pública HTTPS da loja. |
+| `CORS_ALLOWED_ORIGIN` | Origem permitida para chamadas das funções. |
+| `RESEND_API_KEY` | Credencial de envio de e-mail, se utilizada. |
+| `EMAIL_FROM` | Remetente validado para notificações. |
+| `WHATSAPP_ACCESS_TOKEN` | Credencial da WhatsApp Business Platform, se utilizada. |
+| `WHATSAPP_PHONE_NUMBER_ID` | Identificador do número de envio. |
+| `WHATSAPP_TEMPLATE_NAME` | Template aprovado para notificações. |
+| `MERCADO_JESI_GEMINI_API_KEY` | Chave da API Gemini usada pelo JesiBot na Vercel. |
+| `GEMINI_MODEL` | Modelo Gemini; opcional, padrão `gemini-2.5-flash`. |
 
-`SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` são disponibilizados no ambiente das Edge Functions pelo Supabase. Não copie a `service_role` para o frontend nem para o Git.
+As Edge Functions recebem `SUPABASE_URL` e `SUPABASE_SERVICE_ROLE_KEY` no ambiente do Supabase. **Nunca exponha `service_role`, tokens privados ou chaves secretas em HTML, CSS, JavaScript público ou no repositório.**
 
-### Webhook
+### Checkout e webhook do Mercado Pago
 
-Cadastre no painel do Mercado Pago a URL:
+A função `create-checkout` prepara o fluxo de pagamento no servidor. A confirmação financeira deve ser processada pelo webhook do Mercado Pago — o retorno do navegador, isoladamente, não comprova que um pagamento foi aprovado.
+
+Cadastre no painel do Mercado Pago a URL do webhook no formato:
 
 ```text
 https://SEU-PROJETO.supabase.co/functions/v1/mercadopago-webhook
 ```
 
-Habilite os eventos de pagamento e configure o segredo de assinatura correspondente no Supabase. Antes de utilizar credenciais produtivas, teste pagamentos aprovados, pendentes, recusados, cancelamentos e notificações repetidas.
+Configure os eventos de pagamento e o segredo de assinatura correspondente. Teste pagamentos aprovados, pendentes, recusados, cancelamentos e notificações repetidas antes de habilitar credenciais de produção.
 
 ### Publicação das Edge Functions
 
-A publicação deve ser feita após vincular a CLI ao projeto Supabase e conferir a configuração local:
+Após instalar e autenticar a CLI do Supabase, vincule o projeto e publique as funções necessárias ao ambiente:
 
 ```bash
 supabase login
@@ -159,103 +269,63 @@ supabase functions deploy process-email-queue
 supabase functions deploy process-whatsapp-queue
 ```
 
-Publique também as demais funções existentes em `supabase/functions/` quando o fluxo correspondente estiver habilitado. Confira `supabase/config.toml` e as variáveis necessárias antes do deploy.
+Publique também as demais funções existentes em `supabase/functions/` quando os respectivos fluxos estiverem habilitados. Confira a configuração e os Secrets exigidos por cada função.
 
-## Testes e validação
+## <img src="https://api.iconify.design/lucide:shield-check.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Segurança e cuidados de produção
 
-Execute os testes automatizados:
+- Nunca envie `service_role`, tokens privados ou segredos para o navegador.
+- Mantenha credenciais privadas somente em variáveis seguras/Secrets do ambiente server-side.
+- Valide preço, desconto, estoque, total do pedido e permissões no servidor; não confie nos valores recebidos do cliente.
+- Utilize RLS nas tabelas acessíveis pela aplicação e revise as políticas do Storage.
+- Mantenha operações financeiras e alterações críticas em RPCs transacionais ou Edge Functions com validação apropriada.
+- Restrinja `CORS_ALLOWED_ORIGIN` ao domínio HTTPS real da loja.
+- Utilize HTTPS em produção, especialmente para autenticação, checkout, câmera e geolocalização.
+- Faça backup e revise as migrações antes de atualizar o banco remoto.
 
-```bash
-npm test
-```
+## <img src="https://api.iconify.design/lucide:rocket.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Implantação
 
-O projeto utiliza o Node.js Test Runner (`node --test`). Antes de uma publicação, valide também manualmente:
+O repositório inclui `vercel.json` com configurações de rotas e cabeçalhos. Para publicar uma versão:
 
-- Login, sessão, permissões e RLS de cada perfil.
-- Cadastro, edição, desativação e consulta de produtos.
-- Estoque concorrente e movimentações.
-- Abertura, movimentação e fechamento de caixa.
-- Checkout, cupons e confirmação via webhook.
-- Cancelamento, arquivamento e restauração de pedidos.
-- Atribuição de entregador, geolocalização e rastreamento público.
-- Layout em larguras de celular, tablet e desktop.
+1. Importe o repositório na Vercel e selecione a pasta raiz do projeto.
+2. Configure o domínio e o HTTPS.
+3. Cadastre as variáveis de ambiente exigidas pelo frontend e pelo JesiBot.
+4. Configure o projeto Supabase, aplique somente as migrações pendentes e publique as Edge Functions necessárias.
+5. Configure os Secrets de pagamento, notificações e demais integrações habilitadas.
+6. Execute os testes e valide os fluxos críticos em ambiente controlado antes de liberar a versão.
 
-## Responsividade e organização dos estilos
+## <img src="https://api.iconify.design/lucide:clipboard-check.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Checklist de validação
 
-Os estilos estão separados por contexto:
+Antes de uma publicação, confira:
 
-- `assets/css/styles.css`: vitrine pública.
-- `assets/css/admin.css`: login e estilos administrativos compartilhados.
-- `assets/css/dashboard.css`: painel de gestão.
-- `assets/css/driver.css`: área do entregador.
-- `assets/css/button-theme.css`: identidade visual das ações e botões.
+- [ ] Login, sessão, perfis e políticas RLS.
+- [ ] Cadastro, edição, consulta e disponibilidade de produtos.
+- [ ] Estoque e movimentações, inclusive operações concorrentes.
+- [ ] Abertura, movimentações e fechamento de caixa.
+- [ ] Checkout, cupons e confirmação por webhook.
+- [ ] Cancelamento, arquivamento e restauração de pedidos.
+- [ ] Cadastro e acesso à área do cliente, endereços e favoritos.
+- [ ] Atribuição de entregadores, GPS e rastreamento público.
+- [ ] JesiBot com chave válida e respostas baseadas nos dados disponíveis.
+- [ ] Layout em celulares, tablets e desktops.
+- [ ] Instalação PWA e comportamento esperado quando estiver sem conexão.
 
-As regras responsivas seguem intervalos complementares para desktop, tablet e mobile. Os seletores permanecem em ordem de cascata para preservar a especificidade e o comportamento existente; as propriedades de cada bloco CSS estão organizadas alfabeticamente. Regras com responsabilidades diferentes não devem ser fundidas apenas por compartilharem um breakpoint, pois isso pode alterar a cascata.
+## <img src="https://api.iconify.design/lucide:info.svg?color=%23fedf37" width="23" height="23" align="absmiddle" /> Observações e limites conhecidos
 
-## Implantação
-
-O arquivo `vercel.json` contém as configurações de rotas e cabeçalhos da aplicação. Para publicar:
-
-1. Configure o repositório e o projeto de hospedagem.
-2. Defina o diretório raiz como a pasta do projeto.
-3. Configure domínio e HTTPS.
-4. Aplique as migrações pendentes e publique as Edge Functions no Supabase.
-5. Cadastre os Secrets de produção.
-6. Teste todos os fluxos críticos em ambiente real controlado antes de liberar a loja.
-
-## Limitações e responsabilidades operacionais
-
-- O modo local baseado em IndexedDB é útil para desenvolvimento, mas não sincroniza dados entre dispositivos e não substitui o Supabase em produção.
-- O cache do PWA não permite concluir compras sem conexão.
+- O modo local baseado em IndexedDB é útil para desenvolvimento, mas não sincroniza dados entre dispositivos nem substitui o Supabase em produção.
+- O cache do PWA não garante a conclusão de compras sem conexão.
 - O rastreamento GPS depende de permissão do navegador, dispositivo compatível e HTTPS.
-- O envio automatizado de e-mail e WhatsApp depende de credenciais e configurações externas válidas.
+- E-mail e WhatsApp automatizados dependem de credenciais, templates e configurações externas válidas.
 - A leitura de código de barras por câmera depende do suporte do navegador; leitores USB podem funcionar como entrada de teclado.
-- O alinhamento de etiquetas impressas depende do modelo físico utilizado.
-- O resgate de pontos de fidelidade e outras regras operacionais devem ser habilitados somente após validação do fluxo completo.
-- A aplicação das migrações, a configuração dos Secrets, a publicação das funções e os testes nas contas remotas precisam ser executados no ambiente do proprietário.
+- A impressão e o alinhamento das etiquetas dependem do equipamento e do modelo físico utilizado.
+- Recursos operacionais, como fidelidade e notificações, dependem da configuração e da validação de seus fluxos no ambiente real.
 
 ---
 
-**Mercado Jesi** — uma base integrada para a experiência de compra e a gestão diária da loja.
+<p align="center">
+  <strong>Mercado Jesi</strong><br />
+  Compra prática para o cliente. Gestão conectada para a loja.
+</p>
 
-
-### Área do cliente
-
-A página `cliente.html` oferece cadastro e login por e-mail, recuperação de senha, perfil, endereços, favoritos e histórico de pedidos. O acesso aos dados é protegido pelas políticas RLS e pelas funções SQL da área do cliente.
-
-Antes de publicar a funcionalidade:
-
-1. Aplique, em ordem, `supabase/migrations/0038_customer_account_area.sql` e `supabase/migrations/0039_customer_profile_favorites.sql`, caso ainda estejam pendentes.
-2. Em Supabase → Authentication → URL Configuration, adicione a URL pública de `cliente.html` às Redirect URLs.
-3. Mantenha a confirmação de e-mail habilitada. A conta só pode vincular pedidos depois que o e-mail for confirmado.
-4. Teste cadastro, confirmação de e-mail, login, recuperação de senha, edição do perfil, endereços, favoritos e histórico de pedidos.
-5. Confirme que cada conta visualiza somente os próprios pedidos, endereços e favoritos. O checkout da loja continua disponível sem exigir login.
-
-A loja inclui um atalho “Minha conta” no cabeçalho e um botão de coração nos cards de produto para salvar favoritos. A opção “Comprar novamente” recupera os itens ainda disponíveis para a sacola.
-
-
-## JesiBot — assistente virtual
-
-O JesiBot usa a interface inspirada no assistente da PetLove, adaptada à identidade visual e às informações do Mercado Jesi. Está disponível na vitrine, na área do cliente e na página de rastreamento.
-
-A API fica em `api/chatbot.js` e o navegador chama somente `/api/chatbot`. A chave do Google nunca é enviada ao frontend. O backend consulta o catálogo público `storefront_products` e as configurações de `store_settings` para fundamentar respostas sobre produtos, preços e entrega. Quando esses dados não estiverem disponíveis, o assistente deve informar a limitação em vez de inventar informações.
-
-### Ativar o Google Gemini na Vercel
-
-1. Acesse o projeto na Vercel → **Settings → Environment Variables**.
-2. Adicione `MERCADO_JESI_GEMINI_API_KEY` com a chave criada no Google AI Studio.
-3. Adicione `GEMINI_MODEL` com `gemini-2.5-flash` (opcional; esse já é o modelo padrão).
-4. Salve as variáveis e faça um novo deploy.
-
-A URL do Supabase e a chave pública `anon/publishable` já têm valores de fallback no endpoint, correspondentes à configuração pública usada pelo frontend. Se trocar de projeto Supabase, atualize também `SUPABASE_URL` e `SUPABASE_ANON_KEY` nas variáveis da Vercel.
-
-Sem `MERCADO_JESI_GEMINI_API_KEY`, o widget continua aparecendo e informa que a IA ainda está em configuração. Não coloque a chave Gemini em `assets/js`, HTML, CSS ou qualquer arquivo público.
-
-### Personalização
-
-- Interface: `assets/css/chatbot.css`
-- Comportamento do chat: `assets/js/chatbot.js`
-- Instruções, limites e contexto de catálogo: `api/chatbot.js`
-- Páginas com o widget: `index.html`, `cliente.html` e `rastreamento.html`
-
-O JesiBot não consulta nem altera pedidos individuais. Para rastreamento, orienta o cliente a usar a página própria e o código de acompanhamento.
+<p align="center">
+  <sub>Documentação do projeto · Atualize este arquivo sempre que os recursos, integrações ou procedimentos de implantação mudarem.</sub>
+</p>
